@@ -90,6 +90,7 @@ figcaption{font-size:.88rem;color:var(--su)}
 <!-- partes --><h3>Complemento de cada clase</h3>
 <ul>
 <li><a href="#c1">Clase 1 · categóricos: dónde leer cada prueba, empates en Spearman y Kendall, 5 problemas</a></li>
+<li><a href="#c2">Clase 2 · una muestra: tendencia, empates y ceros en Wilcoxon, la trampa de KS, 8 problemas</a></li>
 </ul><!-- /partes -->
 <h3>Temas nuevos</h3>
 <div class="scroll"><table>
@@ -262,6 +263,169 @@ figcaption{font-size:.88rem;color:var(--su)}
 {{check:p_spear|0.12925}}
 </div>
 <details class="ejemplo"><summary><span>¿Cuál es el menor p-valor bilateral posible con $n=4$?</span></summary><p>$2/4!=2/24=0.083$. Con cuatro datos tampoco se puede rechazar al 5 %.</p></details>
+
+<!-- complemento 2 -->
+<h2 id="c2">Clase 2 · Lo que los libros suman a lo visto<small>Una muestra · dónde leer, qué falta y 8 problemas resueltos</small></h2>
+<div class="scroll"><table>
+<tr><th>Prueba de la clase</th><th>Qué agrega el libro</th><th>Dónde leerlo</th></tr>
+<tr><td><a href="clase-02_bondad-de-ajuste-y-aleatoriedad.html#azar">Rachas</a></td><td>Tres alternativas distintas (patrón, agrupamiento, mezcla) y una prueba de tendencia con rangos</td><td>Corzo, p. 24–29; <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-de-rachas-de-wald---wolfowitz">Rincón, cap. 5</a></td></tr>
+<tr><td><a href="clase-02_bondad-de-ajuste-y-aleatoriedad.html#ks">Kolmogorov-Smirnov</a></td><td>Las versiones de una cola, los empates y la comparación con $\chi^2$</td><td>Corzo, p. 19–22, 24; <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#pruebas-de-bondad-y-ajuste---kolmogorov-smirnov">Rincón, cap. 17</a></td></tr>
+<tr><td><a href="clase-02_bondad-de-ajuste-y-aleatoriedad.html#chi">$\chi^2$ para un modelo</a></td><td>Un caso normal agrupado en clases, con los grados de libertad que se pierden</td><td>Corzo, p. 22–24; <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-de-bondad-y-ajuste---distribucion-x2">Rincón, cap. 16</a></td></tr>
+<tr><td><a href="clase-02_bondad-de-ajuste-y-aleatoriedad.html#norm">Normalidad</a></td><td>Fórmula de Shapiro-Wilk, Shapiro-Francia y los gráficos que deben acompañarlas</td><td><a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#pruebas-de-bondad-y-ajuste---kolmogorov-smirnov">Rincón, cap. 17</a>; <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#graficos---bondad-y-ajuste">Rincón, cap. 18</a></td></tr>
+<tr><td><a href="clase-02_bondad-de-ajuste-y-aleatoriedad.html#signos">Signos</a></td><td>Región crítica, potencia, intervalo para la mediana y qué hacer con los ceros</td><td>Corzo, p. 29–35, 42, 44–48; <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-del-signo">Rincón, cap. 2</a></td></tr>
+<tr><td><a href="clase-02_bondad-de-ajuste-y-aleatoriedad.html#wil">Wilcoxon</a></td><td>Distribución exacta, varianza con empates y Hodges-Lehmann</td><td>Corzo, p. 35–43, 49–52; <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-de-rangos-de-signos-de-wilcoxon">Rincón, cap. 3</a></td></tr>
+</table></div>
+<p>Bartels, Lilliefors, Anderson-Darling, Cramér-von Mises, simetría y datos atípicos no están en ninguno de los dos: para esas, quédate con la clase.</p>
+
+<h3>Rachas: cómo no marcar los signos</h3>
+<p>La clase marca cada dato como sobre o bajo la <b>mediana</b>. Corzo, p. 29, propone otra marca: 1 si el dato es menor que el anterior y 0 si no. Suena razonable, pero <b>no sirve con la fórmula de rachas de la clase</b>: después de una subida es más probable una bajada, así que esos signos no son independientes y salen rachas de más aunque la serie sea puro azar.</p>
+<div class="ejemplo"><b class="t">Comprobación · 10 000 series al azar de 51 datos</b>
+{{code:l2_updown}}
+{{out:l2_updown}}
+</div>
+<p>Con la marca del libro y la fórmula de siempre se rechaza el azar <b>dos de cada tres veces</b>, cuando debería ser el 5 %. Si quieres usar subidas y bajadas, la referencia correcta es $E(R)=\frac{2n-1}{3}$ y $V(R)=\frac{16n-29}{90}$ (columna <code class="i">bien</code>, cerca del 5 %).</p>
+
+<h3>Wilcoxon con empates y con ceros</h3>
+<p>Los empates reciben el rango promedio y reducen la varianza de la aproximación normal (Corzo, p. 43; <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-de-rangos-de-signos-de-wilcoxon">Rincón, cap. 3</a>):</p>
+<div class="formula">$$V(V)=\frac{n(n+1)(2n+1)}{24}-\frac{\sum t(t^2-1)}{48}$$</div>
+<p>Para los <b>ceros</b> (datos iguales a $M_0$) <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-del-signo">Rincón, cap. 2</a>, da cuatro salidas: quitarlos, repartirlos mitad y mitad, sortearles el signo o darles el signo que <i>menos</i> ayuda a rechazar. R y la clase los quitan. Si son muchos, conviene probar también la última: si aun así se rechaza, la conclusión es firme.</p>
+<div class="caja ojo"><b class="t">Error en el libro</b><p>Para ilustrar los empates, Corzo (p. 42–43) usa $-2.1,-1.2,-0.5,1.2,2.2$ y obtiene $P(V\ge7.5)=0.3$ con <b>10</b> casos. Solo contó los arreglos con 2 positivos, que es la cuenta de <a href="#uexacta">dos muestras</a>. En rangos con signo cada dato puede ser positivo o negativo: son $2^5=32$ casos y la probabilidad es <b>0.5625</b>.</p></div>
+<div class="ejemplo"><b class="t">Comprobación</b>
+{{code:l2_empates}}
+{{out:l2_empates}}
+{{check:l2_empates|0.5625}}
+{{check:l2_empates|0.3}}
+</div>
+
+<h3>La trampa de KS, vista en un libro</h3>
+<p>La clase advierte: con media y desviación de la muestra, KS infla el p-valor. <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#pruebas-de-bondad-y-ajuste---kolmogorov-smirnov">Rincón, cap. 17</a>, cae justo ahí. Con el peso de 206 personas aplica <code class="i">ks.test</code> con la media y la desviación estimadas y obtiene $D=0.045$, $p=0.78$: «normal». A los mismos datos les aplica Shapiro-Wilk y sale $p=0.0003$: «no normal».</p>
+<div class="ejemplo"><b class="t">El mismo D con la referencia correcta (Lilliefors)</b>
+{{code:l2_lillie}}
+{{out:l2_lillie}}
+</div>
+<p>Con Lilliefors el p-valor baja de 0.78 a cerca de 0.4. Sigue sin rechazar, pero muestra las dos lecciones de la clase: el 0.78 estaba inflado, y KS mira el centro y tiene poca potencia frente a Shapiro-Wilk.</p>
+
+<div class="prob" id="l2-1">
+<h3>Problema L2-1 · ¿Hay tendencia en la concurrencia? <span class="chip">ejercicio de Corzo</span></h3>
+<div class="enun">Construye la distribución exacta del estadístico de tendencia $D=\sum(R_i-i)^2$ <small>(Corzo, p. 26)</small> y úsalo para ver si la concurrencia del <a href="clase-02_bondad-de-ajuste-y-aleatoriedad.html#azar">problema 1 de la clase 2</a> sube o baja con el tiempo.</div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0$: el orden es aleatorio. &nbsp; $H_1$: hay tendencia creciente o decreciente.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> $D$ compara el rango de cada dato con su turno: 0 es una subida perfecta. Con $n=4$ hay $4!=24$ órdenes y $P(D=0)=1/24=0.042$. Con los 50 clientes, $D=23\,340$ (se esperaba 20 825) y $p=0.255$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl">$p\gt0.05$: <b>no se rechaza $H_0$</b>. No hay evidencia de que la concurrencia suba o baje ($r_s=-0.16$).</div><span class="uso">No es una prueba nueva: $r_s=1-6D/(n^3-n)$, o sea, <b>es la correlación de Spearman entre el dato y el tiempo</b>. Rachas detecta cualquier patrón; esta solo tendencia, pero con más potencia.</span></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:l2_tend}}
+{{out:l2_tend}}
+{{check:l2_tend|23340}}
+{{check:l2_tend|0.2548188}}
+</div>
+
+<div class="prob" id="l2-2">
+<h3>Problema L2-2 · Consumo de gasolina <span class="chip">Kolmogorov-Smirnov</span></h3>
+<div class="enun">Consumo de 10 vehículos, en litros por 100 km: 11.5, 11.8, 12.0, 12.4, 12.5, 12.6, 12.8, 12.9, 13.0 y 13.2. ¿Se ajusta a una normal de media 12 y varianza 1? <small>(Corzo, p. 21, tomado de Bünning y Trenkler)</small></div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0$: el consumo es $N(12,1)$. &nbsp; $H_1$: no lo es.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> La mayor separación está <b>antes</b> del escalón de 12.4: $|0.6554-0.3|=0.3554$. $p=0.123$ (el valor crítico es 0.409).</div></li>
+<li><div><b>Conclusión.</b><div class="concl">$p\gt0.05$: <b>no se rechaza $H_0$</b>. Los datos son compatibles con $N(12,1)$.</div><span class="uso">Aquí KS sí es correcto: la media y la varianza vienen dadas, no salen de la muestra. Pero con 10 datos la potencia es baja: 8 de los 10 igualan o superan la media propuesta.</span></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:l2_gas}}
+{{out:l2_gas}}
+{{check:l2_gas|0.3554}}
+{{check:l2_gas|p-value = 0.1233}}
+</div>
+
+<div class="prob" id="l2-3">
+<h3>Problema L2-3 · Palomas mensajeras <span class="chip">signos e intervalo</span></h3>
+<div class="enun">Se sueltan 28 palomas lejos de su ruta y se mide el ángulo (0° a 180°) entre su vuelo y la dirección a casa. Si volaran al azar, la mediana sería 90°. ¿Se orientan? <small>(Corzo, p. 32–33, 48, tomado de Hettmansperger)</small></div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0:M=90$ &nbsp; $H_1:M\lt90$.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> Solo 2 de 28 pasan de 90°. $P(S\le2)$ con Binomial(28, 0.5) $=1.5\times10^{-6}$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl si">$p\lt0.05$: <b>se rechaza $H_0$</b>. Las palomas se orientan hacia casa.</div><span class="uso">¿Cuánto? La mediana es 45° y su intervalo sale de la misma binomial: del dato 10.º al 19.º, <b>[35°, 53°]</b> con 91 % de confianza. Si quieres al menos 95 %, usa del 9.º al 20.º: [32°, 55°].</span></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:l2_palomas}}
+{{out:l2_palomas}}
+{{check:l2_palomas|1.516193e-06}}
+{{check:l2_palomas|IC [ 35 , 53 ]  confianza 0.913}}
+{{check:l2_palomas|IC [ 32 , 55 ]  confianza 0.964}}
+</div>
+
+<div class="prob" id="l2-4">
+<h3>Problema L2-4 · Efectividad de un medicamento <span class="chip">signos</span></h3>
+<div class="enun">Nueve laboratorios miden la efectividad de un medicamento: 0.41, 0.68, 0.52, 0.82, 0.45, 0.78, 0.96, 0.91 y 0.75. ¿La mediana es 0.9? <small>(<a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-del-signo">Rincón, cap. 2</a>)</small></div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0:M=0.9$ &nbsp; $H_1:M\ne0.9$.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> 2 de 9 superan 0.9: $2\,P(S\le2)=0.180$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl">$p\gt0.05$: <b>no se rechaza $H_0$</b>.</div><span class="uso">Ojo con leerlo como «la efectividad es 0.9». La mediana observada es 0.75; con 9 datos, signos necesita 8 del mismo lado para rechazar.</span></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:l2_lab}}
+{{out:l2_lab}}
+{{check:l2_lab|0.1796875}}
+</div>
+
+<div class="prob" id="l2-5">
+<h3>Problema L2-5 · Estado de salud percibido <span class="chip">Wilcoxon con empates</span></h3>
+<div class="enun">18 personas puntúan su salud de 0 a 100: 80, 78, 78, 77, 76, 76, 88, 89, 89, 90, 95, 65, 60, 60, 56, 56, 50 y 45. ¿La mediana es 80? <small>(<a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-de-rangos-de-signos-de-wilcoxon">Rincón, cap. 3</a>)</small></div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0:M=80$ &nbsp; $H_1:M\ne80$. Supone simetría.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> Se quita el 80 y quedan 17. $V=40.5$ (se esperaban 76.5), $p=0.090$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl">$p\gt0.05$: <b>no se rechaza $H_0$</b>, aunque queda cerca.</div><span class="uso">Estimación: 72.25, con IC95 [63.5, 82.5], que incluye al 80. Signos da $p=0.143$ quitando el cero y 0.238 si se cuenta en contra de rechazar: la conclusión no depende de ese dato.</span></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:l2_ves}}
+{{out:l2_ves}}
+{{check:l2_ves|p-value = 0.09045}}
+{{check:l2_ves|72.25}}
+{{check:l2_ves|0.1434631}}
+{{check:l2_ves|0.2378845}}
+</div>
+
+<div class="prob" id="l2-6">
+<h3>Problema L2-6 · ¿La talla es normal? <span class="chip">$\chi^2$ con parámetros estimados</span></h3>
+<div class="enun">La talla de 157 mujeres, agrupada en cinco clases (hasta 70, 80, 90, 100 y más), da 25, 31, 42, 47 y 12. Media 84.43 y desviación 11.71, ambas de la muestra. ¿Es normal? <small>(<a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-de-bondad-y-ajuste---distribucion-x2">Rincón, cap. 16</a>)</small></div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0$: la talla es normal. &nbsp; $H_1$: no lo es.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> $\chi^2=11.12$. Se estimaron 2 parámetros, así que quedan $5-1-2=2$ gl y $p=0.0038$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl si">$p\lt0.05$: <b>se rechaza $H_0$</b>. La talla no sigue una normal.</div><span class="uso">Sobran casos hasta 70 y entre 90 y 100, y faltan en el centro. Con los 4 gl que pondría <code class="i">chisq.test</code> saldría $p=0.025$, más de seis veces mayor.</span></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:l2_talla}}
+{{out:l2_talla}}
+{{check:l2_talla|11.122906172  0.003843188  0.025216897}}
+</div>
+
+<div class="prob" id="l2-7">
+<h3>Problema L2-7 · Mediana de la uniforme y de la exponencial <span class="chip">ejercicio de Corzo</span></h3>
+<div class="enun">Calcula la mediana de una uniforme $(a,b)$ y de una exponencial de parámetro $\lambda$. <small>(Corzo, p. 30)</small></div>
+<p>La mediana $\theta$ cumple $F(\theta)=\tfrac12$.</p>
+<ul>
+<li><b>Uniforme:</b> $\dfrac{\theta-a}{b-a}=\dfrac12$, de donde $\theta=\dfrac{a+b}2$. Coincide con la media porque es simétrica.</li>
+<li><b>Exponencial:</b> $1-e^{-\lambda\theta}=\dfrac12$, de donde $\theta=\dfrac{\ln2}\lambda\approx\dfrac{0.693}\lambda$. Es menor que la media, $1/\lambda$, porque la cola derecha es larga.</li>
+</ul>
+<p>Por eso, con una exponencial se puede usar signos pero no Wilcoxon: sin simetría, Wilcoxon ya no contrasta la mediana.</p>
+</div>
+
+<div class="prob" id="l2-8">
+<h3>Problema L2-8 · Media y varianza de V <span class="chip">ejercicio de Corzo</span></h3>
+<div class="enun">Demuestra que en Wilcoxon $E(V)=\dfrac{n(n+1)}4$ y $V(V)=\dfrac{n(n+1)(2n+1)}{24}$. <small>(Corzo, p. 37)</small></div>
+<p>Bajo $H_0$ cada rango $i$ entra en la suma lanzando una moneda: $V=\sum i\,W_i$, con $W_i$ independientes y $P(W_i=1)=\tfrac12$. Entonces $E(W_i)=\tfrac12$ y $\text{Var}(W_i)=\tfrac14$.</p>
+<div class="formula">$$E(V)=\frac12\sum_{i=1}^n i=\frac12\cdot\frac{n(n+1)}2=\frac{n(n+1)}4$$</div>
+<div class="formula">$$V(V)=\frac14\sum_{i=1}^n i^2=\frac14\cdot\frac{n(n+1)(2n+1)}6=\frac{n(n+1)(2n+1)}{24}$$</div>
+<p>Comprobación de los dos ejercicios con la distribución exacta:</p>
+{{code:l2_ejer}}
+{{out:l2_ejer}}
+{{check:l2_ejer|1.386294}}
+{{check:l2_ejer|27.50   27.50   96.25   96.25}}
+</div>
+<!-- /complemento 2 -->
 
 <h2 id="rachas">2. Distribución exacta de las rachas<small>Clase 2 · cuánto se equivoca la normal</small></h2>
 <div class="ficha"><div><b>La idea</b>Contar de cuántas maneras se arman $r$ tramos con $m$ signos de un tipo y $n$ del otro.</div><div><b>Completa a</b><a href="clase-02_bondad-de-ajuste-y-aleatoriedad.html#azar">Rachas y Bartels</a></div><div><b>De dónde sale</b>Corzo, p. 28 (Wald y Wolfowitz, 1940)</div></div>
@@ -504,6 +668,10 @@ figcaption{font-size:.88rem;color:var(--su)}
 <p>Lo que conviene saber si los lees:</p>
 <ul>
 <li>Corzo (p. 76) compara Friedman con $\chi^2_{0.95;2}=5.8$. El valor correcto es <b>5.99</b>; su conclusión no cambia.</li>
+<li>Corzo (p. 22), en KS de una cola con $\alpha=0.01$, usa $\lambda=1.5741$. Sale 1.5174: $\sqrt{\ln(100)/2}$.</li>
+<li>Corzo (p. 29 y 42–43): la marca de rachas con subidas y bajadas y la distribución de Wilcoxon con empates, explicadas en el <a href="#c2">complemento de la clase 2</a>.</li>
+<li>Corzo (p. 81–82): la corrección de Spearman por empates tiene los signos cambiados (<a href="#c1">clase 1</a>).</li>
+<li>Rincón (cap. 14) escribe $C=\chi^2/(\chi^2+n)$: le falta la raíz cuadrada. Con ella es la $C$ de la clase 1.</li>
 <li>Rincón usa el paquete <code class="i">PMCMR</code>, ya reemplazado por <code class="i">PMCMRplus</code>: <code class="i">kwAllPairsDunnTest</code> y <code class="i">frdAllPairsNemenyiTest</code>.</li>
 <li>El PDF de Corzo es un escaneado: el texto copiado trae símbolos cambiados. Las fórmulas de aquí se comprobaron contra R.</li>
 </ul>

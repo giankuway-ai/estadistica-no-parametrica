@@ -19,7 +19,7 @@ CLASES = {1: "01_datos-categoricos", 2: "02_bondad-de-ajuste-y-aleatoriedad",
 
 # temas de material-extra.html que completan cada clase
 EXTRA = {1: [("c1", "dónde leerlo y problemas de los libros resueltos"), ("spear", "p-valor exacto de Spearman")],
-         2: [("rachas", "rachas exactas"), ("texacta", "Wilcoxon exacta"), ("potencia", "potencia de signos"), ("walsh", "estimar la mediana")],
+         2: [("c2", "dónde leerlo y problemas de los libros resueltos"), ("rachas", "rachas exactas"), ("texacta", "Wilcoxon exacta"), ("potencia", "potencia de signos"), ("walsh", "estimar la mediana")],
          3: [("uexacta", "U exacta"), ("hl2", "cuánto se separan los grupos")],
          4: [("dunn", "qué grupos difieren (Dunn)"), ("nemenyi", "comparaciones después de Friedman")]}
 

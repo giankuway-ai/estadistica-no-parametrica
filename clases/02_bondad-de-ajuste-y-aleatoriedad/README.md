@@ -14,5 +14,6 @@ Kolmogorov-Smirnov, chi-cuadrado, Cramér-von Mises, Anderson-Darling, Shapiro, 
 | Datos de la clase | [Caso 2.xlsx](Caso%202.xlsx) |
 | Práctica dirigida 2 | [script](../../practicas-dirigidas/PD2/PD2.R) · [datos](../../practicas-dirigidas/PD2/PD2.xlsx) |
 | Práctica calificada 2 | [enunciado](../../practicas-calificadas/PC2/PC2-enunciado.pdf) · [script](../../practicas-calificadas/PC2/PC2.R) · [datos](../../practicas-calificadas/PC2/PC2.xlsx) |
+| Material extra | [los libros junto a esta clase](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra.html#c2): páginas, problemas resueltos y temas nuevos |
 
 [← 1. Datos categóricos](../01_datos-categoricos/README.md) · [Inicio](../../README.md) · [3. Pareadas y dos independientes →](../03_pareadas-y-dos-independientes/README.md)

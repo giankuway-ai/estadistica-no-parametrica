@@ -265,3 +265,85 @@ round(rbind(todas = c(Spearman = cor(IME, NBI, method = "s"), Pearson = cor(IME,
 cor.test(IME[-ext], NBI[-ext], method = "spearman", exact = FALSE)$p.value
 #@ fin
 ## <<< complemento 1
+
+## >>> complemento 2
+#@ l2_updown
+set.seed(1)
+una <- function(n = 51){                     # serie totalmente al azar, dicotomizada con "bajó / no bajó"
+  s <- as.integer(diff(runif(n)) < 0); n1 <- sum(s); n2 <- length(s) - n1
+  R <- 1 + sum(diff(s) != 0)
+  E <- 1 + 2*n1*n2/(n1 + n2); V <- 2*n1*n2*(2*n1*n2 - n1 - n2)/((n1 + n2)^2*(n1 + n2 - 1))
+  c(R = R, mal = abs(R - E)/sqrt(V) > 1.96, bien = abs(R - (2*n - 1)/3)/sqrt((16*n - 29)/90) > 1.96)
+}
+rowMeans(replicate(10000, una()))            # rachas medias y proporción de rechazos con alfa = 0.05
+#@ fin
+
+#@ l2_tend
+P <- permutaciones(1:4)
+D <- apply(P, 1, function(r) sum((r - 1:4)^2))
+rbind(casos = table(D), acumulado = round(cumsum(table(D))/24, 3))
+x <- Caso2$Concurrencia; n <- length(x)
+D <- sum((rank(x) - 1:n)^2)
+c(D = D, esperado = (n^3 - n)/6, rs = cor(rank(x), 1:n))
+cor.test(1:n, x, method = "spearman", exact = FALSE)$p.value
+#@ fin
+
+#@ l2_empates
+d <- c(-2.1, -1.2, -0.5, 1.2, 2.2); r <- rank(abs(d)); r
+V <- as.vector(as.matrix(expand.grid(rep(list(0:1), 5))) %*% r)        # cada rango es + o -: 2^5 casos
+c(V = sum(r[d > 0]), casos = length(V), P_7.5_o_mas = mean(V >= 7.5))
+wilcox.exact(d, alternative = "greater")$p.value
+mean(colSums(combn(r, 2)) >= 7.5)                                      # lo que calcula el libro: siempre 2 positivos
+#@ fin
+
+#@ l2_lillie
+set.seed(1)
+D <- replicate(4000, { z <- sort(as.vector(scale(rnorm(206)))); F0 <- pnorm(z); max((1:206)/206 - F0, F0 - (0:205)/206) })
+c(KS_del_libro = 0.7798, Lilliefors_simulado = mean(D >= 0.045054), Shapiro_del_libro = 0.0002594)
+#@ fin
+
+#@ l2_gas
+g <- c(11.5, 11.8, 12.0, 12.4, 12.5, 12.6, 12.8, 12.9, 13.0, 13.2); n <- length(g)
+F0 <- pnorm(g, 12, 1)
+data.frame(x = g, F0 = round(F0, 4), despues = round(abs(1:n/n - F0), 4), antes = round(abs(F0 - 0:(n - 1)/n), 4))
+ks.test(g, "pnorm", 12, 1)
+#@ fin
+
+#@ l2_palomas
+ang <- c(6,7,9,17,18,18,22,28,32,35,36,42,42,42,48,48,51,52,53,55,56,57,58,63,72,83,91,97)
+c(n = length(ang), S = sum(ang > 90))
+binom.test(sum(ang > 90), length(ang), alternative = "less")$p.value
+median(ang)
+for (k in 8:9) cat("k =", k, " IC [", sort(ang)[k + 1], ",", sort(ang)[28 - k], "]  confianza", round(1 - 2*pbinom(k, 28, 0.5), 3), "\n")
+#@ fin
+
+#@ l2_lab
+efe <- c(0.41, 0.68, 0.52, 0.82, 0.45, 0.78, 0.96, 0.91, 0.75)
+c(sobre_0.9 = sum(efe > 0.9), n = length(efe), mediana = median(efe))
+binom.test(2, 9)$p.value
+#@ fin
+
+#@ l2_ves
+VES <- c(80,78,78,77,76,76,88,89,89,90,95,65,60,60,56,56,50,45)
+wilcox.exact(VES, mu = 80, conf.int = TRUE)
+d <- VES[VES != 80] - 80; n <- length(d); t <- table(rank(abs(d)))
+v <- n*(n + 1)*(2*n + 1)/24 - sum(t*(t^2 - 1))/48                      # varianza corregida por empates
+c(sin_corregir = n*(n + 1)*(2*n + 1)/24, corregida = v, p = 2*pnorm(-abs(40.5 - n*(n + 1)/4)/sqrt(v)))
+c(quitando_el_cero = binom.test(5, 17)$p.value, cero_en_contra_de_rechazar = binom.test(6, 18)$p.value)   # signos
+#@ fin
+
+#@ l2_talla
+O <- c(25, 31, 42, 47, 12)                                             # hasta 70, 80, 90, 100 y más
+p <- diff(c(0, pnorm(c(70, 80, 90, 100), 84.4293, 11.70881), 1)); E <- 157*p
+round(rbind(observado = O, esperado = E, aporte = (O - E)^2/E), 2)
+X2 <- sum((O - E)^2/E)
+c(X2 = X2, p_con_2_gl = 1 - pchisq(X2, 2), p_con_4_gl = 1 - pchisq(X2, 4))
+#@ fin
+
+#@ l2_ejer
+a <- 2; b <- 10; lambda <- 0.5
+c(uniforme = qunif(0.5, a, b), formula = (a + b)/2, exponencial = qexp(0.5, lambda), formula = log(2)/lambda)
+V <- 0:55; p <- dsignrank(V, 10); m <- sum(V*p)                        # n = 10
+c(E = m, formula = 10*11/4, Var = sum((V - m)^2*p), formula = 10*11*21/24)
+#@ fin
+## <<< complemento 2
