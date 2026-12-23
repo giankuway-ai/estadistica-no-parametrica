@@ -14,7 +14,7 @@
 
 ## Clases
 
-**Descargar** guarda un HTML que funciona sin internet. **Abrir** lo muestra en el navegador. **Script** es el código en R del profesor.
+**Descargar** guarda un HTML que funciona sin internet. **Abrir** lo muestra en el navegador. **Script** es el código en R del profesor. **Material extra** trae qué agregan los libros a esa clase, con página y problemas resueltos.
 
 <table>
 <tr>
@@ -22,13 +22,13 @@
 <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html"><img src="assets/clase-1.svg" width="100%" alt="Un dado: cada cara se compara con lo esperado y las distancias suman el χ²"></a>
 <h3><a href="clases/01_datos-categoricos/README.md">1. Datos categóricos</a></h3>
 <p>Conteos y proporciones: binomial, χ², McNemar, Stuart-Maxwell, Fisher y Mantel-Haenszel · PC1 resuelta</p>
-<p><a href="https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/clase-01_datos-categoricos.html"><b>⬇️ Descargar</b></a> · <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html"><b>Abrir</b></a> · <a href="practicas-dirigidas/PD1">PD1</a> · <a href="practicas-calificadas/PC1">PC1</a> · <a href="clases/01_datos-categoricos/01_datos-categoricos.R">Script</a></p>
+<p><a href="https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/clase-01_datos-categoricos.html"><b>⬇️ Descargar</b></a> · <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html"><b>Abrir</b></a> · <a href="practicas-dirigidas/PD1">PD1</a> · <a href="practicas-calificadas/PC1">PC1</a> · <a href="clases/01_datos-categoricos/01_datos-categoricos.R">Script</a> · <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra.html#c1"><b>Material extra</b></a></p>
 </td>
 <td width="50%" valign="top">
 <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html"><img src="assets/clase-2.svg" width="100%" alt="La escalera de los datos se compara con la curva normal y se marca la mayor separación"></a>
 <h3><a href="clases/02_bondad-de-ajuste-y-aleatoriedad/README.md">2. Una muestra</a></h3>
 <p>Bondad de ajuste, normalidad, aleatoriedad, simetría, signos, Wilcoxon y datos atípicos · PC2 resuelta</p>
-<p><a href="https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/clase-02_bondad-de-ajuste-y-aleatoriedad.html"><b>⬇️ Descargar</b></a> · <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html"><b>Abrir</b></a> · <a href="practicas-dirigidas/PD2">PD2</a> · <a href="practicas-calificadas/PC2">PC2</a> · <a href="clases/02_bondad-de-ajuste-y-aleatoriedad/02_bondad-de-ajuste-y-aleatoriedad.R">Script</a></p>
+<p><a href="https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/clase-02_bondad-de-ajuste-y-aleatoriedad.html"><b>⬇️ Descargar</b></a> · <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html"><b>Abrir</b></a> · <a href="practicas-dirigidas/PD2">PD2</a> · <a href="practicas-calificadas/PC2">PC2</a> · <a href="clases/02_bondad-de-ajuste-y-aleatoriedad/02_bondad-de-ajuste-y-aleatoriedad.R">Script</a> · <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra.html#c2"><b>Material extra</b></a></p>
 </td>
 </tr>
 <tr>
@@ -36,13 +36,13 @@
 <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html"><img src="assets/clase-3.svg" width="100%" alt="27 diferencias: signos cuenta cuántas suben y Wilcoxon además pesa su tamaño"></a>
 <h3><a href="clases/03_pareadas-y-dos-independientes/README.md">3. Pareadas y dos independientes</a></h3>
 <p>Antes y después, o dos grupos: signos, Wilcoxon, Mann-Whitney y pruebas de dispersión · PC3 resuelta</p>
-<p><a href="https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/clase-03_pareadas-y-dos-independientes.html"><b>⬇️ Descargar</b></a> · <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html"><b>Abrir</b></a> · <a href="practicas-dirigidas/PD3">PD3</a> · <a href="practicas-calificadas/PC3">PC3</a> · <a href="clases/03_pareadas-y-dos-independientes/03_pareadas-y-dos-independientes.R">Script</a></p>
+<p><a href="https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/clase-03_pareadas-y-dos-independientes.html"><b>⬇️ Descargar</b></a> · <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html"><b>Abrir</b></a> · <a href="practicas-dirigidas/PD3">PD3</a> · <a href="practicas-calificadas/PC3">PC3</a> · <a href="clases/03_pareadas-y-dos-independientes/03_pareadas-y-dos-independientes.R">Script</a> · <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra.html#c3"><b>Material extra</b></a></p>
 </td>
 <td width="50%" valign="top">
 <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html"><img src="assets/clase-4.svg" width="100%" alt="Tres grupos se ordenan juntos y se compara su rango medio con el esperado"></a>
 <h3><a href="clases/04_varias-muestras-independientes/README.md">4. Varias muestras</a></h3>
 <p>Tres o más grupos o mediciones: Kruskal-Wallis, Jonckheere, Friedman, Quade, Page y Cochran · PC4 resuelta</p>
-<p><a href="https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/clase-04_varias-muestras-independientes.html"><b>⬇️ Descargar</b></a> · <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html"><b>Abrir</b></a> · <a href="practicas-dirigidas/PD4">PD4</a> · <a href="practicas-calificadas/PC4">PC4</a> · <a href="clases/04_varias-muestras-independientes/04_varias-muestras-independientes.R">Script</a></p>
+<p><a href="https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/clase-04_varias-muestras-independientes.html"><b>⬇️ Descargar</b></a> · <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html"><b>Abrir</b></a> · <a href="practicas-dirigidas/PD4">PD4</a> · <a href="practicas-calificadas/PC4">PC4</a> · <a href="clases/04_varias-muestras-independientes/04_varias-muestras-independientes.R">Script</a> · <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra.html#c4"><b>Material extra</b></a></p>
 </td>
 </tr>
 </table>
