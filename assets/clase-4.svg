@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" font-family="system-ui,sans-serif">
+<title>Tres grupos en una sola fila: Se ordenan juntos y se compara el rango medio</title>
+<style>.ab,.ce{transform-box:fill-box}.ab{transform-origin:bottom}.ce{transform-origin:center}@keyframes k0{0%{opacity:0}2%{opacity:0}4%{opacity:1}20%{opacity:1}22%{opacity:0}100%{opacity:0}}@keyframes k1{0%{opacity:0}26%{opacity:0}28%{opacity:1}96%{opacity:1}98%{opacity:0}100%{opacity:0}}@keyframes k2{0%{opacity:0}38%{opacity:0}40%{opacity:1}96%{opacity:1}98%{opacity:0}100%{opacity:0}}@keyframes k3{0%{transform:translate(0.0px,0.0px)}16%{transform:translate(0.0px,0.0px)}26%{transform:none}96%{transform:none}98%{transform:translate(0.0px,0.0px)}100%{transform:translate(0.0px,0.0px)}}@keyframes k4{0%{opacity:0}2%{opacity:0}4%{opacity:1}13%{opacity:1}15%{opacity:0}100%{opacity:0}}@keyframes k5{0%{opacity:0}27%{opacity:0}29%{opacity:1}96%{opacity:1}98%{opacity:0}100%{opacity:0}}@keyframes k6{0%{transform:translate(23.3px,0.0px)}16%{transform:translate(23.3px,0.0px)}26%{transform:none}96%{transform:none}98%{transform:translate(23.3px,0.0px)}100%{transform:translate(23.3px,0.0px)}}@keyframes k7{0%{transform:translate(20.0px,0.0px)}16%{transform:translate(20.0px,0.0px)}26%{transform:none}96%{transform:none}98%{transform:translate(20.0px,0.0px)}100%{transform:translate(20.0px,0.0px)}}@keyframes k8{0%{opacity:0}52%{opacity:0}54%{opacity:1}96%{opacity:1}98%{opacity:0}100%{opacity:0}}@keyframes k9{0%{transform:translate(16.7px,0.0px)}16%{transform:translate(16.7px,0.0px)}26%{transform:none}96%{transform:none}98%{transform:translate(16.7px,0.0px)}100%{transform:translate(16.7px,0.0px)}}@keyframes k10{0%{transform:translate(13.3px,0.0px)}16%{transform:translate(13.3px,0.0px)}26%{transform:none}96%{transform:none}98%{transform:translate(13.3px,0.0px)}100%{transform:translate(13.3px,0.0px)}}@keyframes k11{0%{transform:translate(6.7px,0.0px)}16%{transform:translate(6.7px,0.0px)}26%{transform:none}96%{transform:none}98%{transform:translate(6.7px,0.0px)}100%{transform:translate(6.7px,0.0px)}}@keyframes k12{0%{opacity:0}59%{opacity:0}61%{opacity:1}96%{opacity:1}98%{opacity:0}100%{opacity:0}}@keyframes k13{0%{transform:translate(10.0px,0.0px)}16%{transform:translate(10.0px,0.0px)}26%{transform:none}96%{transform:none}98%{transform:translate(10.0px,0.0px)}100%{transform:translate(10.0px,0.0px)}}@keyframes k14{0%{transform:translate(3.3px,0.0px)}16%{transform:translate(3.3px,0.0px)}26%{transform:none}96%{transform:none}98%{transform:translate(3.3px,0.0px)}100%{transform:translate(3.3px,0.0px)}}@keyframes k15{0%{opacity:0}66%{opacity:0}68%{opacity:1}96%{opacity:1}98%{opacity:0}100%{opacity:0}}@keyframes k16{0%{opacity:0}78%{opacity:0}80%{opacity:1}96%{opacity:1}98%{opacity:0}100%{opacity:0}}@media (prefers-reduced-motion:no-preference){.k0{animation:k0 13s ease-in-out -11.2s infinite}.k1{animation:k1 13s ease-in-out -11.2s infinite}.k2{animation:k2 13s ease-in-out -11.2s infinite}.k3{animation:k3 13s ease-in-out -11.2s infinite}.k4{animation:k4 13s ease-in-out -11.2s infinite}.k5{animation:k5 13s ease-in-out -11.2s infinite}.k6{animation:k6 13s ease-in-out -11.2s infinite}.k7{animation:k7 13s ease-in-out -11.2s infinite}.k8{animation:k8 13s ease-in-out -11.2s infinite}.k9{animation:k9 13s ease-in-out -11.2s infinite}.k10{animation:k10 13s ease-in-out -11.2s infinite}.k11{animation:k11 13s ease-in-out -11.2s infinite}.k12{animation:k12 13s ease-in-out -11.2s infinite}.k13{animation:k13 13s ease-in-out -11.2s infinite}.k14{animation:k14 13s ease-in-out -11.2s infinite}.k15{animation:k15 13s ease-in-out -11.2s infinite}.k16{animation:k16 13s ease-in-out -11.2s infinite}}</style>
+<rect width="440" height="260" rx="14" fill="#0d1117"/>
+<text x="20.0" y="30.0" fill="#e6edf3" font-size="17" font-weight="700" text-anchor="start">Tres grupos en una sola fila</text>
+<text x="20.0" y="49.4" fill="#8b949e" font-size="12.5" font-weight="400" text-anchor="start">Se ordenan juntos y se compara el rango medio</text>
+<g class="k0" opacity="0"><text x="56.0" y="80.0" fill="#8b949e" font-size="13" font-weight="400" text-anchor="start">valores</text></g>
+<g class="k1"><text x="56.0" y="80.0" fill="#8b949e" font-size="13" font-weight="400" text-anchor="start">rangos</text></g>
+<g class="k2"><path d="M176,88V226" stroke="#fb923c" stroke-width="2.2" stroke-dasharray="6 5"/></g>
+<text x="26.0" y="115.0" fill="#e6edf3" font-size="16" font-weight="700" text-anchor="middle">X</text>
+<path d="M44,110H308" stroke="#30363d" stroke-width="1.5"/>
+<g class="k3"><circle cx="56" cy="110" r="12" fill="#58a6ff"/></g>
+<g class="k4" opacity="0"><text x="56.0" y="114.5" fill="#0d1117" font-size="13" font-weight="700" text-anchor="middle">2</text></g>
+<g class="k5"><text x="56.0" y="114.5" fill="#0d1117" font-size="13" font-weight="700" text-anchor="middle">1</text></g>
+<g class="k6"><circle cx="86" cy="110" r="12" fill="#58a6ff"/></g>
+<g class="k4" opacity="0"><text x="109.3" y="114.5" fill="#0d1117" font-size="13" font-weight="700" text-anchor="middle">4</text></g>
+<g class="k5"><text x="86.0" y="114.5" fill="#0d1117" font-size="13" font-weight="700" text-anchor="middle">2</text></g>
+<g class="k7"><circle cx="116" cy="110" r="12" fill="#58a6ff"/></g>
+<g class="k4" opacity="0"><text x="136.0" y="114.5" fill="#0d1117" font-size="13" font-weight="700" text-anchor="middle">5</text></g>
+<g class="k5"><text x="116.0" y="114.5" fill="#0d1117" font-size="13" font-weight="700" text-anchor="middle">3</text></g>
+<g class="k8"><path d="M176,127H86.0" stroke="#c084fc" stroke-width="5"/><path d="M86.0,121v12" stroke="#c084fc" stroke-width="3"/></g>
+<g class="k8"><text x="420.0" y="115.0" fill="#c084fc" font-size="17" font-weight="700" text-anchor="end">2.00</text></g>
+<text x="26.0" y="161.0" fill="#e6edf3" font-size="16" font-weight="700" text-anchor="middle">Y</text>
+<path d="M44,156H308" stroke="#30363d" stroke-width="1.5"/>
+<g class="k9"><circle cx="146" cy="156" r="12" fill="#58a6ff"/></g>
+<g class="k4" opacity="0"><text x="162.7" y="160.5" fill="#0d1117" font-size="13" font-weight="700" text-anchor="middle">6</text></g>
+<g class="k5"><text x="146.0" y="160.5" fill="#0d1117" font-size="13" font-weight="700" text-anchor="middle">4</text></g>
+<g class="k10"><circle cx="176" cy="156" r="12" fill="#58a6ff"/></g>
+<g class="k4" opacity="0"><text x="189.3" y="160.5" fill="#0d1117" font-size="13" font-weight="700" text-anchor="middle">7</text></g>
+<g class="k5"><text x="176.0" y="160.5" fill="#0d1117" font-size="13" font-weight="700" text-anchor="middle">5</text></g>
+<g class="k11"><circle cx="236" cy="156" r="12" fill="#58a6ff"/></g>
+<g class="k4" opacity="0"><text x="242.7" y="160.5" fill="#0d1117" font-size="13" font-weight="700" text-anchor="middle">9</text></g>
+<g class="k5"><text x="236.0" y="160.5" fill="#0d1117" font-size="13" font-weight="700" text-anchor="middle">7</text></g>
+<g class="k12"><path d="M176,173H186.0" stroke="#c084fc" stroke-width="5"/><path d="M186.0,167v12" stroke="#c084fc" stroke-width="3"/></g>
+<g class="k12"><text x="420.0" y="161.0" fill="#c084fc" font-size="17" font-weight="700" text-anchor="end">5.33</text></g>
+<text x="26.0" y="207.0" fill="#e6edf3" font-size="16" font-weight="700" text-anchor="middle">Z</text>
+<path d="M44,202H308" stroke="#30363d" stroke-width="1.5"/>
+<g class="k13"><circle cx="206" cy="202" r="12" fill="#58a6ff"/></g>
+<g class="k4" opacity="0"><text x="216.0" y="206.5" fill="#0d1117" font-size="13" font-weight="700" text-anchor="middle">8</text></g>
+<g class="k5"><text x="206.0" y="206.5" fill="#0d1117" font-size="13" font-weight="700" text-anchor="middle">6</text></g>
+<g class="k14"><circle cx="266" cy="202" r="12" fill="#58a6ff"/></g>
+<g class="k4" opacity="0"><text x="269.3" y="206.5" fill="#0d1117" font-size="13" font-weight="700" text-anchor="middle">10</text></g>
+<g class="k5"><text x="266.0" y="206.5" fill="#0d1117" font-size="13" font-weight="700" text-anchor="middle">8</text></g>
+<g class="k3"><circle cx="296" cy="202" r="12" fill="#58a6ff"/></g>
+<g class="k4" opacity="0"><text x="296.0" y="206.5" fill="#0d1117" font-size="13" font-weight="700" text-anchor="middle">11</text></g>
+<g class="k5"><text x="296.0" y="206.5" fill="#0d1117" font-size="13" font-weight="700" text-anchor="middle">9</text></g>
+<g class="k15"><path d="M176,219H256.0" stroke="#c084fc" stroke-width="5"/><path d="M256.0,213v12" stroke="#c084fc" stroke-width="3"/></g>
+<g class="k15"><text x="420.0" y="207.0" fill="#c084fc" font-size="17" font-weight="700" text-anchor="end">7.67</text></g>
+<g class="k2"><text x="176.0" y="243.0" fill="#fb923c" font-size="13" font-weight="400" text-anchor="middle">esperado: 5</text></g>
+<g class="k8"><text x="420.0" y="80.0" fill="#8b949e" font-size="13" font-weight="400" text-anchor="end">rango medio</text></g>
+<g class="k16"><text x="420.0" y="243.0" fill="#e6edf3" font-size="14" font-weight="700" text-anchor="end">H = 6.49 · p = 0.039</text></g>
+</svg>
