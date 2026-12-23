@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 3 · Pareadas y dos independientes — Estadística No Paramétrica</title>
+<style>/*KATEX_CSS*/</style>
+<style>
+:root{--tx:#1f2937;--su:#6b7280;--bg:#fbfbfa;--ca:#fff;--li:#e5e7eb;--ac:#0f766e;--ac2:#e07a5f;--cod:#f4f5f7;--sal:#10231f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pagina{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1180px;margin:0 auto;gap:0 36px;padding:0 20px}
+nav.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:28px 0;font-size:14px}
+nav.toc b{display:block;margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--su)}
+nav.toc a{display:block;padding:4px 10px;border-left:2px solid var(--li);color:var(--su);text-decoration:none}
+nav.toc a:hover,nav.toc a.on{color:var(--ac);border-color:var(--ac)}
+nav.toc a.sub{padding-left:22px;font-size:13px}
+main{min-width:0;padding:34px 0 80px}
+header h1{font-size:2rem;line-height:1.2;margin:0 0 6px}
+header p{margin:4px 0;color:var(--su)}
+h2{font-size:1.5rem;margin:56px 0 6px;padding-top:18px;border-top:1px solid var(--li)}
+h2 small{display:block;font-size:.9rem;font-weight:500;color:var(--su);margin-top:2px}
+h3{font-size:1.15rem;margin:28px 0 6px}
+h4{font-size:1rem;margin:20px 0 4px;color:var(--ac)}
+p,li{max-width:76ch}
+a{color:var(--ac)}
+table{border-collapse:collapse;margin:12px 0;font-size:.95rem}
+th,td{border:1px solid var(--li);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#f3f4f6}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.caja{border-left:4px solid var(--ac);background:#f0f9f7;padding:10px 16px;margin:14px 0;border-radius:0 6px 6px 0}
+.caja.ojo{border-color:#d97706;background:#fff7ed}
+.caja b.t{display:block;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--su)}
+.caja p{margin:.4em 0}
+.formula{margin:10px 0;overflow-x:auto;overflow-y:hidden}
+.ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--li);border:1px solid var(--li);border-radius:8px;overflow:hidden;margin:12px 0 18px}
+.ficha>div{background:#fff;padding:9px 12px;font-size:.93rem;line-height:1.45}
+.ficha>div b{display:block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ac);margin-bottom:2px}
+.ficha>div.wide{grid-column:1/-1;background:#f7faf9}
+.mapa{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.rama{border:1px solid var(--li);border-radius:10px;background:#fff;padding:10px 12px}
+.rama h4{margin:0 0 2px}
+.rama small{color:var(--su);display:block;margin-bottom:8px}
+.nodo{display:block;border:1px solid #b7ddd6;background:#effaf7;border-radius:7px;padding:6px 10px;text-decoration:none;color:var(--tx);font-size:.92rem;line-height:1.35}
+.nodo:hover{background:#dff3ee}
+.nodo .sb{display:block;color:var(--su);font-size:.8rem}
+.flecha{text-align:center;color:var(--su);font-size:.8rem;line-height:1.25;margin:3px 0}
+.ejemplo{border:1px dashed #9ca3af;border-radius:8px;padding:2px 16px 8px;margin:14px 0;background:#fcfcfb}
+.ejemplo>b.t{display:inline-block;margin:10px 0 0;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--su)}
+details.res>summary,details.ejemplo>summary{cursor:pointer;color:var(--ac);font-size:.88rem;font-weight:600;padding:5px 0}
+details.ejemplo>summary{padding:9px 0 5px}
+.prob{background:var(--ca);border:1px solid var(--li);border-radius:10px;padding:6px 22px 18px;margin:22px 0}
+.prob>h3{margin:14px 0 4px}
+.enun{background:#f3f4f6;border-radius:6px;padding:8px 14px;margin:8px 0 14px}
+.enun small{color:var(--su)}
+.pasos{list-style:none;padding:0;margin:14px 0;counter-reset:p}
+.pasos>li{display:grid;grid-template-columns:34px 1fr;gap:0 10px;margin:0 0 14px;max-width:none}
+.pasos>li::before{counter-increment:p;content:counter(p);background:var(--ac);color:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-weight:700;font-size:.9rem;margin-top:2px}
+.pasos>li.cod::before{background:#475569}
+.uso{display:block;margin-top:4px;font-size:.86rem;color:var(--su);border-left:3px solid #cfe7e2;padding-left:9px}
+.concl{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:6px;padding:8px 14px}
+.concl.si{background:#fff1ee;border-color:#f6c5b9}
+pre{margin:8px 0;padding:12px 14px;border-radius:6px;overflow-x:auto;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:2}
+pre.codigo{background:var(--cod);border:1px solid var(--li);position:relative}
+pre.salida{background:var(--sal);color:#d1fae5}
+pre.salida::before{content:"salida de R";display:block;font:11px system-ui;letter-spacing:.06em;text-transform:uppercase;color:#6ee7b7;margin-bottom:6px}
+button.cp{position:absolute;right:8px;top:8px;font:12px system-ui;border:1px solid var(--li);background:#fff;border-radius:4px;padding:2px 8px;cursor:pointer;color:var(--su)}
+code.i{overflow-wrap:anywhere;background:#eef0f3;padding:1px 5px;border-radius:3px;font:.88em ui-monospace,Menlo,Consolas,monospace}
+figure{margin:14px 0}figure svg{max-width:100%;height:auto}
+figcaption{font-size:.88rem;color:var(--su)}
+.chip{display:inline-block;font-size:.78rem;background:#e6f4f1;color:var(--ac);border-radius:99px;padding:1px 9px;font-weight:600}
+@media(max-width:900px){.pagina{display:block;padding:0 14px}nav.toc{position:static;max-height:none;padding:14px 0;border-bottom:1px solid var(--li)}nav.toc a.sub{display:none}.prob{padding:2px 12px 12px}.mapa{grid-template-columns:1fr}}
+@media print{nav.toc{display:none}.pagina{display:block}.prob{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<div class="pagina">
+<nav class="toc" id="toc"><b>Clase 3</b></nav>
+<main>
+<header>
+<p class="chip">Estadística No Paramétrica · 2026-II</p>
+<h1>Clase 3 — Muestras pareadas y dos muestras independientes</h1>
+<p>Signos, Wilcoxon, Grambsch, McCulloch, KS, rachas, Mann-Whitney, Fligner-Policello, Conover, Moses, Mood, Ansari-Bradley, Siegel-Tukey y Miller, con el <i>Caso 3</i> (50 usuarios) y la PC3.</p>
+<div class="caja ojo"><b class="t">De dónde sale cada cosa</b><p>El <b>código</b> parte del script del profesor; la <b>teoría</b> y los enunciados de los problemas 1 a 11 son míos. La <a href="#pc3">PC3</a> sí es suya. Uso $\alpha=0.04$, el de la PC3.</p></div>
+</header>
+
+<h2 id="hoja">Hoja resumen</h2>
+<div class="scroll"><table>
+<tr><th>Diseño</th><th>Pregunta</th><th>Prueba</th><th>Supuesto clave</th><th>En R</th></tr>
+<tr><td rowspan="3">Pareado</td><td rowspan="2">posición</td><td><a href="#signos">Signos</a></td><td>ninguno de forma</td><td><code class="i">SIGN.test(x, y)</code></td></tr>
+<tr><td><a href="#wil">Wilcoxon pareado</a></td><td>diferencias simétricas</td><td><code class="i">wilcox.exact(paired=TRUE)</code></td></tr>
+<tr><td>dispersión</td><td><a href="#disp2">Grambsch, McCulloch</a></td><td>pares independientes</td><td><code class="i">grambsch.Var.test</code>, <code class="i">mcculloch.Var.test</code></td></tr>
+<tr><td rowspan="6">Independiente</td><td>cualquier diferencia</td><td><a href="#forma">KS, rachas</a></td><td>continuas</td><td><code class="i">ks.test</code>, <code class="i">RunsTest</code></td></tr>
+<tr><td rowspan="2">posición</td><td><a href="#mw">Mann-Whitney</a></td><td>misma forma y dispersión</td><td><code class="i">wilcox.exact</code></td></tr>
+<tr><td><a href="#fp">Fligner-Policello</a></td><td>simétricas (admite dispersiones distintas)</td><td><code class="i">fp.test</code></td></tr>
+<tr><td rowspan="2">dispersión</td><td><a href="#disp">Mood, Ansari-Bradley, Siegel-Tukey, Conover</a></td><td>medianas iguales (Conover centra cada grupo)</td><td><code class="i">mood.test</code>, <code class="i">ansari.exact</code>, <code class="i">conover_test</code></td></tr>
+<tr><td><a href="#disp">Miller (jackknife)</a></td><td>no pide medianas iguales</td><td><code class="i">miller.jack</code></td></tr>
+<tr><td>valores extremos</td><td><a href="#moses">Moses</a></td><td>control y experimental definidos</td><td><code class="i">MosesTest</code></td></tr>
+</table></div>
+
+<h2 id="mapa">0. Cómo se conectan<small>Primero el diseño, luego qué quieres comparar</small></h2>
+<p><b>¿Las dos columnas son la misma gente?</b> Si lo son, es pareado y se trabaja con las diferencias o con los pares. Si no, son dos muestras independientes. Después decide <b>qué</b> puede diferir: la posición, la dispersión o la forma.</p>
+{{fig:t_pares|A la izquierda cada línea es una persona; a la derecha no hay líneas que trazar.}}
+{{fig:t_formas|Las tres maneras de ser distintos.}}
+<p>Empieza por la izquierda, responde cada pregunta y haz clic en la prueba. El cuadro de todo el curso está en el <a href="mapa-general.html">mapa general</a>.</p>
+{{mapa}}
+{{code:prep}}
+{{out:prep}}
+<h2 id="signos">1. Signos para pares<small>La binomial sobre las diferencias</small></h2><div class="ficha">
+<div><b>Qué compara</b>Cuántos mejoran y cuántos empeoran.</div><div><b>Esperado bajo $H_0$</b>Mitad y mitad.</div>
+<div><b>Distancia</b>$S$ = número de diferencias positivas.</div><div><b>Referencia</b>Binomial($n,0.5$) sin empates.</div>
+<div class="wide"><b>Conexión</b>Es la binomial de las clases 1 y 2, ahora sobre $d_i=x_i-y_i$.</div></div><h3>Teoría</h3><p>Se calcula $d_i$ para cada persona y solo se mira su signo. Si no hay efecto, $P(d\gt0)=P(d\lt0)=0.5$. Los ceros se eliminan. No pide nada sobre la forma, pero ignora cuánto cambió cada uno.</p><div class="prob" id="p1">
+<h3>Problema 1 · ¿Mejoró la valoración de la web? (hombres) <span class="chip">signos</span></h3>
+<div class="enun"><b>Enunciado (propuesto).</b> ¿La puntuación <code class="i">WebD</code> (después) es mayor que <code class="i">WebA</code> (antes) en los hombres?</div>
+<p><b>¿Por qué esta prueba?</b> Misma persona, dos mediciones, puntajes ordinales.</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0:M_d=0$ &nbsp; $H_1:M_d\gt0$, con $d=$ después − antes.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.04$.</div></li>
+<li><div><b>p-valor.</b> 13 positivas, 7 negativas, 7 ceros. $n=20$, $p=0.132$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl"><b>No se rechaza $H_0$</b>: no hay evidencia de mejora.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p1}}
+{{out:p1}}
+{{check:p1|0.131588}}
+{{check:p1|0.1317762}}
+
+</div>
+<h2 id="wil">2. Wilcoxon para pares<small>Signos más cuánto cambió</small></h2><div class="ficha">
+<div><b>Qué compara</b>Rangos de las mejoras contra rangos de los retrocesos.</div><div><b>Esperado bajo $H_0$</b>$E(V)=n(n+1)/4$</div>
+<div><b>Distancia</b>$V$ = suma de rangos de las $d_i$ positivas.</div><div><b>Referencia</b>Exacta o normal.</div>
+<div class="wide"><b>Conexión</b>Es el Wilcoxon de una muestra de la clase 2 aplicado a las diferencias con $M_0=0$.</div></div><h3>Teoría</h3><p>Se ordenan los $|d_i|$, se asignan rangos y se suman los de las diferencias positivas. Gana potencia respecto a signos, a cambio de suponer que las <b>diferencias</b> son simétricas.</p><div class="prob" id="p2">
+<h3>Problema 2 · La misma pregunta con rangos <span class="chip">Wilcoxon</span></h3>
+<div class="enun"><b>Enunciado (propuesto).</b> Repite el problema 1 usando la magnitud del cambio.</div>
+<p><b>¿Por qué esta prueba?</b> La simetría de las diferencias no se rechaza ($p=0.052$), aunque por poco.</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0:M_d=0$ &nbsp; $H_1:M_d\gt0$.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.04$.</div></li>
+<li><div><b>p-valor.</b> $V=141.5$, $p=0.090$. IC 96 % de la mediana del cambio: $(-0.5;\ 1.5)$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl"><b>No se rechaza $H_0$</b>. El p-valor baja respecto a signos, pero no alcanza.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p2}}
+{{out:p2}}
+{{check:p2|p-value = 0.08962}}
+{{check:p2|0.05151}}
+
+</div>
+<h2 id="disp2">3. Dispersión en pares: Grambsch y McCulloch<small>¿Cambió la variabilidad?</small></h2><div class="ficha">
+<div><b>Qué compara</b>La dispersión antes y después, en las mismas personas.</div><div><b>Esperado bajo $H_0$</b>Varianzas iguales.</div>
+<div><b>Distancia</b>Relación entre suma y diferencia de cada par.</div><div><b>Referencia</b>Normal o exacta.</div>
+<div class="wide"><b>Conexión</b>Si $x$ e $y$ tienen la misma dispersión, $S=x+y$ y $D=x-y$ no están correlacionadas.</div></div><h3>Teoría</h3><p>No se puede usar una prueba de dos muestras porque las mediciones están ligadas. El truco: $\text{Cov}(x+y,\;x-y)=\text{Var}(x)-\text{Var}(y)$. Probar varianzas iguales es probar que la suma y la diferencia no se asocian. <b>McCulloch</b> (Pitman-Morgan con rangos) usa la correlación de Spearman entre $S$ y $D$; <b>Grambsch</b> usa la media de $(x_i-y_i)(x_i+y_i-\bar x-\bar y)$ estandarizada.</p><div class="prob" id="p3">
+<h3>Problema 3 · ¿Se redujo la dispersión de la valoración? <span class="chip">Grambsch</span></h3>
+<div class="enun"><b>Enunciado (propuesto).</b> ¿La puntuación de los hombres es ahora menos dispersa que antes?</div>
+<p><b>¿Por qué esta prueba?</b> Muestras pareadas y la pregunta es sobre variabilidad.</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0:\sigma^2_{antes}=\sigma^2_{después}$ &nbsp; $H_1:\sigma^2_{antes}\gt\sigma^2_{después}$.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.04$.</div></li>
+<li><div><b>p-valor.</b> Varianzas 1.49 y 1.01; $z=0.972$, $p=0.166$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl"><b>No se rechaza $H_0$</b>: la reducción observada no es significativa.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p3}}
+{{out:p3}}
+{{check:p3|p-value = 0.1655}}
+
+</div>
+<div class="prob" id="p4">
+<h3>Problema 4 · La misma pregunta con rangos <span class="chip">McCulloch</span></h3>
+<div class="enun"><b>Enunciado (propuesto).</b> Confirma el problema 3.</div>
+
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> Las del problema 3.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.04$.</div></li>
+<li><div><b>p-valor.</b> $\rho=0.216$ entre suma y diferencia, $p=0.140$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl"><b>No se rechaza $H_0$</b>.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p4}}
+{{out:p4}}
+{{check:p4|0.2155681}}
+{{check:p4|p-value = 0.14}}
+
+</div>
+<h2 id="forma">4. ¿Las dos distribuciones son iguales? KS y rachas<small>El primer paso con muestras independientes</small></h2><div class="ficha">
+<div><b>Qué compara</b>Las dos distribuciones completas.</div><div><b>Esperado bajo $H_0$</b>La misma.</div>
+<div><b>Distancia</b>KS: $D=\sup|F_1-F_2|$. Rachas: número de rachas al mezclar y ordenar.</div><div><b>Referencia</b>Exacta o asintótica.</div>
+<div class="wide"><b>Conexión</b>Son el KS y las rachas de la clase 2, ahora comparando dos muestras.</div></div><h3>Teoría</h3><p><b>KS</b> compara las dos escaleras acumuladas. <b>Wald-Wolfowitz</b> junta los datos, los ordena y anota de qué grupo es cada uno: si las distribuciones son iguales se mezclan bien (muchas rachas); si difieren, quedan agrupados (pocas rachas), así que la prueba es de cola izquierda en la versión clásica. Detectan cualquier diferencia, pero por eso tienen poca potencia para una en particular.</p><div class="prob" id="p5">
+<h3>Problema 5 · Ingresos de hombres y mujeres <span class="chip">Kolmogorov-Smirnov</span></h3>
+<div class="enun"><b>Enunciado (propuesto).</b> ¿Los ingresos se distribuyen igual en hombres y mujeres?</div>
+<p><b>¿Por qué esta prueba?</b> Dos grupos independientes y variable continua; se pregunta por toda la distribución.</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0:F_H=F_M$ &nbsp; $H_1:F_H\ne F_M$.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.04$.</div></li>
+<li><div><b>p-valor.</b> $D=0.258$, $p=0.281$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl"><b>No se rechaza $H_0$</b>: no hay evidencia de distribuciones distintas.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p5}}
+{{out:p5}}
+{{check:p5|p-value = 0.2808}}
+{{fig:p5_fig|La mayor separación vertical entre las dos escaleras es D.}}
+</div>
+<div class="prob" id="p6">
+<h3>Problema 6 · La misma pregunta con rachas <span class="chip">Wald-Wolfowitz</span></h3>
+<div class="enun"><b>Enunciado (propuesto).</b> Confirma el problema 5.</div>
+
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> Las del problema 5.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.04$.</div></li>
+<li><div><b>p-valor.</b> 27 rachas, $z=0.190$, $p=0.849$. Hay empates entre grupos, así que es aproximado.</div></li>
+<li><div><b>Conclusión.</b><div class="concl"><b>No se rechaza $H_0$</b>.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p6}}
+{{out:p6}}
+{{check:p6|p-value = 0.8494}}
+
+</div>
+<h2 id="mw">5. Mann-Whitney (Wilcoxon de suma de rangos)<small>Posición con muestras independientes</small></h2><div class="ficha">
+<div><b>Qué compara</b>Los rangos de un grupo dentro de la mezcla.</div><div><b>Esperado bajo $H_0$</b>$E(W)=n_1(N+1)/2$</div>
+<div><b>Distancia</b>$W$ = suma de rangos del grupo 1, o $U=W-n_1(n_1+1)/2$.</div><div><b>Referencia</b>Exacta o normal.</div>
+<div class="wide"><b>Conexión</b>Misma idea de rangos que Wilcoxon, pero sin pares. Para $k$ grupos es Kruskal-Wallis (clase 4).</div></div><h3>Teoría</h3><p>$U$ cuenta en cuántos pares (uno de cada grupo) gana el primero. Para concluir sobre <b>medianas</b> las dos distribuciones deben tener la misma forma y dispersión, difiriendo solo en un desplazamiento. Se puede contrastar un desplazamiento distinto de cero con <code class="i">mu=</code>.</p>
+<details class="ejemplo"><summary>Ejemplo a mano · rangos y U</summary>
+{{code:e_mw}}
+{{out:e_mw}}
+{{check:e_mw|0.1142857}}
+</details><div class="prob" id="p7">
+<h3>Problema 7 · ¿Las mujeres ganan más de 10 soles por encima de los hombres? <span class="chip">Mann-Whitney</span></h3>
+<div class="enun"><b>Enunciado (propuesto).</b> ¿La mediana de ingreso femenino supera en más de 10 soles a la masculina?</div>
+<p><b>¿Por qué esta prueba?</b> Independientes, y KS no rechazó que las distribuciones sean iguales.</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0:M_F-M_H=10$ &nbsp; $H_1:M_F-M_H\gt10$.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.04$.</div></li>
+<li><div><b>p-valor.</b> $W=268$, $p=0.796$. IC 96 % de la diferencia: $(-540;\ 310)$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl"><b>No se rechaza $H_0$</b>. En la muestra la mediana femenina (1500) es incluso menor que la masculina (1832).</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p7}}
+{{out:p7}}
+{{check:p7|p-value = 0.7957}}
+
+</div>
+<h2 id="fp">6. Fligner-Policello<small>Posición cuando las dispersiones pueden ser distintas</small></h2><div class="ficha">
+<div><b>Qué compara</b>Cuántos del otro grupo supera cada dato.</div><div><b>Esperado bajo $H_0$</b>Medianas iguales.</div>
+<div><b>Distancia</b>Las «colocaciones» estandarizadas con sus propias varianzas.</div><div><b>Referencia</b>Normal.</div>
+<div class="wide"><b>Conexión</b>Es a Mann-Whitney lo que la $t$ de Welch es a la $t$ clásica.</div></div><h3>Teoría</h3><p>Para cada dato se cuenta cuántos del otro grupo quedan debajo (su colocación). No exige igual forma ni dispersión, pero sí que <b>cada</b> distribución sea simétrica.</p><div class="prob" id="p8">
+<h3>Problema 8 · Familiaridad según género <span class="chip">Fligner-Policello</span></h3>
+<div class="enun"><b>Enunciado (propuesto).</b> ¿La familiaridad con la tecnología difiere en mediana entre mujeres y hombres?</div>
+<p><b>¿Por qué esta prueba?</b> Ambos grupos son simétricos ($p=0.83$ y $0.46$) con desviaciones distintas (1.30 y 1.59). Con ingresos no se podría: el de los hombres es asimétrico ($p=0.037$).</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0:M_F=M_H$ &nbsp; $H_1:M_F\ne M_H$.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.04$.</div></li>
+<li><div><b>p-valor.</b> Estadístico 5.398, $p=6.75\times10^{-8}$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl si"><b>Se rechaza $H_0$</b>: la familiaridad mediana difiere entre géneros.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p8}}
+{{out:p8}}
+{{check:p8|6.75e-08}}
+{{check:p8|0.0368968}}
+<h4>Potencia frente a la t de Student</h4>{{code:p8_pot}}{{out:p8_pot}}{{check:p8_pot|86.9         85.4         87.7}}<p>Con datos normales las tres tienen potencia parecida (85 a 88 %): usar rangos cuesta muy poco.</p>
+</div>
+<h2 id="disp">7. Dispersión con dos muestras<small>Mood, Ansari-Bradley, Siegel-Tukey, Conover y Miller</small></h2><p>Todas preguntan si un grupo está más <b>esparcido</b>. La idea: ordenar todo junto y puntuar cada posición de modo que los extremos se noten. Si un grupo acumula puntajes de extremo, es más disperso.</p>
+{{fig:t_rangos|Puntaje que cada prueba da a diez datos ordenados. En Ansari-Bradley un puntaje alto es «central»; en Mood, «extremo».}}
+<div class="scroll"><table><tr><th>Prueba</th><th>Puntaje</th><th>Requisito</th></tr>
+<tr><td>Ansari-Bradley</td><td>rangos 1, 2, 3… desde los dos extremos hacia el centro</td><td>medianas iguales</td></tr>
+<tr><td>Siegel-Tukey</td><td>alterna: 1 al menor, 2 y 3 a los mayores, 4 y 5 a los menores…</td><td>medianas iguales; se lee con tablas de Mann-Whitney</td></tr>
+<tr><td>Mood</td><td>(rango − rango central)²</td><td>medianas iguales</td></tr>
+<tr><td>Conover</td><td>rangos² de $|x-\bar x_{grupo}|$</td><td>centra cada grupo</td></tr>
+<tr><td>Miller</td><td>jackknife sobre las varianzas</td><td>no pide medianas iguales; pide colas finitas</td></tr></table></div>
+<div class="caja ojo"><b class="t">Cuidado con la dirección</b><p>En las funciones de R de arriba, <code class="i">alternative="greater"</code> significa «el primer grupo es <b>más disperso</b>», aunque en Ansari-Bradley eso corresponda a un estadístico pequeño.</p></div><div class="prob" id="p9">
+<h3>Problema 9 · Horas de uso según género <span class="chip">Conover</span></h3>
+<div class="enun"><b>Enunciado (propuesto).</b> ¿La dispersión de las horas difiere entre mujeres y hombres?</div>
+<p><b>¿Por qué esta prueba?</b> No exige medianas iguales porque centra cada grupo.</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0:\theta_F=\theta_M$ &nbsp; $H_1:\theta_F\ne\theta_M$.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.04$.</div></li>
+<li><div><b>p-valor.</b> $Z=-0.356$, $p=0.722$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl"><b>No se rechaza $H_0$</b>.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p9}}
+{{out:p9}}
+{{check:p9|p-value = 0.7222}}
+
+</div>
+<div class="prob" id="p11">
+<h3>Problema 11 · Dispersión del ingreso: cuatro pruebas <span class="chip">Mood · AB · ST · Miller</span></h3>
+<div class="enun"><b>Enunciado (propuesto).</b> ¿El ingreso de los hombres es más disperso que el de las mujeres?</div>
+<p><b>¿Por qué esta prueba?</b> Las medianas no difieren de forma significativa (Wilcoxon, $p=0.57$), así que las tres primeras son aplicables.</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0:\sigma_H=\sigma_M$ &nbsp; $H_1:\sigma_H\gt\sigma_M$.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.04$.</div></li>
+<li><div><b>p-valor.</b> Mood 0.291 · Ansari-Bradley 0.840 · Siegel-Tukey 0.835 · Miller 0.673.</div></li>
+<li><div><b>Conclusión.</b><div class="concl">Ninguna rechaza: no hay evidencia de mayor dispersión en los hombres (desviaciones 699 y 649).</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p11}}
+{{out:p11}}
+{{check:p11|p-value = 0.291}}
+{{check:p11|p-value = 0.8404}}
+{{check:p11|p-value = 0.8352}}
+{{check:p11|0.6727}}
+
+</div>
+<h2 id="moses">8. Moses (reacciones extremas)<small>¿Un grupo se va a ambos extremos?</small></h2><div class="ficha">
+<div><b>Qué compara</b>El rango que ocupa el grupo control dentro de la mezcla.</div><div><b>Esperado bajo $H_0$</b>El experimental no tiene más extremos.</div>
+<div><b>Distancia</b>Amplitud de rangos del control, recortando $h$ datos por lado.</div><div><b>Referencia</b>Exacta.</div>
+<div class="wide"><b>Conexión</b>Sirve cuando un tratamiento puede subir a unos y bajar a otros: la mediana no cambia pero los extremos sí.</div></div><h3>Teoría</h3><p>Si los datos del control quedan apretados en el centro de la mezcla (amplitud pequeña), los extremos son del otro grupo. <code class="i">extreme=</code> recorta datos del control para que un atípico no domine. El <b>primer argumento</b> es el control.</p><div class="prob" id="p10">
+<h3>Problema 10 · Extremos en horas de uso <span class="chip">Moses</span></h3>
+<div class="enun"><b>Enunciado (propuesto).</b> Tomando a los hombres como control, ¿las mujeres muestran más valores extremos?</div>
+<p><b>¿Por qué esta prueba?</b> La pregunta es sobre extremos, no sobre la mediana.</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0$: ambos grupos tienen extremos similares. &nbsp; $H_1$: el grupo experimental (mujeres) tiene más.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.04$.</div></li>
+<li><div><b>p-valor.</b> $S=46$, $p=0.129$. El código muestra además el caso con los roles invertidos.</div></li>
+<li><div><b>Conclusión.</b><div class="concl"><b>No se rechaza $H_0$</b>.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p10}}
+{{out:p10}}
+{{check:p10|p-value = 0.1287}}
+
+</div>
+<h2 id="pc3">PC3 del profesor, resuelta<small>Centros geriátricos · α = 0.04</small></h2><p>Intenta cada pregunta antes de abrir la solución.</p>{{code:pc30}}{{out:pc30}}<div class="prob" id="pc3-1">
+<h3>PC3-1 · Efecto del programa en la energía <span class="chip">pregunta 1</span></h3>
+<div class="enun">¿El programa nutricional tuvo efecto significativo en el nivel de energía? Si es así se promociona. Dar un intervalo.</div>
+<details class="ejemplo"><summary>Ver solución (inténtalo antes)</summary>
+<p><b>Prueba:</b> Wilcoxon pareado (mismos adultos antes y después; simetría de las diferencias, $p=0.074$).</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0:M_d=0$ &nbsp; $H_1:M_d\gt0$, $d=$ después − antes. <span class="uso">Se sigue al profesor: «efecto» se entiende como mejora. Leído como «cualquier efecto» sería bilateral; la decisión no cambia.</span></div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.04$.</div></li>
+<li><div><b>p-valor.</b> $V=373.5$, $p=0.484$. IC 96 %: $(-2;\ 2)$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl"><b>No se rechaza $H_0$</b>: no se debe promocionar el programa.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:pc3_1}}
+{{out:pc3_1}}
+{{check:pc3_1|p-value = 0.4842}}
+
+</details>
+</div>
+<div class="prob" id="pc3-2">
+<h3>PC3-2 · Dispersión del IMC antes y después <span class="chip">pregunta 2</span></h3>
+<div class="enun">¿Disminuyó la dispersión del IMC por el programa? Si es así, usar suplementos.</div>
+<details class="ejemplo"><summary>Ver solución (inténtalo antes)</summary>
+<p><b>Prueba:</b> Grambsch (pareada; usa la covarianza entre suma y diferencia).</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0:\sigma^2_{desp}=\sigma^2_{antes}$ &nbsp; $H_1:\sigma^2_{desp}\lt\sigma^2_{antes}$.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.04$.</div></li>
+<li><div><b>p-valor.</b> $z=0.291$, $p=0.615$. Varianzas: 7.10 antes, 7.77 después.</div></li>
+<li><div><b>Conclusión.</b><div class="concl"><b>No se rechaza $H_0$</b>: no disminuyó, así que no se deben usar suplementos. <span class="uso">El comentario del archivo del profesor redacta que «se puede afirmar que la variabilidad es mayor»: con $p=0.615$ no se puede afirmar ningún cambio.</span></div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:pc3_2}}
+{{out:pc3_2}}
+{{check:pc3_2|p-value = 0.6145}}
+
+</details>
+</div>
+<div class="prob" id="pc3-3">
+<h3>PC3-3 · ¿Difieren las edades medianas? <span class="chip">pregunta 3</span></h3>
+<div class="enun">Un investigador dice que las edades medianas de los dos grupos difieren. ¿Es correcto? Dar un intervalo.</div>
+<details class="ejemplo"><summary>Ver solución (inténtalo antes)</summary>
+<p><b>Prueba:</b> Wald-Wolfowitz para la forma y Wilcoxon de suma de rangos para la mediana.</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0:M_1=M_2$ &nbsp; $H_1:M_1\ne M_2$.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.04$.</div></li>
+<li><div><b>p-valor.</b> Rachas (forma): $p=0.144$. Wilcoxon: $W=859$, $p=0.573$. IC 96 %: $(-3;\ 4)$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl"><b>No se rechaza $H_0$</b>: la afirmación no es correcta.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:pc3_3}}
+{{out:pc3_3}}
+{{check:pc3_3|p-value = 0.573}}
+
+</details>
+</div>
+<div class="prob" id="pc3-4">
+<h3>PC3-4 · Dispersión de la actividad física <span class="chip">pregunta 4</span></h3>
+<div class="enun">¿La dispersión de la actividad semanal aumentó gracias al programa?</div>
+<details class="ejemplo"><summary>Ver solución (inténtalo antes)</summary>
+<p><b>Prueba:</b> Ansari-Bradley (rangos desde los extremos hacia el centro; medianas iguales, $p=0.52$).</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0:\sigma_I=\sigma_C$ &nbsp; $H_1:\sigma_I\gt\sigma_C$.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.04$.</div></li>
+<li><div><b>p-valor.</b> $AB=794$, $p=0.696$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl"><b>No se rechaza $H_0$</b>: lo afirmado por la revista no es correcto.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:pc3_4}}
+{{out:pc3_4}}
+{{check:pc3_4|p-value = 0.6956}}
+{{check:pc3_4|0.5226147}}
+
+</details>
+</div>
+<div class="prob" id="pc3-5">
+<h3>PC3-5 · ¿Grupos comparables al inicio? <span class="chip">pregunta 5</span></h3>
+<div class="enun">¿La dispersión del IMC difiere entre intervención y control antes de empezar? Si es así se cuestionan los resultados.</div>
+<details class="ejemplo"><summary>Ver solución (inténtalo antes)</summary>
+<p><b>Prueba:</b> Conover (rangos al cuadrado de las desviaciones a la media).</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0:\sigma_I=\sigma_C$ &nbsp; $H_1:\sigma_I\ne\sigma_C$.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.04$.</div></li>
+<li><div><b>p-valor.</b> $Z=0.512$, $p=0.609$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl"><b>No se rechaza $H_0$</b>: no hay motivo para cuestionar el experimento.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:pc3_5}}
+{{out:pc3_5}}
+{{check:pc3_5|p-value = 0.6087}}
+
+</details>
+</div>
+<h2 id="correcciones">Notas sobre el script del profesor</h2><ul>
+<li><b>No corre en orden:</b> usa <code class="i">fem</code> antes de crearlo, y los comentarios con <code class="i">&#39;&#39;&#39;</code> de sus PC no son válidos en R.</li>
+<li><b>Simulaciones sin semilla</b> (KS con datos aleatorios, potencia): aquí se fijó una o se omitieron.</li>
+<li><b>Aproximación normal de signos</b> sin corrección da 0.090; con corrección, 0.132, igual a la exacta.</li>
+<li><b>Fligner-Policello con ingresos</b> no cumple el supuesto de simetría en los hombres.</li></ul>
+<p style="color:var(--su);font-size:.9rem;margin-top:40px">Generado con <code class="i">html/construir.py</code> desde <code class="i">html/clase3.R</code>.</p>
+</main>
+</div>
+<script>
+(function(){var t=document.getElementById('toc');
+var links=t.querySelectorAll('a');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-10% 0px -80% 0px'});
+document.querySelectorAll('main h2, .prob').forEach(function(h){io.observe(h)});
+})();
+window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true})});
+document.querySelectorAll('pre.codigo').forEach(function(p){var b=document.createElement('button');b.className='cp';b.textContent='copiar';b.onclick=function(){navigator.clipboard.writeText(p.innerText.replace(/copiar$/,'').trim());b.textContent='copiado';setTimeout(function(){b.textContent='copiar'},1200)};p.appendChild(b)});
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Construye un HTML autocontenido por clase.
+
+Uso:  python3 html/construir.py 1
+
+- Ejecuta html/claseN.R con R (dentro de la carpeta de la clase, para que lea el .xlsx).
+- Pega el código y la salida REAL de cada bloque en html/claseN.tpl.html.
+- Verifica con {{check:clave|texto}} que los números escritos a mano en la teoría
+  aparezcan en la salida de R (si no, falla).
+- Convierte las fórmulas con KaTeX al construir (necesita node) y mete estilos y figuras dentro del archivo: se abre sin internet.
+"""
+import base64, html, os, re, subprocess, sys
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+H = os.path.join(RAIZ, "html")
+CLASES = {1: "01_datos-categoricos", 2: "02_bondad-de-ajuste-y-aleatoriedad",
+          3: "03_pareadas-y-dos-independientes", 4: "04_varias-muestras-independientes"}
+
+
+EXTRA_CSS = """<style>
+.cinta{border:1px solid #d8e2e0;background:#f6faf9;border-radius:10px;padding:8px 12px;margin:10px 0 14px}
+.cinta p{margin:0 0 6px;font-size:.9rem}.cinta>div{display:flex;flex-wrap:wrap;gap:6px}
+.cinta a.hito{display:block;border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:4px 10px;text-decoration:none;color:#1f2937;font-size:.86rem;font-weight:600;line-height:1.35}
+.cinta a.hito small,.cinta a.hito em{display:block;font-style:normal;font-weight:400;color:#64748b;font-size:.72rem}
+.cinta a.aqui{border:2px solid #0f766e;background:#e3f4f0}
+details.res,details.ejemplo{border:1px solid #e2e8f0;border-radius:10px;background:#fff;margin:10px 0;padding:0 14px}
+details.ejemplo{border-style:solid;border-left:4px solid #0f766e;background:#fcfdfd}
+details.res{border-left:4px solid #94a3b8}
+details>summary{list-style:none;display:flex;align-items:center;gap:10px;margin:0 -14px;padding:10px 14px!important;cursor:pointer;user-select:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"▸";font-size:1rem;color:#0f766e;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+details>summary::after{content:"mostrar";margin-left:auto;font-size:.72rem;font-weight:400;color:#64748b;border:1px solid #cbd5e1;border-radius:99px;padding:0 9px}
+details[open]>summary::after{content:"ocultar"}
+details>summary:hover{background:#f1f5f4}details[open]>summary{border-bottom:1px solid #e2e8f0;margin-bottom:8px}
+details[open]{padding-bottom:6px}
+#todo{position:fixed;right:14px;bottom:14px;z-index:9;border:1px solid #0f766e;background:#0f766e;color:#fff;border-radius:99px;padding:8px 14px;font:600 13px system-ui;cursor:pointer;box-shadow:0 2px 8px #0003}
+@media print{#todo{display:none}}
+</style>"""
+EXTRA_JS = """<script>(function(){var b=document.body.appendChild(document.createElement('button')),abierto=false;b.id='todo';b.type='button';b.textContent='Abrir todo';b.onclick=function(){abierto=!abierto;document.querySelectorAll('details').forEach(function(d){d.open=abierto});b.textContent=abierto?'Cerrar todo':'Abrir todo'}})();</script>
+"""
+
+
+def bloques(texto):
+    """[(tipo, clave, codigo)] a partir de las marcas #@ clave ... #@ fin."""
+    out, cur = [], None
+    for linea in texto.splitlines():
+        m = re.match(r"#@(fig)?\s*(\S+)$", linea)
+        if m and m.group(2) != "fin":
+            cur = [("fig" if m.group(1) else "code"), m.group(2), []]
+        elif m and m.group(2) == "fin":
+            out.append((cur[0], cur[1], "\n".join(cur[2]))); cur = None
+        elif cur is not None:
+            cur[2].append(linea)
+    return out
+
+
+def ejecutar(n, bl, carpeta):
+    figs = os.path.join(H, "figs"); os.makedirs(figs, exist_ok=True)
+    r = ['options(warn = 1, width = 88, OutDec = ".")']
+    for tipo, clave, codigo in bl:
+        r.append(f'cat("\\n@@@BEGIN {clave}\\n")')
+        if tipo == "fig":
+            codigo = codigo.replace('svg("figs/', f'svg("{figs}/')
+            r.append("invisible(capture.output({\n" + codigo + "\n}))")
+        else:
+            r.append(codigo)
+        r.append('cat("\\n@@@END\\n")')
+    arch = os.path.join(H, f".run{n}.R")
+    open(arch, "w", encoding="utf8").write("\n".join(r))
+    p = subprocess.run(["Rscript", arch], cwd=carpeta, capture_output=True, text=True)
+    os.remove(arch)
+    if p.returncode:
+        sys.exit("R falló:\n" + p.stdout[-1500:] + p.stderr[-1500:])
+    salida = p.stdout + p.stderr
+    res = {}
+    for m in re.finditer(r"@@@BEGIN (\S+)\n(.*?)\n@@@END", salida, re.S):
+        res[m.group(1)] = m.group(2).strip("\n")
+    return res
+
+
+def katex_css():
+    css = open(os.path.join(H, "vendor/katex.min.css"), encoding="utf8").read()
+    def fuente(m):
+        f = os.path.join(H, "vendor/fonts", os.path.basename(m.group(1)))
+        b = base64.b64encode(open(f, "rb").read()).decode()
+        return f"url(data:font/woff2;base64,{b}) format('woff2')"
+    # solo woff2 (los navegadores actuales); se descartan woff y ttf
+    css = re.sub(r"url\((fonts/[^)]+\.woff2)\) format\(\"woff2\"\)", fuente, css)
+    css = re.sub(r",url\(fonts/[^)]+\) format\(\"(?:woff|truetype)\"\)", "", css)
+    return css
+
+
+def main(n):
+    carpeta = os.path.join(RAIZ, "clases", CLASES[n])
+    bl = bloques(open(os.path.join(H, f"clase{n}.R"), encoding="utf8").read())
+    res = ejecutar(n, bl, carpeta)
+    codigo = {c: k for t, c, k in bl if t == "code"}
+    tpl = open(os.path.join(H, f"clase{n}.tpl.html"), encoding="utf8").read()
+
+    errores = []
+    def sub(m):
+        tipo, clave, extra = m.group(1), m.group(2), m.group(3)
+        if tipo == "code":
+            return f'<pre class="codigo"><code>{html.escape(codigo[clave])}</code></pre>'
+        if tipo == "out":
+            if clave not in res: errores.append(f"sin salida: {clave}"); return ""
+            return f'<details class="res"><summary>Ver salida de R</summary><pre class="salida"><code>{html.escape(res[clave])}</code></pre></details>'
+        if tipo == "fig":
+            svg = open(os.path.join(H, "figs", clave + ".svg"), encoding="utf8").read()
+            svg = re.sub(r"<\?xml[^>]*\?>\s*", "", svg)
+            # los SVG de R reusan los mismos id (glyph0-1...): sin prefijo, chocan entre figuras
+            svg = re.sub(r'id="([^"]+)"', lambda m: f'id="{clave}-{m.group(1)}"', svg)
+            svg = re.sub(r'href="#([^"]+)"', lambda m: f'href="#{clave}-{m.group(1)}"', svg)
+            svg = re.sub(r'url\(#([^)]+)\)', lambda m: f'url(#{clave}-{m.group(1)})', svg)
+            return f'<figure>{svg}<figcaption>{extra or ""}</figcaption></figure>'
+        if tipo == "check":
+            if extra not in res.get(clave, ""): errores.append(f"{clave}: no aparece «{extra}»")
+            return ""
+    tpl = re.sub(r"\{\{(code|out|fig|check):([^}|]+)(?:\|([^}]*))?\}\}", sub, tpl)
+    if errores:
+        sys.exit("Números que no coinciden con la salida de R:\n  " + "\n  ".join(errores))
+
+    sys.path.insert(0, H); import mapas, movil
+    tpl = tpl.replace("{{mapa}}", mapas.svg(n))
+    for ancla, cinta in mapas.cintas(n).items():
+        tpl, k = re.subn(rf'(<h2 id="{ancla}">.*?</h2>)', lambda m: m.group(1) + cinta, tpl, count=1, flags=re.S)
+        if not k: sys.exit(f"conexión sin sección: {ancla}")
+    tpl = tpl.replace("</head>", EXTRA_CSS + "</head>").replace("</body>", EXTRA_JS + "</body>")
+    tpl = tpl.replace("/*KATEX_CSS*/", katex_css())
+    tpl = movil.adaptar(movil.indice(tpl))
+    p = subprocess.run(["node", os.path.join(H, "prerender.js")], input=tpl, capture_output=True, text=True, encoding="utf8")
+    if p.returncode:
+        sys.exit("KaTeX falló:\n" + p.stderr[-1500:])
+    tpl = p.stdout
+    destino = os.path.join(H, f"clase-{CLASES[n]}.html")
+    open(destino, "w", encoding="utf8").write(tpl)
+    print(f"{destino}  {os.path.getsize(destino)//1024} KB, {len(res)} bloques")
+
+
+if __name__ == "__main__":
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 1)

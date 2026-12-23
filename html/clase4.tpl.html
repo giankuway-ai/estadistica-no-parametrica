@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 4 · Varias muestras — Estadística No Paramétrica</title>
+<style>/*KATEX_CSS*/</style>
+<style>
+:root{--tx:#1f2937;--su:#6b7280;--bg:#fbfbfa;--ca:#fff;--li:#e5e7eb;--ac:#0f766e;--ac2:#e07a5f;--cod:#f4f5f7;--sal:#10231f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pagina{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1180px;margin:0 auto;gap:0 36px;padding:0 20px}
+nav.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:28px 0;font-size:14px}
+nav.toc b{display:block;margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--su)}
+nav.toc a{display:block;padding:4px 10px;border-left:2px solid var(--li);color:var(--su);text-decoration:none}
+nav.toc a:hover,nav.toc a.on{color:var(--ac);border-color:var(--ac)}
+nav.toc a.sub{padding-left:22px;font-size:13px}
+main{min-width:0;padding:34px 0 80px}
+header h1{font-size:2rem;line-height:1.2;margin:0 0 6px}
+header p{margin:4px 0;color:var(--su)}
+h2{font-size:1.5rem;margin:56px 0 6px;padding-top:18px;border-top:1px solid var(--li)}
+h2 small{display:block;font-size:.9rem;font-weight:500;color:var(--su);margin-top:2px}
+h3{font-size:1.15rem;margin:28px 0 6px}
+h4{font-size:1rem;margin:20px 0 4px;color:var(--ac)}
+p,li{max-width:76ch}
+a{color:var(--ac)}
+table{border-collapse:collapse;margin:12px 0;font-size:.95rem}
+th,td{border:1px solid var(--li);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#f3f4f6}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.caja{border-left:4px solid var(--ac);background:#f0f9f7;padding:10px 16px;margin:14px 0;border-radius:0 6px 6px 0}
+.caja.ojo{border-color:#d97706;background:#fff7ed}
+.caja b.t{display:block;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--su)}
+.caja p{margin:.4em 0}
+.formula{margin:10px 0;overflow-x:auto;overflow-y:hidden}
+.ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--li);border:1px solid var(--li);border-radius:8px;overflow:hidden;margin:12px 0 18px}
+.ficha>div{background:#fff;padding:9px 12px;font-size:.93rem;line-height:1.45}
+.ficha>div b{display:block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ac);margin-bottom:2px}
+.ficha>div.wide{grid-column:1/-1;background:#f7faf9}
+.mapa{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.rama{border:1px solid var(--li);border-radius:10px;background:#fff;padding:10px 12px}
+.rama h4{margin:0 0 2px}
+.rama small{color:var(--su);display:block;margin-bottom:8px}
+.nodo{display:block;border:1px solid #b7ddd6;background:#effaf7;border-radius:7px;padding:6px 10px;text-decoration:none;color:var(--tx);font-size:.92rem;line-height:1.35}
+.nodo:hover{background:#dff3ee}
+.nodo .sb{display:block;color:var(--su);font-size:.8rem}
+.flecha{text-align:center;color:var(--su);font-size:.8rem;line-height:1.25;margin:3px 0}
+.ejemplo{border:1px dashed #9ca3af;border-radius:8px;padding:2px 16px 8px;margin:14px 0;background:#fcfcfb}
+.ejemplo>b.t{display:inline-block;margin:10px 0 0;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--su)}
+details.res>summary,details.ejemplo>summary{cursor:pointer;color:var(--ac);font-size:.88rem;font-weight:600;padding:5px 0}
+details.ejemplo>summary{padding:9px 0 5px}
+.prob{background:var(--ca);border:1px solid var(--li);border-radius:10px;padding:6px 22px 18px;margin:22px 0}
+.prob>h3{margin:14px 0 4px}
+.enun{background:#f3f4f6;border-radius:6px;padding:8px 14px;margin:8px 0 14px}
+.enun small{color:var(--su)}
+.pasos{list-style:none;padding:0;margin:14px 0;counter-reset:p}
+.pasos>li{display:grid;grid-template-columns:34px 1fr;gap:0 10px;margin:0 0 14px;max-width:none}
+.pasos>li::before{counter-increment:p;content:counter(p);background:var(--ac);color:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-weight:700;font-size:.9rem;margin-top:2px}
+.pasos>li.cod::before{background:#475569}
+.uso{display:block;margin-top:4px;font-size:.86rem;color:var(--su);border-left:3px solid #cfe7e2;padding-left:9px}
+.concl{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:6px;padding:8px 14px}
+.concl.si{background:#fff1ee;border-color:#f6c5b9}
+pre{margin:8px 0;padding:12px 14px;border-radius:6px;overflow-x:auto;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:2}
+pre.codigo{background:var(--cod);border:1px solid var(--li);position:relative}
+pre.salida{background:var(--sal);color:#d1fae5}
+pre.salida::before{content:"salida de R";display:block;font:11px system-ui;letter-spacing:.06em;text-transform:uppercase;color:#6ee7b7;margin-bottom:6px}
+button.cp{position:absolute;right:8px;top:8px;font:12px system-ui;border:1px solid var(--li);background:#fff;border-radius:4px;padding:2px 8px;cursor:pointer;color:var(--su)}
+code.i{overflow-wrap:anywhere;background:#eef0f3;padding:1px 5px;border-radius:3px;font:.88em ui-monospace,Menlo,Consolas,monospace}
+figure{margin:14px 0}figure svg{max-width:100%;height:auto}
+figcaption{font-size:.88rem;color:var(--su)}
+.chip{display:inline-block;font-size:.78rem;background:#e6f4f1;color:var(--ac);border-radius:99px;padding:1px 9px;font-weight:600}
+@media(max-width:900px){.pagina{display:block;padding:0 14px}nav.toc{position:static;max-height:none;padding:14px 0;border-bottom:1px solid var(--li)}nav.toc a.sub{display:none}.prob{padding:2px 12px 12px}.mapa{grid-template-columns:1fr}}
+@media print{nav.toc{display:none}.pagina{display:block}.prob{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<div class="pagina">
+<nav class="toc" id="toc"><b>Clase 4</b></nav>
+<main>
+<header>
+<p class="chip">Estadística No Paramétrica · 2026-II</p>
+<h1>Clase 4 — Varias muestras</h1>
+<p>Tres o más grupos: independientes o relacionados. Con el <i>Caso 4</i> (143 pacientes, 4 centros) y la PC4.</p>
+<div class="caja ojo"><b class="t">De dónde sale cada cosa</b><p>El <b>código</b> parte del script del profesor; la <b>teoría</b> y los enunciados de los problemas 1 a 13 son míos. La <a href="#pc4">PC4</a> sí es suya, y en dos preguntas mi resultado es <b>contrario</b> al suyo. Los problemas usan $\alpha=0.03$ como su script; la PC4, $0.05$.</p></div>
+</header>
+
+<h2 id="hoja">Hoja resumen</h2>
+<div class="scroll"><table>
+<tr><th>Diseño</th><th>Pregunta</th><th>Prueba</th><th>En R</th></tr>
+<tr><td rowspan="6">Independientes</td><td>¿misma distribución?</td><td><a href="#ad">Anderson-Darling $k$ muestras</a></td><td><code class="i">kSamples::ad.test</code></td></tr>
+<tr><td rowspan="3">posición: alguno difiere</td><td><a href="#med">Mediana</a></td><td><code class="i">Median.test</code></td></tr>
+<tr><td><a href="#kw">Kruskal-Wallis</a></td><td><code class="i">kruskal.test</code></td></tr>
+<tr><td><a href="#vdw">Van der Waerden</a></td><td><code class="i">waerden.test</code></td></tr>
+<tr><td>posición: tendencia ordenada</td><td><a href="#jt">Jonckheere-Terpstra</a></td><td><code class="i">jonckheere.test</code></td></tr>
+<tr><td>dispersión</td><td><a href="#disp">Levene, Fligner-Killeen, Klotz, Conover</a></td><td><code class="i">levene.test</code>, <code class="i">fligner.test</code>, <code class="i">klotz_test</code>, <code class="i">conover_test</code></td></tr>
+<tr><td rowspan="6">Relacionadas</td><td>respuesta sí/no</td><td><a href="#coch">Q de Cochran</a></td><td><code class="i">cochran.qtest</code></td></tr>
+<tr><td rowspan="2">alguno difiere</td><td><a href="#fri">Friedman</a></td><td><code class="i">friedman</code></td></tr>
+<tr><td><a href="#quade">Quade</a></td><td><code class="i">quade.test</code></td></tr>
+<tr><td>tendencia ordenada</td><td><a href="#page">Page</a></td><td><code class="i">page.trend.test</code></td></tr>
+<tr><td>bloques incompletos balanceados</td><td><a href="#durbin">Durbin</a></td><td><code class="i">durbin.test</code></td></tr>
+<tr><td>datos faltantes sueltos</td><td><a href="#sm">Skillings-Mack</a></td><td><code class="i">Ski.Mack</code></td></tr>
+</table></div>
+<div class="caja"><b class="t">Regla de oro</b><p>Las comparaciones múltiples («¿cuál difiere?») se hacen <b>solo si la prueba global rechaza</b>.</p></div>
+
+<h2 id="mapa">0. Cómo se conectan<small>Son las pruebas de las clases anteriores, con k grupos</small></h2>
+<p>Empieza por la izquierda, responde cada pregunta y haz clic en la prueba. El cuadro de todo el curso está en el <a href="mapa-general.html">mapa general</a>.</p>
+{{mapa}}
+{{fig:t_tendencia|«Hay diferencias» y «van en orden» son hipótesis distintas; la segunda tiene más potencia cuando es cierta.}}
+{{code:prep}}
+{{out:prep}}
+<h2 id="ad">1. Anderson-Darling para k muestras<small>¿Los grupos vienen de la misma población?</small></h2>
+<div class="ficha">
+<div><b>Qué compara</b>Las $k$ distribuciones completas.</div><div><b>Esperado bajo $H_0$</b>Todas iguales.</div>
+<div><b>Distancia</b>Distancia de cada acumulada a la acumulada conjunta, pesando las colas.</div><div><b>Referencia</b>Aproximación asintótica.</div>
+<div class="wide"><b>Conexión</b>Es el AD de la clase 2 entre muestras.</div></div>
+<h3>Teoría</h3>
+<p>Si rechaza, los grupos difieren en algo: posición, dispersión o forma. Para saber en qué, el profesor usa un truco útil: desplazar un grupo (o estandarizar todos) y repetir. Si al corregir la posición ya no rechaza, la diferencia era solo de posición.</p>
+<div class="prob" id="p1">
+<h3>Problema 1 · Pérdida de peso en cuatro centros <span class="chip">AD</span></h3>
+<div class="enun"><b>Enunciado (propuesto).</b> ¿La distribución de <code class="i">Peso1</code> es igual en los cuatro centros?</div>
+<p><b>¿Por qué esta prueba?</b> Cuatro grupos independientes y variable continua.</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0:F_A=F_B=F_C=F_D$ &nbsp; $H_1$: alguna difiere.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.03$.</div></li>
+<li><div><b>p-valor.</b> $AD=20.18$, $p=9.3\times10^{-9}$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl si"><b>Se rechaza $H_0$</b>: las distribuciones no son iguales. Las medias sugieren que D está por debajo (7.35 frente a 7.96–8.14).</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p1}}
+{{out:p1}}
+{{check:p1|9.2523e-09}}
+{{fig:p1_fig|D está desplazado hacia abajo.}}
+</div>
+<h2 id="med">2. Prueba de la mediana<small>La más simple: arriba o abajo de la mediana global</small></h2>
+<div class="ficha">
+<div><b>Qué compara</b>Cuántos de cada grupo superan la mediana global.</div><div><b>Esperado bajo $H_0$</b>La mitad en cada grupo.</div>
+<div><b>Distancia</b>$\chi^2$ de la tabla $2\times k$.</div><div><b>Referencia</b>$\chi^2_{k-1}$</div>
+<div class="wide"><b>Conexión</b>Es la $\chi^2$ de homogeneidad de la clase 1.</div></div>
+<h3>Teoría</h3>
+<p>Se calcula la mediana de todos los datos y se cuenta por grupo cuántos la superan. Resiste cualquier atípico, pero desperdicia casi toda la información: es la menos potente.</p>
+<div class="prob" id="p2">
+<h3>Problema 2 · Medianas por centro <span class="chip">mediana</span></h3>
+<div class="enun"><b>Enunciado (propuesto).</b> ¿Las medianas de <code class="i">Peso1</code> son iguales en los cuatro centros?</div>
+<p><b>¿Por qué esta prueba?</b> Comparación de posición con $k$ grupos independientes.</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0:M_A=M_B=M_C=M_D$ &nbsp; $H_1$: alguna difiere.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.03$.</div></li>
+<li><div><b>p-valor.</b> $\chi^2=15.075$, 3 gl, $p=0.0018$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl si"><b>Se rechaza $H_0$</b>. Por pares, D difiere de A, B y C.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p2}}
+{{out:p2}}
+{{check:p2|15.07461}}
+
+</div>
+<h2 id="kw">3. Kruskal-Wallis<small>El Mann-Whitney de k grupos</small></h2>
+<div class="ficha">
+<div><b>Qué compara</b>El rango promedio de cada grupo.</div><div><b>Esperado bajo $H_0$</b>$(N+1)/2$ en todos.</div>
+<div><b>Distancia</b>$H=\dfrac{12}{N(N+1)}\sum\dfrac{R_j^2}{n_j}-3(N+1)$</div><div><b>Referencia</b>$\chi^2_{k-1}$</div>
+<div class="wide"><b>Conexión</b>Con $k=2$ equivale a Mann-Whitney.</div></div>
+<h3>Teoría</h3>
+<p>Se ordenan todos los datos juntos y se compara la suma de rangos $R_j$ de cada grupo. Para hablar de medianas, los grupos deben tener la misma forma y dispersión.</p><details class="ejemplo"><summary>Ejemplo a mano · H</summary>{{code:e_kw}}{{out:e_kw}}{{check:e_kw|6.488889}}</details>
+<div class="prob" id="p3">
+<h3>Problema 3 · Posición por centro con rangos <span class="chip">Kruskal-Wallis</span></h3>
+<div class="enun"><b>Enunciado (propuesto).</b> Repite la comparación con rangos e identifica qué centro difiere.</div>
+
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0$: las cuatro medianas son iguales. &nbsp; $H_1$: alguna difiere.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.03$.</div></li>
+<li><div><b>p-valor.</b> $H=30.88$, 3 gl, $p=9.0\times10^{-7}$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl si"><b>Se rechaza $H_0$</b>. D tiene el menor rango promedio (41.3) y difiere de A, B y C.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p3}}
+{{out:p3}}
+{{check:p3|p-value = 9.011e-07}}
+
+</div>
+<h2 id="vdw">4. Van der Waerden<small>Kruskal-Wallis con puntajes normales</small></h2>
+<div class="ficha">
+<div><b>Qué compara</b>El promedio de puntajes normales por grupo.</div><div><b>Esperado bajo $H_0$</b>0 en todos.</div>
+<div><b>Distancia</b>Suma ponderada de cuadrados de esos promedios.</div><div><b>Referencia</b>$\chi^2_{k-1}$</div>
+<div class="wide"><b>Conexión</b>Misma estructura que Kruskal-Wallis.</div></div>
+<h3>Teoría</h3>
+<p>Cada rango $R$ se convierte en un cuantil normal, $\Phi^{-1}\big(R/(N+1)\big)$. Si los datos son realmente normales, casi no pierde potencia frente al ANOVA.</p>
+<div class="prob" id="p4">
+<h3>Problema 4 · Posición con puntajes normales <span class="chip">Van der Waerden</span></h3>
+<div class="enun"><b>Enunciado (propuesto).</b> Confirma el resultado anterior.</div>
+
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> Las del problema 3.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.03$.</div></li>
+<li><div><b>p-valor.</b> $T=32.97$, $p=3.3\times10^{-7}$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl si"><b>Se rechaza $H_0$</b>: D es el distinto.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p4}}
+{{out:p4}}
+{{check:p4|32.97164}}
+
+</div>
+<h2 id="jt">5. Jonckheere-Terpstra<small>Cuando la alternativa tiene un orden</small></h2>
+<div class="ficha">
+<div><b>Qué compara</b>Todos los pares de grupos en el orden previsto.</div><div><b>Esperado bajo $H_0$</b>Sin tendencia.</div>
+<div><b>Distancia</b>$J$ = suma de los $U$ de Mann-Whitney de cada par $i\lt j$.</div><div><b>Referencia</b>Normal.</div>
+<div class="wide"><b>Conexión</b>Más potente que Kruskal-Wallis si el orden es cierto.</div></div>
+<h3>Teoría</h3>
+<p>$H_1:M_1\le M_2\le\dots\le M_k$ con al menos una desigualdad estricta. El orden se fija <b>antes</b> de ver los datos y el factor debe declararse con ese orden en <code class="i">levels</code>.</p>
+<div class="prob" id="p5">
+<h3>Problema 5 · ¿Peso2 crece de A a D? <span class="chip">Jonckheere-Terpstra</span></h3>
+<div class="enun"><b>Enunciado (propuesto).</b> ¿La pérdida con el método 2 aumenta en el orden A, B, C, D?</div>
+<p><b>¿Por qué esta prueba?</b> La pregunta tiene un orden.</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0$: sin tendencia. &nbsp; $H_1:M_A\le M_B\le M_C\le M_D$.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.03$.</div></li>
+<li><div><b>p-valor.</b> $J=3940$, $p=0.336$. Medianas: 8.07, 8.22, 9.54, 7.82.</div></li>
+<li><div><b>Conclusión.</b><div class="concl"><b>No se rechaza $H_0$</b>: no hay tendencia creciente (C es alto, pero D cae).</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p5}}
+{{out:p5}}
+{{check:p5|p-value = 0.3363}}
+
+</div>
+<h2 id="disp">6. Dispersión con k grupos<small>Levene, Fligner-Killeen, Klotz y Conover</small></h2>
+<div class="ficha">
+<div><b>Qué compara</b>La dispersión de cada grupo.</div><div><b>Esperado bajo $H_0$</b>Todas iguales.</div>
+<div><b>Distancia</b>Comparan desviaciones respecto del centro de cada grupo.</div><div><b>Referencia</b>$F$ (Levene) o $\chi^2_{k-1}$.</div>
+<div class="wide"><b>Conexión</b>Extienden las de dispersión de la clase 3.</div></div>
+<h3>Teoría</h3>
+<div class="scroll"><table><tr><th>Prueba</th><th>Qué hace</th></tr><tr><td>Levene / Brown-Forsythe</td><td>ANOVA sobre $|x-\text{centro}|$; con la mediana es robusta</td></tr><tr><td>Fligner-Killeen</td><td>rangos de $|x-\text{mediana}|$ convertidos a puntajes normales; muy resistente a la no normalidad</td></tr><tr><td>Klotz</td><td>cuadrados de puntajes normales; eficiente si los datos son casi normales</td></tr><tr><td>Conover</td><td>rangos al cuadrado de $|x-\bar x_j|$</td></tr></table></div>
+<div class="prob" id="p6">
+<h3>Problema 6 · Dispersión por centro <span class="chip">Levene · Fligner</span></h3>
+<div class="enun"><b>Enunciado (propuesto).</b> ¿La dispersión de <code class="i">Peso1</code> es igual en los centros?</div>
+<p><b>¿Por qué esta prueba?</b> Comparación de variabilidad con grupos independientes.</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0:\theta_A=\theta_B=\theta_C=\theta_D$ &nbsp; $H_1$: alguna difiere.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.03$.</div></li>
+<li><div><b>p-valor.</b> Brown-Forsythe $p=0.0138$; Fligner-Killeen $p=0.0309$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl si">Con Levene <b>se rechaza</b>; con Fligner-Killeen, por muy poco, <b>no</b>. La evidencia está en el límite: hay que elegir la prueba antes de ver el resultado y decir cuál se usó.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p6}}
+{{out:p6}}
+{{check:p6|p-value = 0.01375}}
+{{check:p6|p-value = 0.03085}}
+
+</div>
+<div class="prob" id="p7">
+<h3>Problema 7 · ¿Qué centro difiere en dispersión? <span class="chip">Klotz · Conover</span></h3>
+<div class="enun"><b>Enunciado (propuesto).</b> Contrasta con Klotz y Conover e identifica los pares distintos.</div>
+
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> Las del problema 6.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.03$.</div></li>
+<li><div><b>p-valor.</b> Klotz $p=0.0012$; Conover $p=0.0178$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl si"><b>Se rechaza $H_0$</b>. En las comparaciones de Conover, D difiere de B y de C.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p7}}
+{{out:p7}}
+{{check:p7|p-value = 0.001199}}
+{{check:p7|p-value = 0.01784}}
+{{check:p7|B - D}}
+
+</div>
+<h2 id="coch">7. Q de Cochran<small>McNemar para k momentos</small></h2>
+<div class="ficha">
+<div><b>Qué compara</b>La proporción de «sí» en cada tratamiento, con las mismas personas.</div><div><b>Esperado bajo $H_0$</b>La misma proporción en todos.</div>
+<div><b>Distancia</b>$Q=\dfrac{(k-1)\left[k\sum C_j^2-N^2\right]}{kN-\sum R_i^2}$</div><div><b>Referencia</b>$\chi^2_{k-1}$</div>
+<div class="wide"><b>Conexión</b>Con $k=2$ es McNemar sin corrección.</div></div>
+<h3>Teoría</h3>
+<p>$C_j$ es el total de éxitos del tratamiento $j$, $R_i$ el de la persona $i$ y $N$ el total. Las personas que responden igual en todo no aportan.</p>
+<div class="prob" id="p8">
+<h3>Problema 8 · Colesterol en tres controles <span class="chip">Cochran</span></h3>
+<div class="enun"><b>Enunciado (propuesto).</b> En el centro C, ¿cambia la proporción con colesterol alto entre los tres controles?</div>
+<p><b>¿Por qué esta prueba?</b> Respuesta 0/1 repetida en las mismas 40 personas.</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0:\pi_1=\pi_2=\pi_3$ &nbsp; $H_1$: alguna difiere.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.03$.</div></li>
+<li><div><b>p-valor.</b> $Q=13.72$, 2 gl, $p=0.0010$. Proporciones 0.275, 0.725, 0.450.</div></li>
+<li><div><b>Conclusión.</b><div class="concl si"><b>Se rechaza $H_0$</b>. Por pares (FDR), al 0.03 solo difieren el 1 y el 2 ($p=0.0088$); 2 contra 3 queda en 0.040.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p8}}
+{{out:p8}}
+{{check:p8|p-value = 0.001048}}
+{{check:p8|0.008805}}
+
+</div>
+<h2 id="fri">8. Friedman<small>Bloques completos: se ordena dentro de cada persona</small></h2>
+<div class="ficha">
+<div><b>Qué compara</b>La suma de rangos de cada tratamiento, con rangos dentro de cada bloque.</div><div><b>Esperado bajo $H_0$</b>$n(k+1)/2$ en todos.</div>
+<div><b>Distancia</b>$\chi^2_F=\dfrac{12}{nk(k+1)}\sum R_j^2-3n(k+1)$</div><div><b>Referencia</b>$\chi^2_{k-1}$ o $F$.</div>
+<div class="wide"><b>Conexión</b>Con $k=2$ es la prueba de signos.</div></div>
+<h3>Teoría</h3>
+<p>Al ordenar dentro de cada persona se elimina la diferencia entre personas y queda solo el efecto del tratamiento.</p><details class="ejemplo"><summary>Ejemplo a mano</summary>{{code:e_friedman}}{{out:e_friedman}}{{check:e_friedman|6.5}}</details>{{fig:t_bloques|Qué diseño admite cada prueba (verde: hay dato).}}
+<div class="prob" id="p9">
+<h3>Problema 9 · Tres métodos en los mismos pacientes <span class="chip">Friedman</span></h3>
+<div class="enun"><b>Enunciado (propuesto).</b> En el centro A, ¿los tres métodos dan la misma pérdida de peso?</div>
+<p><b>¿Por qué esta prueba?</b> 33 pacientes, tres mediciones cada uno.</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0$: los tres métodos tienen el mismo efecto. &nbsp; $H_1$: alguno difiere.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.03$.</div></li>
+<li><div><b>p-valor.</b> $\chi^2_F=36.61$, 2 gl, $p=1.1\times10^{-8}$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl si"><b>Se rechaza $H_0$</b>. El método 3 tiene la mayor suma de rangos (94) y difiere de 1 y 2.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p9}}
+{{out:p9}}
+{{check:p9|36.60606}}
+{{fig:p9_fig|Cada línea es un paciente; la gruesa, la mediana.}}
+</div>
+<h2 id="quade">9. Quade<small>Friedman que da más peso a los bloques más variables</small></h2>
+<div class="ficha">
+<div><b>Qué compara</b>Rangos dentro del bloque, ponderados por el rango de la amplitud del bloque.</div><div><b>Esperado bajo $H_0$</b>Sin efecto del tratamiento.</div>
+<div><b>Distancia</b>Estadístico tipo $F$.</div><div><b>Referencia</b>$F$</div>
+<div class="wide"><b>Conexión</b>Usa más información que Friedman, como Wilcoxon frente a signos.</div></div>
+<h3>Teoría</h3>
+<p>Los bloques donde los datos se separan mucho informan más sobre el orden de los tratamientos, así que pesan más. Suele ganar con pocos tratamientos ($k\lt5$).</p>
+<div class="prob" id="p10">
+<h3>Problema 10 · Los mismos datos con Quade <span class="chip">Quade</span></h3>
+<div class="enun"><b>Enunciado (propuesto).</b> Confirma el problema 9.</div>
+
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> Las del problema 9.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.03$.</div></li>
+<li><div><b>p-valor.</b> $F=26.15$ (2 y 64 gl), $p=5.0\times10^{-9}$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl si"><b>Se rechaza $H_0$</b>: el método 3 difiere de 1 y de 2; 1 y 2 no difieren.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p10}}
+{{out:p10}}
+{{check:p10|p-value = 5.015e-09}}
+
+</div>
+<h2 id="page">10. Page<small>Friedman con un orden previsto</small></h2>
+<div class="ficha">
+<div><b>Qué compara</b>La suma de rangos ponderada por la posición prevista.</div><div><b>Esperado bajo $H_0$</b>$E(L)=nk(k+1)^2/4$</div>
+<div><b>Distancia</b>$L=\sum j\,R_j$</div><div><b>Referencia</b>Normal.</div>
+<div class="wide"><b>Conexión</b>Es a Friedman lo que Jonckheere es a Kruskal-Wallis.</div></div>
+<h3>Teoría</h3>
+<p>$H_1:M_1\lt M_2\lt\dots\lt M_k$ (alguna estricta). <b>Las columnas deben entregarse en el orden que dice $H_1$</b>: la función asume que crece de izquierda a derecha.</p>
+<div class="prob" id="p11">
+<h3>Problema 11 · ¿Crece la pérdida de método 1 a 3? <span class="chip">Page</span></h3>
+<div class="enun"><b>Enunciado (propuesto).</b> En el centro B, ¿la pérdida aumenta del método 1 al 3?</div>
+<p><b>¿Por qué esta prueba?</b> Mismas personas y un orden previsto.</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0$: sin tendencia. &nbsp; $H_1:M_1\lt M_2\lt M_3$.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.03$.</div></li>
+<li><div><b>p-valor.</b> $L=393$ (esperado 384), $Z=1.125$, $p=0.130$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl"><b>No se rechaza $H_0$</b>.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p11}}
+{{out:p11}}
+{{check:p11|L = 393Z =1.125}}
+
+</div>
+<h2 id="durbin">11. Durbin<small>Cuando nadie evalúa todos los tratamientos, pero de forma balanceada</small></h2>
+<div class="ficha">
+<div><b>Qué compara</b>Sumas de rangos con bloques incompletos.</div><div><b>Esperado bajo $H_0$</b>Iguales.</div>
+<div><b>Distancia</b>Tipo Friedman, ajustado al diseño.</div><div><b>Referencia</b>$\chi^2_{t-1}$</div>
+<div class="wide"><b>Conexión</b>Friedman es el caso en que cada bloque ve todo.</div></div>
+<h3>Teoría</h3>
+<p>Requiere un diseño de bloques incompletos balanceados: cada bloque ve $k$ de $t$ tratamientos, cada tratamiento aparece $r$ veces y cada par coincide $\lambda$ veces.</p>
+<div class="prob" id="p12">
+<h3>Problema 12 · Ocho definiciones, cuatro por estudiante <span class="chip">Durbin</span></h3>
+<div class="enun"><b>Enunciado (propuesto).</b> 14 estudiantes ordenan 4 de 8 definiciones. ¿Se prefieren todas por igual?</div>
+<p><b>¿Por qué esta prueba?</b> Bloques incompletos balanceados ($t=8$, $k=4$, $r=7$, $\lambda=3$).</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0$: las 8 se prefieren igual. &nbsp; $H_1$: alguna difiere.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> $T=34.2$, 7 gl, $p=1.6\times10^{-5}$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl si"><b>Se rechaza $H_0$</b>. Las definiciones 2 y 5 tienen las mayores sumas de rangos (27 y 26).</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p12}}
+{{out:p12}}
+{{check:p12|1.580183e-05}}
+
+</div>
+<h2 id="sm">12. Skillings-Mack<small>Friedman con datos faltantes</small></h2>
+<div class="ficha">
+<div><b>Qué compara</b>Rangos dentro de cada bloque, ajustados por cuántos datos tiene.</div><div><b>Esperado bajo $H_0$</b>Sin efecto.</div>
+<div><b>Distancia</b>Forma cuadrática de las sumas ajustadas.</div><div><b>Referencia</b>$\chi^2_{k-1}$</div>
+<div class="wide"><b>Conexión</b>Sin faltantes equivale a Friedman.</div></div>
+<h3>Teoría</h3>
+<p>Las celdas vacías reciben el rango medio del bloque, y los bloques con menos datos pesan menos. No exige que los faltantes estén balanceados.</p>
+<div class="prob" id="p13">
+<h3>Problema 13 · Tres métodos en el centro C <span class="chip">Skillings-Mack</span></h3>
+<div class="enun"><b>Enunciado (propuesto).</b> ¿Los tres métodos difieren en el centro C?</div>
+<p><b>¿Por qué esta prueba?</b> Sirve como ejemplo, aunque aquí no falta ningún dato.</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0$: mismo efecto. &nbsp; $H_1$: alguno difiere.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.03$.</div></li>
+<li><div><b>p-valor.</b> Estadístico 71.25, 2 gl, $p\lt0.001$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl si"><b>Se rechaza $H_0$</b>.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p13}}
+{{out:p13}}
+{{check:p13|71.250000}}
+
+</div>
+<h2 id="pc4">PC4 del profesor, resuelta<small>Vacunas para perros · α = 0.05</small></h2>
+<div class="caja ojo"><b class="t">Dos preguntas con conclusión contraria a la de su archivo</b><p>La <a href="#pc4-2">2</a> (filtró mal las filas) y la <a href="#pc4-4">4</a> (leyó al revés el resultado de Page). Conviene consultarlo con él.</p></div>
+{{code:pc40}}{{out:pc40}}<div class="prob" id="pc4-1">
+<h3>PC4-1 · Glóbulos blancos por raza <span class="chip">pregunta 1</span></h3>
+<div class="enun">Con 10 mg, ¿los glóbulos blancos difieren en alguna raza? Si es así, ¿cuál tiene menos?</div>
+<details class="ejemplo"><summary>Ver solución (inténtalo antes)</summary>
+<p><b>Prueba:</b> Kruskal-Wallis (solo usa rangos).</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0$: las 5 medianas son iguales. &nbsp; $H_1$: alguna difiere.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> $H=6.266$, 4 gl, $p=0.180$. Misma forma: AD $p=0.239$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl"><b>No se rechaza $H_0$</b>: no hay evidencia de diferencias, así que no corresponde señalar una raza. <span class="uso"><code class="i">agricolae</code> pone letras distintas a Beagle y Gran Danés, pero sin rechazo global no se interpretan.</span></div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:pc4_1}}
+{{out:pc4_1}}
+{{check:pc4_1|p-value = 0.1801678}}
+
+</details>
+</div>
+<div class="prob" id="pc4-2">
+<h3>PC4-2 · Dispersión del peso en tres razas <span class="chip">pregunta 2</span></h3>
+<div class="enun">Entre Beagle, Labrador y Gran Danés con 20 mg, ¿difiere la dispersión del peso? Si es así, ¿cuál tiene la menor?</div>
+<details class="ejemplo"><summary>Ver solución (inténtalo antes)</summary>
+<p><b>Prueba:</b> Conover (rangos al cuadrado).</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0:\theta_B=\theta_L=\theta_{GD}$ &nbsp; $H_1$: alguna difiere.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> $\chi^2=6.285$, 2 gl, $p=0.043$. Desviaciones: Beagle 0.85, Labrador 1.70, Gran Danés 1.86.</div></li>
+<li><div><b>Conclusión.</b><div class="concl si">$p\lt0.05$: <b>se rechaza $H_0$</b>. La menor dispersión es la del <b>Beagle</b>, que difiere de las otras dos.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:pc4_2}}
+{{out:pc4_2}}
+{{check:pc4_2|p-value = 0.04316609}}
+<div class="caja ojo"><b class="t">El error del archivo</b><p><code class="i">Raza == c("Beagle","Labrador","Gran Danes")</code> compara elemento a elemento, reciclando el vector: deja solo 5 perros por raza en vez de 15. Así sale $p=0.310$. Lo correcto es <code class="i">%in%</code>.</p></div>{{code:pc4_2mal}}{{out:pc4_2mal}}{{check:pc4_2mal|p-value = 0.3101545}}
+</details>
+</div>
+<div class="prob" id="pc4-3">
+<h3>PC4-3 · Anticuerpos y tamaño de la raza <span class="chip">pregunta 3</span></h3>
+<div class="enun">¿A menor tamaño de raza, menos anticuerpos con 40 mg?</div>
+<details class="ejemplo"><summary>Ver solución (inténtalo antes)</summary>
+<p><b>Prueba:</b> Jonckheere-Terpstra (grupos independientes con orden).</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0$: sin tendencia. &nbsp; $H_1$: decrece de Gran Danés a Chihuahua.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> $J=1187$, $p=0.719$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl"><b>No se rechaza $H_0$</b>.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:pc4_3}}
+{{out:pc4_3}}
+{{check:pc4_3|p-value = 0.7189518}}
+
+</details>
+</div>
+<div class="prob" id="pc4-4">
+<h3>PC4-4 · Temperatura y dosis en Beagle <span class="chip">pregunta 4</span></h3>
+<div class="enun">¿Es correcto que, a medida que la dosis <b>disminuye</b>, la temperatura aumenta?</div>
+<details class="ejemplo"><summary>Ver solución (inténtalo antes)</summary>
+<p><b>Prueba:</b> Page (mismos perros, cuatro dosis con orden).</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0$: sin tendencia. &nbsp; $H_1:M_{80}\lt M_{40}\lt M_{20}\lt M_{10}$.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> $L=311$ (esperado 375), $p=0.99999999$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl"><b>No se rechaza $H_0$</b>: la afirmación es falsa. Las medianas muestran lo contrario (39.6 con 80 mg y 38.5 con 10 mg): a menor dosis, <b>menor</b> temperatura.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:pc4_4}}
+{{out:pc4_4}}
+{{check:pc4_4|p =0.999999994807987}}
+<div class="caja ojo"><b class="t">El error del archivo</b><p>Anota «pvalor = 0.000» y concluye que sí aumenta. La función devuelve $p\approx1$ y además avisa que $Z\lt0$. El $p$ cercano a 0 aparece solo al invertir las columnas, que corresponde a la hipótesis contraria.</p></div>
+</details>
+</div>
+<div class="prob" id="pc4-5">
+<h3>PC4-5 · Anticuerpos entre 10 y 20 en Gran Danés <span class="chip">pregunta 5</span></h3>
+<div class="enun">¿La proporción con anticuerpos entre 10 y 20 (inclusive) difiere según la dosis? ¿En cuál es menor?</div>
+<details class="ejemplo"><summary>Ver solución (inténtalo antes)</summary>
+<p><b>Prueba:</b> Q de Cochran (respuesta sí/no, mismos perros, cuatro dosis).</p>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0:\pi_{10}=\pi_{20}=\pi_{40}=\pi_{80}$ &nbsp; $H_1$: alguna difiere.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> $Q=25.5$, 3 gl, $p=1.2\times10^{-5}$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl si"><b>Se rechaza $H_0$</b>. La menor proporción (0) está en <b>40 y 80 mg</b>, que difieren de 10 mg. <span class="uso">El archivo usa «mayor que 10 y menor que 20», excluyendo los extremos ($Q=18.4$): no sigue el «inclusive», pero la decisión es la misma.</span></div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:pc4_5}}
+{{out:pc4_5}}
+{{check:pc4_5|p-value = 1.214e-05}}
+
+</details>
+</div>
+<h2 id="correcciones">Notas sobre el script del profesor</h2><ul>
+<li><b>No corre entero:</b> pide <code class="i">vioplot</code>; <code class="i">levene.test</code> necesita <code class="i">lawstat</code>; <code class="i">klotz_test</code> y <code class="i">conover_test</code> no aceptan un factor ordenado.</li>
+<li><b>Durbin y Page</b> dependen del orden en que se escriben los datos: revisar las columnas antes de leer el p-valor.</li></ul>
+<p style="color:var(--su);font-size:.9rem;margin-top:40px">Generado con <code class="i">html/construir.py</code> desde <code class="i">html/clase4.R</code>.</p>
+</main>
+</div>
+<script>
+(function(){var t=document.getElementById('toc');
+var links=t.querySelectorAll('a');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-10% 0px -80% 0px'});
+document.querySelectorAll('main h2, .prob').forEach(function(h){io.observe(h)});
+})();
+window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true})});
+document.querySelectorAll('pre.codigo').forEach(function(p){var b=document.createElement('button');b.className='cp';b.textContent='copiar';b.onclick=function(){navigator.clipboard.writeText(p.innerText.replace(/copiar$/,'').trim());b.textContent='copiado';setTimeout(function(){b.textContent='copiar'},1200)};p.appendChild(b)});
+</script>
+</body>
+</html>

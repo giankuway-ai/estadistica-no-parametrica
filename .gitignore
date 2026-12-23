@@ -1,0 +1,5 @@
+html/figs/
+__pycache__/
+.Rhistory
+.RData
+.Rproj.user/
