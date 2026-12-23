@@ -92,6 +92,7 @@ figcaption{font-size:.88rem;color:var(--su)}
 <li><a href="#c1">Clase 1 · categóricos: dónde leer cada prueba, empates en Spearman y Kendall, 5 problemas</a></li>
 <li><a href="#c2">Clase 2 · una muestra: tendencia, empates y ceros en Wilcoxon, la trampa de KS, 8 problemas</a></li>
 <li><a href="#c3">Clase 3 · dos muestras: empates en Mann-Whitney, rachas contra rangos, Mood, 6 problemas</a></li>
+<li><a href="#c4">Clase 4 · k muestras: empates en H y Friedman, Jonckheere, Cochran exacta, 5 problemas</a></li>
 </ul><!-- /partes -->
 <h3>Temas nuevos</h3>
 <div class="scroll"><table>
@@ -695,6 +696,118 @@ figcaption{font-size:.88rem;color:var(--su)}
 {{check:p_hl2|-126}}
 </div>
 <details class="ejemplo"><summary><span>Si el intervalo de la diferencia incluye el 0, ¿qué dice la prueba bilateral con el mismo α?</span></summary><p>No rechaza. El intervalo son justamente los desplazamientos que la prueba no rechaza.</p></details>
+
+<!-- complemento 4 -->
+<h2 id="c4">Clase 4 · Lo que los libros suman a lo visto<small>Tres o más grupos · dónde leer, qué falta y 5 problemas resueltos</small></h2>
+<div class="scroll"><table>
+<tr><th>Prueba de la clase</th><th>Qué agrega el libro</th><th>Dónde leerlo</th></tr>
+<tr><td><a href="clase-04_varias-muestras-independientes.html#med">Mediana</a></td><td>Cuándo pasar de $\chi^2$ a Fisher</td><td><a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-de-la-mediana">Rincón, cap. 7</a></td></tr>
+<tr><td><a href="clase-04_varias-muestras-independientes.html#kw">Kruskal-Wallis</a></td><td>Distribución exacta, empates y comparaciones por pares</td><td>Corzo, p. 68–73; <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#kruskall-wallis">Rincón, cap. 8</a></td></tr>
+<tr><td><a href="clase-04_varias-muestras-independientes.html#jt">Jonckheere-Terpstra</a></td><td>Media y varianza de $J$</td><td>Corzo, p. 73</td></tr>
+<tr><td><a href="clase-04_varias-muestras-independientes.html#coch">Q de Cochran</a></td><td>Un caso pequeño para hacer a mano</td><td><a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#q-cochran">Rincón, cap. 10</a></td></tr>
+<tr><td><a href="clase-04_varias-muestras-independientes.html#fri">Friedman</a></td><td>Por qué se usan bloques, empates y comparaciones por pares</td><td>Corzo, p. 74–76; <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-de-friedman">Rincón, cap. 9</a></td></tr>
+<tr><td><a href="clase-04_varias-muestras-independientes.html#page">Page</a></td><td>La misma prueba centrada, $\sum(j-\frac{k+1}2)R_j$</td><td>Corzo, p. 77</td></tr>
+</table></div>
+<p>Anderson-Darling de $k$ muestras, Van der Waerden, las de dispersión, Quade, Durbin y Skillings-Mack no están en ninguno de los dos: para esas, quédate con la clase.</p>
+
+<h3>Kruskal-Wallis y Friedman con empates</h3>
+<p>Las fórmulas de la clase son para datos sin empates. Con empates se dividen entre un factor menor que 1, así que <b>el estadístico siempre sube</b> (Corzo, p. 71–72, 75; <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#kruskall-wallis">Rincón, cap. 8</a> y <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-de-friedman">Rincón, cap. 9</a>):</p>
+<div class="formula">$$H^*=\frac{H}{1-\dfrac{\sum(t^3-t)}{N^3-N}},\qquad \chi_F^{2*}=\frac{\chi_F^2}{1-\dfrac{\sum\sum(t^3-t)}{nk(k^2-1)}}$$</div>
+<div class="ejemplo"><b class="t">Con las ratas (E6) y la memoria (E8)</b>
+{{code:l4_empH}}
+{{out:l4_empH}}
+{{check:l4_empH|4.4333333 0.8833333 5.0188679 5.0188679}}
+</div>
+<p>En las ratas hay solo 3 empates entre 32 datos y el factor es 0.9995: da igual. En la memoria hay empates en 7 de 15 personas, el factor es 0.88 y el estadístico pasa de 4.43 a 5.02. <b>R siempre corrige</b>; si tu cálculo a mano no coincide, busca los empates.</p>
+
+<h3>Jonckheere-Terpstra, con sus fórmulas</h3>
+<p>La clase define $J$ como la suma de los $U$ de cada par de grupos. Para estandarizarlo (Corzo, p. 73):</p>
+<div class="formula">$$E(J)=\frac{N^2-\sum n_j^2}4,\qquad V(J)=\frac{N^2(2N+3)-\sum n_j^2(2n_j+3)}{72}$$</div>
+<div class="ejemplo"><b class="t">Ejemplo a mano · tres grupos que deberían crecer</b><p>A = 1, 3, 4 &nbsp; B = 2, 6 &nbsp; C = 5, 7, 8.</p>
+{{code:l4_jt}}
+{{out:l4_jt}}
+{{check:l4_jt|0.03035714   0.02347236}}
+</div>
+<p>$J=18$ de un máximo de 21; se esperaban 10.5. La media y la varianza coinciden con contar los 560 repartos posibles. El p-valor exacto es 0.030 y el normal, 0.023: hay tendencia creciente al 5 %.</p>
+
+<div class="prob" id="l4-1">
+<h3>Problema L4-1 · Estrés en cinco profesiones <span class="chip">prueba de la mediana</span></h3>
+<div class="enun">Se mide el estrés laboral (0 a 100) de 44 personas de cinco profesiones. ¿La mediana es la misma? <small>(<a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-de-la-mediana">Rincón, cap. 7</a>)</small></div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0$: las cinco medianas son iguales. &nbsp; $H_1$: alguna difiere.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> Mediana global 50. Todos los esperados son menores que 5 salvo uno, así que corresponde Fisher: $p=3\times10^{-8}$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl si">$p\lt0.05$: <b>se rechaza $H_0$</b>. El estrés depende de la profesión: los 9 médicos pasan de 50 y ningún arquitecto ni abogado lo hace.</div><span class="uso">Kruskal-Wallis llega a lo mismo ($p=1.4\times10^{-7}$) y permite seguir: con Dunn y Holm, médicos y economistas difieren de arquitectos y abogados, e ingenieros de abogados. Dos personas valen justo 50; aquí se cuentan como «no superan la mediana», igual que en el libro.</span></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:l4_estres}}
+{{out:l4_estres}}
+{{check:l4_estres|3.048370e-08}}
+</div>
+
+<div class="prob" id="l4-2">
+<h3>Problema L4-2 · Salud percibida en cuatro grupos étnicos <span class="chip">Kruskal-Wallis y Dunn</span></h3>
+<div class="enun">26 personas de cuatro grupos puntúan su salud de 0 a 100. ¿Difieren los grupos? ¿Cuáles? <small>(<a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#kruskall-wallis">Rincón, cap. 8</a>)</small></div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0$: los cuatro grupos tienen la misma distribución. &nbsp; $H_1$: alguno difiere.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$ para la global y para el conjunto de los 6 pares.</div></li>
+<li><div><b>p-valor.</b> $H=15.88$, 3 gl, $p=0.0012$. Dunn con Holm: afrodescendientes–otros 0.0017 y afrodescendientes–gitanos 0.0148; los demás pasan de 0.13.</div></li>
+<li><div><b>Conclusión.</b><div class="concl si">$p\lt0.05$: <b>se rechaza $H_0$</b>. El grupo afrodescendiente percibe mejor su salud que gitanos y otros.</div><span class="uso">Sin corregir, indígenas–otros habría salido significativo ($p=0.034$); con Holm sube a 0.135. Es el falso positivo que la corrección evita.</span></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:l4_ves}}
+{{out:l4_ves}}
+{{check:l4_ves|chi-squared = 15.88, df = 3, p-value = 0.0012}}
+{{check:l4_ves|0.01480}}
+{{check:l4_ves|0.00167}}
+</div>
+
+<div class="prob" id="l4-3">
+<h3>Problema L4-3 · Tres asignaturas, los mismos estudiantes <span class="chip">Friedman y Nemenyi</span></h3>
+<div class="enun">Nueve estudiantes de medicina tienen nota en Básica, Fisiología y Anatomía. ¿Rinden igual en las tres? <small>(<a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-de-friedman">Rincón, cap. 9</a>)</small></div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0$: las tres asignaturas dan notas iguales. &nbsp; $H_1$: alguna difiere.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> Sumas de rangos 23, 11 y 20 (se esperaban 18). $\chi_F^2=8.67$, 2 gl, $p=0.013$. Nemenyi: Básica–Fisiología 0.013, Fisiología–Anatomía 0.086, Básica–Anatomía 0.76.</div></li>
+<li><div><b>Conclusión.</b><div class="concl si">$p\lt0.05$: <b>se rechaza $H_0$</b>. En Fisiología se rinde menos que en Básica; con Anatomía la diferencia no alcanza.</div><span class="uso">El bloque es el estudiante: se compara a cada uno consigo mismo, así que no importa que unos sean mejores que otros (Corzo, p. 74).</span></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:l4_notas}}
+{{out:l4_notas}}
+{{check:l4_notas|0.01298766}}
+{{check:l4_notas|0.75928736 0.08554257}}
+{{check:l4_notas|p-value = 0.01312}}
+</div>
+
+<div class="prob" id="l4-4">
+<h3>Problema L4-4 · Tres tratamientos en los mismos pacientes <span class="chip">Q de Cochran</span></h3>
+<div class="enun">12 pacientes prueban tres tratamientos y se anota si respondieron (1) o no (0). ¿Son igual de efectivos? <small>(<a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#q-cochran">Rincón, cap. 10</a>)</small></div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0$: la proporción de respuesta es la misma en los tres. &nbsp; $H_1$: alguna difiere.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> Respondieron 5, 10 y 7 de 12. $Q=4.75$, 2 gl, $p=0.093$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl">$p\gt0.05$: <b>no se rechaza $H_0$</b>. El tratamiento 2 va adelante (83 %), pero no alcanza.</div><span class="uso">Cuatro pacientes responden igual a todo y no aportan: quedan 8. Con tan pocos, la $\chi^2$ es una aproximación, así que se cuentan los $3^8=6561$ repartos posibles: $p=0.114$. Misma conclusión.</span></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:l4_cochran}}
+{{out:l4_cochran}}
+{{check:l4_cochran|0.1143118}}
+{{check:l4_cochran|0.09301449}}
+</div>
+
+<div class="prob" id="l4-5">
+<h3>Problema L4-5 · Las dos fórmulas de H <span class="chip">ejercicio de Corzo</span></h3>
+<div class="enun">Demuestra que la forma que <i>explica</i> Kruskal-Wallis (distancia al rango esperado) es igual a la que se usa para <i>calcular</i>. <small>(Corzo, p. 70)</small></div>
+<p>Se desarrolla el cuadrado de la distancia entre $R_j$ y lo esperado, $n_j\frac{N+1}2$:</p>
+<div class="formula">$$\sum\frac1{n_j}\Big(R_j-\frac{n_j(N+1)}2\Big)^2=\sum\frac{R_j^2}{n_j}-(N+1)\sum R_j+\frac{(N+1)^2}4\sum n_j$$</div>
+<p>Como $\sum R_j=\frac{N(N+1)}2$ y $\sum n_j=N$, los dos últimos términos suman $-\frac{N(N+1)^2}4$. Al multiplicar por $\frac{12}{N(N+1)}$:</p>
+<div class="formula">$$H=\frac{12}{N(N+1)}\sum\frac{R_j^2}{n_j}-3(N+1)$$</div>
+<p>Comprobación con las ratas del <a href="#e6">problema E6</a>. De paso, se ve por qué aquí nadie cuenta la distribución exacta: hay unos $10^{17}$ repartos.</p>
+{{code:l4_ejer}}
+{{out:l4_ejer}}
+</div>
+<p>Otros dos casos de Corzo están resueltos más abajo: <a href="#e6">ratas y conducta maternal</a> (p. 69–73) y <a href="#e8">emociones y memoria</a> (p. 75–76).</p>
+<!-- /complemento 4 -->
 
 <h2 id="dunn">8. ¿Cuáles grupos difieren?<small>Clase 4 · Dunn con Bonferroni y Holm</small></h2>
 <div class="ficha"><div><b>La idea</b>Comparar por pares, exigiendo más a cada comparación.</div><div><b>Completa a</b><a href="clase-04_varias-muestras-independientes.html#kw">Kruskal-Wallis</a></div><div><b>De dónde sale</b>Corzo, p. 72–73; Rincón, cap. 8</div></div>

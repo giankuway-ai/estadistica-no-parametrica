@@ -14,5 +14,6 @@ Anderson-Darling, mediana, Kruskal-Wallis, Van der Waerden, Jonckheere-Terpstra,
 | Datos de la clase | [Caso 4.xlsx](Caso%204.xlsx) |
 | Práctica dirigida 4 | [script](../../practicas-dirigidas/PD4/PD4.R) · [datos](../../practicas-dirigidas/PD4/PD4.xlsx) |
 | Práctica calificada 4 | [enunciado](../../practicas-calificadas/PC4/PC4-enunciado.pdf) · [script](../../practicas-calificadas/PC4/PC4.R) · [datos](../../practicas-calificadas/PC4/PC4.xlsx) |
+| Material extra | [los libros junto a esta clase](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra.html#c4): páginas, problemas resueltos y temas nuevos |
 
 [← 3. Pareadas y dos independientes](../03_pareadas-y-dos-independientes/README.md) · [Inicio](../../README.md)

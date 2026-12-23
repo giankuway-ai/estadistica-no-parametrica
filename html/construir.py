@@ -21,7 +21,7 @@ CLASES = {1: "01_datos-categoricos", 2: "02_bondad-de-ajuste-y-aleatoriedad",
 EXTRA = {1: [("c1", "dónde leerlo y problemas de los libros resueltos"), ("spear", "p-valor exacto de Spearman")],
          2: [("c2", "dónde leerlo y problemas de los libros resueltos"), ("rachas", "rachas exactas"), ("texacta", "Wilcoxon exacta"), ("potencia", "potencia de signos"), ("walsh", "estimar la mediana")],
          3: [("c3", "dónde leerlo y problemas de los libros resueltos"), ("uexacta", "U exacta"), ("hl2", "cuánto se separan los grupos")],
-         4: [("dunn", "qué grupos difieren (Dunn)"), ("nemenyi", "comparaciones después de Friedman")]}
+         4: [("c4", "dónde leerlo y problemas de los libros resueltos"), ("dunn", "qué grupos difieren (Dunn)"), ("nemenyi", "comparaciones después de Friedman")]}
 
 EXTRA_CSS = """<style>
 .cinta{border:1px solid #d8e2e0;background:#f6faf9;border-radius:10px;padding:8px 12px;margin:10px 0 14px}

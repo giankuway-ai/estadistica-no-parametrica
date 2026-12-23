@@ -420,3 +420,71 @@ W <- colSums(combn(N, n))
 c(E = mean(W), formula = n*(N + 1)/2, Var = mean((W - mean(W))^2), formula = m*n*(N + 1)/12)
 #@ fin
 ## <<< complemento 3
+
+## >>> complemento 4
+#@ l4_empH
+H <- function(y, g){ r <- rank(y); N <- length(y); 12/(N*(N + 1))*sum(tapply(r, g, sum)^2/tapply(r, g, length)) - 3*(N + 1) }
+fac <- function(y){ t <- table(y); N <- length(y); 1 - sum(t^3 - t)/(N^3 - N) }
+c(H = H(horas, grupo), factor = fac(horas), corregida = H(horas, grupo)/fac(horas), R = unname(kruskal.test(horas, factor(grupo))$statistic))
+n <- nrow(olvido); k <- ncol(olvido); Rj <- colSums(t(apply(olvido, 1, rank)))
+Q <- 12/(n*k*(k + 1))*sum(Rj^2) - 3*n*(k + 1)
+fF <- 1 - sum(apply(olvido, 1, function(v){ t <- table(v); sum(t^3 - t) }))/(n*k*(k^2 - 1))
+c(Q = Q, factor = fF, corregida = Q/fF, R = unname(friedman.test(olvido)$statistic))
+#@ fin
+
+#@ l4_jt
+A <- c(1, 3, 4); B <- c(2, 6); C <- c(5, 7, 8)
+U <- function(x, y) sum(outer(y, x, ">"))                             # veces que gana el grupo de la derecha
+J <- U(A, B) + U(A, C) + U(B, C); c(AB = U(A, B), AC = U(A, C), BC = U(B, C), J = J)
+n <- c(3, 2, 3); N <- sum(n)
+c(E = (N^2 - sum(n^2))/4, V = (N^2*(2*N + 3) - sum(n^2*(2*n + 3)))/72)
+todos <- unlist(apply(combn(8, 3), 2, function(a){ r <- setdiff(1:8, a)      # los 560 repartos
+  apply(combn(5, 2), 2, function(b) U(a, r[b]) + U(a, r[-b]) + U(r[b], r[-b])) }, simplify = FALSE))
+c(casos = length(todos), E_contada = mean(todos), V_contada = mean((todos - mean(todos))^2), exacta = mean(todos >= J),
+  normal = 1 - pnorm((J - 10.5)/sqrt(14.25)))
+#@ fin
+
+#@ l4_estres
+estres <- list(medicos = c(82,72,88,75,95,80,75,86,84), economistas = c(60,50,66,75,80,66,70,75),
+  ingenieros = c(45,56,68,64,70,65,48,49,50), arquitectos = c(45,35,45,26,30,45,46,39), abogados = c(22,10,25,35,26,29,16,48,22,19))
+y <- unlist(estres); g <- factor(rep(names(estres), lengths(estres)), levels = names(estres))
+M <- median(y); c(mediana = M, iguales_a_M = sum(y == M))
+tab <- table(sobre = y > M, g); tab
+min(suppressWarnings(chisq.test(tab))$expected)
+c(chi2 = suppressWarnings(chisq.test(tab))$p.value, Fisher = fisher.test(tab)$p.value, Kruskal_Wallis = kruskal.test(y, g)$p.value)
+dunn(y, g, alfa = 0.05)[, c("par", "dif", "Holm")]
+#@ fin
+
+#@ l4_ves
+salud <- list(indigenas = c(78,79,89,79,81,83,95), gitanos = c(67,78,78,79,80), afro = c(95,99,89,87,90,92), otros = c(78,80,81,78,67,70,71,73))
+y <- unlist(salud); g <- factor(rep(names(salud), lengths(salud)), levels = names(salud))
+round(rbind(mediana = tapply(y, g, median), rango_medio = tapply(rank(y), g, mean)), 1)
+kruskal.test(y, g)
+dunn(y, g, alfa = 0.05)
+#@ fin
+
+#@ l4_notas
+notas <- cbind(basica = c(98,95,76,95,83,99,82,75,88), fisiologia = c(95,71,80,81,77,70,80,72,81), anatomia = c(77,79,91,84,80,93,87,81,83))
+rownames(notas) <- 1:9
+colSums(t(apply(notas, 1, rank)))
+friedman.test(notas)
+frdAllPairsNemenyiTest(notas)$p.value
+#@ fin
+
+#@ l4_cochran
+resp <- cbind(T1 = c(0,0,0,1,0,1,1,1,0,0,0,1), T2 = c(1,1,1,1,0,1,1,1,0,1,1,1), T3 = c(1,1,0,0,0,1,1,0,1,0,1,1))
+Cj <- colSums(resp); Ri <- rowSums(resp); N <- sum(resp); k <- 3; Cj
+Q <- (k - 1)*(k*sum(Cj^2) - N^2)/(k*N - sum(Ri^2)); c(Q = Q, p = 1 - pchisq(Q, k - 1))
+util <- resp[Ri > 0 & Ri < k, ]; nrow(util)                             # solo informan quienes no responden igual en todo
+raro <- ifelse(rowSums(util) == 1, 1, 0)                                # el valor que aparece una sola vez en la fila
+pos <- as.matrix(expand.grid(rep(list(1:3), nrow(util))))               # 3^8 formas de reordenar las filas
+C <- sapply(1:3, function(j) rowSums(sapply(seq_along(raro), function(i) ifelse(pos[, i] == j, raro[i], 1 - raro[i]))))
+c(casos = nrow(C), p_exacto = mean(rowSums(C^2) >= sum(colSums(util)^2)))
+#@ fin
+
+#@ l4_ejer
+R <- tapply(rank(horas), grupo, sum); n <- 8; N <- 32
+c(forma_1 = 12/(N*(N + 1))*sum((R - n*(N + 1)/2)^2/n), forma_2 = 12/(N*(N + 1))*sum(R^2/n) - 3*(N + 1))
+factorial(32)/factorial(8)^4                                           # repartos posibles de 32 ratas en 4 grupos de 8
+#@ fin
+## <<< complemento 4
