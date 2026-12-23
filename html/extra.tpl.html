@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Material extra — Estadística No Paramétrica</title>
+<style>/*KATEX_CSS*/</style>
+<style>
+:root{--tx:#1f2937;--su:#6b7280;--bg:#fbfbfa;--ca:#fff;--li:#e5e7eb;--ac:#0f766e;--ac2:#e07a5f;--cod:#f4f5f7;--sal:#10231f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pagina{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1180px;margin:0 auto;gap:0 36px;padding:0 20px}
+nav.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:28px 0;font-size:14px}
+nav.toc b{display:block;margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--su)}
+nav.toc a{display:block;padding:4px 10px;border-left:2px solid var(--li);color:var(--su);text-decoration:none}
+nav.toc a:hover,nav.toc a.on{color:var(--ac);border-color:var(--ac)}
+nav.toc a.sub{padding-left:22px;font-size:13px}
+main{min-width:0;padding:34px 0 80px}
+header h1{font-size:2rem;line-height:1.2;margin:0 0 6px}
+header p{margin:4px 0;color:var(--su)}
+h2{font-size:1.5rem;margin:56px 0 6px;padding-top:18px;border-top:1px solid var(--li)}
+h2 small{display:block;font-size:.9rem;font-weight:500;color:var(--su);margin-top:2px}
+h3{font-size:1.15rem;margin:28px 0 6px}
+h4{font-size:1rem;margin:20px 0 4px;color:var(--ac)}
+p,li{max-width:76ch}
+a{color:var(--ac)}
+table{border-collapse:collapse;margin:12px 0;font-size:.95rem}
+th,td{border:1px solid var(--li);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#f3f4f6}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.caja{border-left:4px solid var(--ac);background:#f0f9f7;padding:10px 16px;margin:14px 0;border-radius:0 6px 6px 0}
+.caja.ojo{border-color:#d97706;background:#fff7ed}
+.caja b.t{display:block;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--su)}
+.caja p{margin:.4em 0}
+.formula{margin:10px 0;overflow-x:auto;overflow-y:hidden}
+.ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--li);border:1px solid var(--li);border-radius:8px;overflow:hidden;margin:12px 0 18px}
+.ficha>div{background:#fff;padding:9px 12px;font-size:.93rem;line-height:1.45}
+.ficha>div b{display:block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ac);margin-bottom:2px}
+.ficha>div.wide{grid-column:1/-1;background:#f7faf9}
+.mapa{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.rama{border:1px solid var(--li);border-radius:10px;background:#fff;padding:10px 12px}
+.rama h4{margin:0 0 2px}
+.rama small{color:var(--su);display:block;margin-bottom:8px}
+.nodo{display:block;border:1px solid #b7ddd6;background:#effaf7;border-radius:7px;padding:6px 10px;text-decoration:none;color:var(--tx);font-size:.92rem;line-height:1.35}
+.nodo:hover{background:#dff3ee}
+.nodo .sb{display:block;color:var(--su);font-size:.8rem}
+.flecha{text-align:center;color:var(--su);font-size:.8rem;line-height:1.25;margin:3px 0}
+.ejemplo{border:1px dashed #9ca3af;border-radius:8px;padding:2px 16px 8px;margin:14px 0;background:#fcfcfb}
+.ejemplo>b.t{display:inline-block;margin:10px 0 0;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--su)}
+details.res>summary,details.ejemplo>summary{cursor:pointer;color:var(--ac);font-size:.88rem;font-weight:600;padding:5px 0}
+details.ejemplo>summary{padding:9px 0 5px}
+.prob{background:var(--ca);border:1px solid var(--li);border-radius:10px;padding:6px 22px 18px;margin:22px 0}
+.prob>h3{margin:14px 0 4px}
+.enun{background:#f3f4f6;border-radius:6px;padding:8px 14px;margin:8px 0 14px}
+.enun small{color:var(--su)}
+.pasos{list-style:none;padding:0;margin:14px 0;counter-reset:p}
+.pasos>li{display:grid;grid-template-columns:34px 1fr;gap:0 10px;margin:0 0 14px;max-width:none}
+.pasos>li::before{counter-increment:p;content:counter(p);background:var(--ac);color:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-weight:700;font-size:.9rem;margin-top:2px}
+.pasos>li.cod::before{background:#475569}
+.uso{display:block;margin-top:4px;font-size:.86rem;color:var(--su);border-left:3px solid #cfe7e2;padding-left:9px}
+.concl{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:6px;padding:8px 14px}
+.concl.si{background:#fff1ee;border-color:#f6c5b9}
+pre{margin:8px 0;padding:12px 14px;border-radius:6px;overflow-x:auto;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:2}
+pre.codigo{background:var(--cod);border:1px solid var(--li);position:relative}
+pre.salida{background:var(--sal);color:#d1fae5}
+pre.salida::before{content:"salida de R";display:block;font:11px system-ui;letter-spacing:.06em;text-transform:uppercase;color:#6ee7b7;margin-bottom:6px}
+button.cp{position:absolute;right:8px;top:8px;font:12px system-ui;border:1px solid var(--li);background:#fff;border-radius:4px;padding:2px 8px;cursor:pointer;color:var(--su)}
+code.i{overflow-wrap:anywhere;background:#eef0f3;padding:1px 5px;border-radius:3px;font:.88em ui-monospace,Menlo,Consolas,monospace}
+figure{margin:14px 0}figure svg{max-width:100%;height:auto}
+figcaption{font-size:.88rem;color:var(--su)}
+.chip{display:inline-block;font-size:.78rem;background:#e6f4f1;color:var(--ac);border-radius:99px;padding:1px 9px;font-weight:600}
+@media(max-width:900px){.pagina{display:block;padding:0 14px}nav.toc{position:static;max-height:none;padding:14px 0;border-bottom:1px solid var(--li)}nav.toc a.sub{display:none}.prob{padding:2px 12px 12px}.mapa{grid-template-columns:1fr}}
+@media print{nav.toc{display:none}.pagina{display:block}.prob{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<div class="pagina">
+<nav class="toc" id="toc"><b>Material extra</b></nav>
+<main>
+<header>
+<p class="chip">Estadística No Paramétrica · 2026-II</p>
+<h1>Material extra — los libros junto a las cuatro clases</h1>
+<p>Dónde leer cada prueba, qué le falta a lo visto en clase, los problemas de los libros resueltos y los temas que siguen: p-valores exactos, potencia, estimación y comparaciones por pares.</p>
+<div class="caja ojo"><b class="t">De dónde sale cada cosa</b><p>Los temas vienen de dos textos gratuitos: <a href="https://repositorio.unal.edu.co/handle/unal/53385">Corzo</a> (2005) y <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html">Rincón</a>. Cada tema cita la página de Corzo; el de Rincón es un libro web sin páginas, así que se cita el capítulo. Las explicaciones son mías y todos los números se recalculan en R; cuando un libro se equivoca, se avisa. No es material del profesor: úsalo como complemento.</p></div>
+</header>
+
+<h2 id="hoja">Qué agrega a cada clase</h2>
+<!-- partes --><h3>Complemento de cada clase</h3>
+<ul>
+<li><a href="#c1">Clase 1 · categóricos: dónde leer cada prueba, empates en Spearman y Kendall, 5 problemas</a></li>
+</ul><!-- /partes -->
+<h3>Temas nuevos</h3>
+<div class="scroll"><table>
+<tr><th>Clase</th><th>Tema</th><th>Qué responde</th><th>Fuente</th></tr>
+<tr><td><a href="clase-01_datos-categoricos.html#corr">1 · Correlación</a></td><td><a href="#spear">Spearman exacto</a></td><td>¿De dónde sale el p-valor si no uso la normal?</td><td>Corzo, p. 80–81</td></tr>
+<tr><td><a href="clase-02_bondad-de-ajuste-y-aleatoriedad.html#azar">2 · Rachas</a></td><td><a href="#rachas">Distribución exacta de R</a></td><td>¿Qué tan buena es la aproximación normal?</td><td>Corzo, p. 28</td></tr>
+<tr><td><a href="clase-02_bondad-de-ajuste-y-aleatoriedad.html#wil">2 · Wilcoxon</a></td><td><a href="#texacta">Distribución exacta de V</a></td><td>¿Por qué con 4 datos nunca se rechaza?</td><td>Corzo, p. 38</td></tr>
+<tr><td><a href="clase-02_bondad-de-ajuste-y-aleatoriedad.html#signos">2 · Signos</a></td><td><a href="#potencia">Potencia</a></td><td>¿Cuántos datos necesito?</td><td>Corzo, p. 34–35</td></tr>
+<tr><td><a href="clase-02_bondad-de-ajuste-y-aleatoriedad.html#wil">2 · Wilcoxon</a></td><td><a href="#walsh">Hodges-Lehmann</a></td><td>Rechacé: ¿y cuánto vale la mediana?</td><td>Corzo, p. 44–51</td></tr>
+<tr><td><a href="clase-03_pareadas-y-dos-independientes.html#mw">3 · Mann-Whitney</a></td><td><a href="#uexacta">Distribución exacta de U</a></td><td>¿Qué cuenta exactamente U?</td><td>Corzo, p. 60</td></tr>
+<tr><td><a href="clase-03_pareadas-y-dos-independientes.html#mw">3 · Mann-Whitney</a></td><td><a href="#hl2">Desplazamiento</a></td><td>¿Cuánto se separan los dos grupos?</td><td>Corzo, p. 62–63</td></tr>
+<tr><td><a href="clase-04_varias-muestras-independientes.html#kw">4 · Kruskal-Wallis</a></td><td><a href="#dunn">Dunn, Bonferroni y Holm</a></td><td>¿Cuáles grupos difieren?</td><td>Corzo, p. 72–73; Rincón, cap. 8</td></tr>
+<tr><td><a href="clase-04_varias-muestras-independientes.html#fri">4 · Friedman</a></td><td><a href="#nemenyi">Comparaciones por pares</a></td><td>¿Cuáles tratamientos difieren?</td><td>Corzo, p. 76; Rincón, cap. 9</td></tr>
+</table></div>
+<div class="caja"><b class="t">El hilo común</b><p>Las clases contestan «¿se rechaza $H_0$?». Aquí van las tres preguntas que siguen: <b>¿de dónde salió ese p-valor?</b>, <b>¿habría detectado la diferencia si existiera?</b> y <b>¿de cuánto es y entre quiénes?</b></p></div>
+<details class="res"><summary><span>Paquetes y datos que usa todo el documento</span></summary>
+{{code:prep}}
+</details>
+
+<!-- complemento 1 -->
+<h2 id="c1">Clase 1 · Lo que los libros suman a lo visto<small>Datos categóricos · dónde leer, qué falta y 5 problemas resueltos</small></h2>
+<div class="scroll"><table>
+<tr><th>Prueba de la clase</th><th>Qué agrega el libro</th><th>Dónde leerlo</th></tr>
+<tr><td><a href="clase-01_datos-categoricos.html#binomial">Binomial</a></td><td>Con $\pi_0=0.5$ es la prueba de signos: distribución exacta, normal y potencia</td><td>Corzo, p. 31–35; <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-del-signo">Rincón, cap. 2</a></td></tr>
+<tr><td><a href="clase-01_datos-categoricos.html#gof">$\chi^2$ de bondad</a></td><td>Cómo se construye el p-valor exacto y cuándo conviene KS en su lugar</td><td>Corzo, p. 22–24; <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-de-bondad-y-ajuste---distribucion-x2">Rincón, cap. 16</a></td></tr>
+<tr><td><a href="clase-01_datos-categoricos.html#mcnemar">McNemar</a></td><td>La misma $H_0$ dicha de tres formas y un caso con datos persona por persona</td><td><a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-de-mcnemar">Rincón, cap. 6</a></td></tr>
+<tr><td><a href="clase-01_datos-categoricos.html#homog">Independencia</a> y <a href="clase-01_datos-categoricos.html#fisher">Fisher</a></td><td>Tablas grandes con esperados chicos</td><td><a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-de-independencia---distribucion-x2">Rincón, cap. 14</a></td></tr>
+<tr><td><a href="clase-01_datos-categoricos.html#homog">Homogeneidad</a></td><td>El mismo cálculo con los tamaños de grupo fijados</td><td><a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-de-homogeneidad---distribucion-x2">Rincón, cap. 15</a></td></tr>
+<tr><td><a href="clase-01_datos-categoricos.html#asoc">V y $C$</a></td><td>$C/C_{max}$, para poder comparar $C$ entre tablas distintas</td><td><a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-de-independencia---distribucion-x2">Rincón, cap. 14</a></td></tr>
+<tr><td><a href="clase-01_datos-categoricos.html#corr">Spearman</a></td><td>Distribución exacta, normal y corrección por empates</td><td>Corzo, p. 78–82; <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#coeficiente-de-correlacion-de-rangos-de-spearman">Rincón, cap. 13</a></td></tr>
+<tr><td><a href="clase-01_datos-categoricos.html#corr">Kendall</a></td><td>Pares concordantes y $\tau_b$ con empates</td><td>Corzo, p. 82–83; <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#coeficiente-tau-de-kendall">Rincón, cap. 12</a></td></tr>
+</table></div>
+<p>Stuart-Maxwell y Mantel-Haenszel no están en ninguno de los dos libros: para esas, quédate con la clase.</p>
+
+<h3>El p-valor exacto de la $\chi^2$, contado</h3>
+<p>La clase dice que con esperados chicos se usa la multinomial. Corzo, p. 23, explica de dónde sale: se listan todos los repartos posibles de los $n$ datos, se calcula la probabilidad de cada uno y se suman los que dan un $\chi^2$ igual o mayor que el observado.</p>
+<div class="ejemplo"><b class="t">Ejemplo a mano · 6 personas, 3 opciones igual de probables</b><p>Eligen 5, 1 y 0. Se esperaban 2 en cada una.</p>
+{{code:l1_multi}}
+{{out:l1_multi}}
+{{check:l1_multi|0.05349794 0.03019738}}
+</div>
+<p>La aproximación daría $p=0.030$ y rechazaría; el conteo exacto da $0.053$ y no rechaza. <b>Con esperados de 2, la aproximación cambia la decisión.</b></p>
+
+<h3>Spearman y Kendall cuando hay empates</h3>
+<p>Las fórmulas cortas de la clase ($1-6\sum d^2/n(n^2-1)$ y $(C-D)/\text{pares}$) solo son exactas <b>sin empates</b>. Con empates:</p>
+<div class="formula">$$r_s=\frac{n(n^2-1)-6\sum d_i^2-6(b_x+b_y)}{\sqrt{\big[n(n^2-1)-12b_x\big]\big[n(n^2-1)-12b_y\big]}},\qquad b=\frac{\sum(t^3-t)}{12}$$</div>
+<div class="formula">$$\tau_b=\frac{C-D}{\sqrt{\Big[\binom n2-\sum\binom{t}{2}\Big]\Big[\binom n2-\sum\binom{u}{2}\Big]}}$$</div>
+<p>$t$ y $u$ son los tamaños de cada grupo de empates en X y en Y. En la práctica no hace falta la fórmula larga: basta aplicar Pearson a los rangos promedio.</p>
+<div class="ejemplo"><b class="t">Comprobación con Tumbes</b>
+{{code:l1_empates}}
+{{out:l1_empates}}
+{{check:l1_empates|0.3438414}}
+</div>
+<div class="caja ojo"><b class="t">Errata en el libro</b><p>Corzo (p. 81–82) imprime $-6(b_x-b_y)$ y $b=\frac1{12}\sum(t-1)^2t$. Con eso no se obtiene el valor de R. Lo correcto es $-6(b_x+b_y)$ y $(t^2-1)t$, como arriba.</p></div>
+
+<div class="prob" id="l1-1">
+<h3>Problema L1-1 · Terapia física y dolor <span class="chip">McNemar</span></h3>
+<div class="enun">A 20 pacientes se les clasifica el dolor en alto o bajo antes y después de una terapia. ¿La terapia ayuda a <b>disminuir</b> el dolor? <small>(<a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-de-mcnemar">Rincón, cap. 6</a>)</small></div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0$: es igual de probable pasar de alto a bajo que de bajo a alto. &nbsp; $H_1$: es más probable pasar de alto a bajo.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> Cambiaron 9: 6 mejoraron y 3 empeoraron. $P(X\le3)$ con Binomial(9, 0.5) $=0.254$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl">$p\gt0.05$: <b>no se rechaza $H_0$</b>. No hay evidencia de que la terapia reduzca el dolor.</div><span class="uso">El libro usa la bilateral ($p=0.508$), pero la pregunta es si <i>disminuye</i>, así que corresponde la unilateral. Con solo 9 cambios habrían hecho falta 8 mejoras para rechazar.</span></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:l1_mcnemar}}
+{{out:l1_mcnemar}}
+{{check:l1_mcnemar|0.2539063     0.5078125}}
+</div>
+
+<div class="prob" id="l1-2">
+<h3>Problema L1-2 · Educación y consumo de alcohol <span class="chip">independencia</span></h3>
+<div class="enun">A 141 adultos se les registra el nivel educativo (4 categorías) y el tipo de consumo de alcohol (4 categorías). ¿Están relacionados? <small>(<a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-de-independencia---distribucion-x2">Rincón, cap. 14</a>)</small></div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0$: educación y consumo son independientes. &nbsp; $H_1$: están relacionados.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> $\chi^2=5.51$ con 9 gl, $p=0.788$, pero <b>9 de las 16 celdas</b> tienen esperado menor que 5: no es confiable. Fisher exacta: $p=0.633$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl">$p\gt0.05$: <b>no se rechaza $H_0$</b>. No hay evidencia de relación, y la asociación es débil ($V=0.11$).</div><span class="uso">Otra salida, la de la clase 2: juntar categorías. Con 3 niveles y «algún problema / ninguno» todos los esperados pasan de 5 y $\chi^2=1.16$, $p=0.56$. Misma conclusión.</span></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:l1_indep}}
+{{out:l1_indep}}
+{{check:l1_indep|0.6334377}}
+{{check:l1_indep|0.1141141}}
+{{check:l1_indep|p-value = 0.5596}}
+</div>
+
+<div class="prob" id="l1-3">
+<h3>Problema L1-3 · Consumo de alcohol en tres poblaciones <span class="chip">homogeneidad</span></h3>
+<div class="enun">Se eligen 100 personas de cada una de tres poblaciones y se clasifica su consumo de alcohol en 4 categorías. ¿Se distribuye igual? <small>(<a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-de-homogeneidad---distribucion-x2">Rincón, cap. 15</a>)</small></div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0$: el consumo se distribuye igual en las tres poblaciones. &nbsp; $H_1$: en alguna es distinto.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> $\chi^2=1.57$, 6 gl, $p=0.955$. Tres de 12 celdas (25 %) tienen esperado menor que 5. Juntando «riesgo» con «dependencia»: $\chi^2=1.50$, 4 gl, $p=0.826$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl">$p\gt0.05$: <b>no se rechaza $H_0$</b>. No hay evidencia de que el consumo difiera.</div><span class="uso">Es homogeneidad y no independencia porque el 100 de cada grupo lo fijó el investigador. En el problema anterior solo se fijó el total de 141.</span></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:l1_homog}}
+{{out:l1_homog}}
+{{check:l1_homog|0.9550557}}
+{{check:l1_homog|0.8265}}
+{{check:l1_homog|0.9532724}}
+</div>
+
+<div class="prob" id="l1-4">
+<h3>Problema L1-4 · ¿Dos escalas de inteligencia miden lo mismo? <span class="chip">Kendall</span></h3>
+<div class="enun">A 13 personas se les aplican dos escalas de coeficiente intelectual, de 0 a 100. ¿Ordenan a la gente de forma parecida? <small>(<a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#coeficiente-tau-de-kendall">Rincón, cap. 12</a>)</small></div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0:\tau=0$ &nbsp; $H_1:\tau\ne0$.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> De 78 pares, 33 concuerdan, 37 discuerdan y 8 están empatados. $\tau_b=\dfrac{33-37}{\sqrt{75\cdot72}}=-0.054$, $p=0.852$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl">$p\gt0.05$: <b>no se rechaza $H_0$</b>. No hay evidencia de que las escalas concuerden.</div><span class="uso">Es una mala noticia para las escalas: si midieran lo mismo, $\tau$ debería estar cerca de 1, no de 0.</span></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:l1_kendall}}
+{{out:l1_kendall}}
+{{check:l1_kendall|-0.05443311}}
+{{check:l1_kendall|0.8521876}}
+</div>
+
+<div class="prob" id="l1-5">
+<h3>Problema L1-5 · Pobreza y mortalidad evitable <span class="chip">Spearman</span></h3>
+<div class="enun">Por ciudad se mide un índice de inequidad de la mortalidad evitable (IME) y las necesidades básicas insatisfechas (NBI). ¿Están asociados? <small>(<a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#coeficiente-de-correlacion-de-rangos-de-spearman">Rincón, cap. 13</a>. El texto dice 25 ciudades, pero publica 23 pares; se usan esos.)</small></div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0:\rho_s=0$ &nbsp; $H_1:\rho_s\ne0$.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> $r_s=0.536$, $p=0.0084$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl si">$p\lt0.05$: <b>se rechaza $H_0$</b>. A más necesidades insatisfechas, más inequidad; la asociación es moderada.</div><span class="uso">Una ciudad tiene NBI = 71.3, muy lejos del resto. Al quitarla, Pearson cae de 0.56 a 0.38 y Spearman solo de 0.54 a 0.47, y sigue siendo significativa ($p=0.027$). Por eso conviene trabajar con rangos.</span></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:l1_spear}}
+{{out:l1_spear}}
+{{check:l1_spear|0.5359704}}
+{{check:l1_spear|p-value = 0.008386}}
+{{check:l1_spear|0.470   0.382}}
+{{check:l1_spear|0.0274}}
+</div>
+<!-- /complemento 1 -->
+
+<h2 id="spear">1. Spearman exacto<small>Clase 1 · el p-valor es contar ordenaciones</small></h2>
+<div class="ficha"><div><b>La idea</b>Si no hay relación, cualquier orden de Y es igual de probable.</div><div><b>Completa a</b><a href="clase-01_datos-categoricos.html#corr">Correlación de Spearman y Kendall</a></div><div><b>De dónde sale</b>Corzo, p. 80–81</div></div>
+<h3>Teoría</h3>
+<p>Ordena a las personas por X. Si X e Y no tienen relación, los rangos de Y pueden caer en cualquiera de los $n!$ órdenes posibles, todos con la misma probabilidad. El p-valor es la proporción de esos órdenes que dan un $|r_s|$ tan grande como el observado o mayor. No hace falta la normal.</p>
+<div class="ejemplo"><b class="t">Ejemplo a mano · tres personas</b><p>Con $n=3$ hay solo $3!=6$ órdenes y se pueden escribir todos:</p>
+{{code:e_spear3}}
+{{out:e_spear3}}
+{{check:e_spear3|0.1666667 0.3333333 0.3333333 0.1666667}}
+</div>
+<p>Aunque el acuerdo sea perfecto ($r_s=1$), la probabilidad de $|r_s|=1$ es $2/6=0.33$. <b>Con tres datos es imposible rechazar</b>, por fuerte que sea la relación.</p>
+<div class="ejemplo"><b class="t">Los cinco jóvenes de la clase 1</b><p>Allí salió $r_s=0.8$. ¿Es evidencia de relación?</p>
+{{code:e_spear5}}
+{{out:e_spear5}}
+{{check:e_spear5|0.1333333}}
+{{check:e_spear5|120.0}}
+</div>
+<p>De los 120 órdenes, 16 son tan extremos como el observado: $p=16/120=0.133$. Un 0.8 impresiona, pero con cinco datos no alcanza.</p>
+<div class="prob" id="e1">
+<h3>Problema E1 · Facebook y lectura, con empates <span class="chip">permutación</span></h3>
+<div class="enun">En el <a href="clase-01_datos-categoricos.html#corr">problema 10 de la clase 1</a> R avisó que con empates el p-valor era aproximado. Recalcúlalo sin esa aproximación.</div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0:\rho_s=0$ &nbsp; $H_1:\rho_s\ne0$.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> Los $21!$ órdenes no se pueden enumerar, así que se toman 20 000 al azar: $p\approx0.129$ (la clase daba 0.127).</div></li>
+<li><div><b>Conclusión.</b><div class="concl">$p\gt0.05$: <b>no se rechaza $H_0$</b>. La aproximación era buena y la conclusión no cambia.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p_spear}}
+{{out:p_spear}}
+{{check:p_spear|0.3438414}}
+{{check:p_spear|0.12925}}
+</div>
+<details class="ejemplo"><summary><span>¿Cuál es el menor p-valor bilateral posible con $n=4$?</span></summary><p>$2/4!=2/24=0.083$. Con cuatro datos tampoco se puede rechazar al 5 %.</p></details>
+
+<h2 id="rachas">2. Distribución exacta de las rachas<small>Clase 2 · cuánto se equivoca la normal</small></h2>
+<div class="ficha"><div><b>La idea</b>Contar de cuántas maneras se arman $r$ tramos con $m$ signos de un tipo y $n$ del otro.</div><div><b>Completa a</b><a href="clase-02_bondad-de-ajuste-y-aleatoriedad.html#azar">Rachas y Bartels</a></div><div><b>De dónde sale</b>Corzo, p. 28 (Wald y Wolfowitz, 1940)</div></div>
+<h3>Teoría</h3>
+<p>Si el orden es al azar, los $\binom{m+n}{m}$ ordenamientos son igual de probables. Para tener $r=2k$ rachas, cada tipo debe partirse en $k$ tramos no vacíos. Partir $m$ objetos en $k$ tramos se puede hacer de $\binom{m-1}{k-1}$ maneras, y se multiplica por 2 porque cualquiera puede ir primero:</p>
+<div class="formula">$$P(R=2k)=\frac{2\binom{m-1}{k-1}\binom{n-1}{k-1}}{\binom{m+n}{m}}$$</div>
+<p>Si $r=2k+1$ es impar, el tipo que empieza también termina, y tiene un tramo más que el otro:</p>
+<div class="formula">$$P(R=2k+1)=\frac{\binom{m-1}{k}\binom{n-1}{k-1}+\binom{m-1}{k-1}\binom{n-1}{k}}{\binom{m+n}{m}}$$</div>
+<div class="ejemplo"><b class="t">El ejemplo de la clase 2 · 4 «+» y 6 «−»</b><p>Había 4 rachas y se esperaban 5.8.</p>
+{{code:e_rach}}
+{{out:e_rach}}
+{{check:e_rach|5.8000000}}
+{{check:e_rach|0.1904762}}
+</div>
+<p>Las probabilidades suman 1 y la media es 5.8, como decía la fórmula de $E(R)$. Ver 4 rachas o menos pasa el 19 % de las veces: no es raro.</p>
+<div class="prob" id="e2">
+<h3>Problema E2 · Concurrencia de clientes, exacto <span class="chip">rachas</span></h3>
+<div class="enun">En el <a href="clase-02_bondad-de-ajuste-y-aleatoriedad.html#azar">problema 1 de la clase 2</a> hubo 28 rachas con 19 y 31 signos. ¿Cambia la conclusión con la distribución exacta?</div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0$: la secuencia es aleatoria. &nbsp; $H_1$: no lo es.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.03$.</div></li>
+<li><div><b>p-valor.</b> Exacto: $P(R\ge28)=0.1847$ y, duplicando la cola, $p=0.369$. La normal daba 0.296.</div></li>
+<li><div><b>Conclusión.</b><div class="concl">$p\gt0.03$: <b>no se rechaza $H_0$</b>, igual que en la clase.</div><span class="uso">Incluso con 50 datos la normal se queda corta (0.296 contra 0.369). Con la <b>corrección por continuidad</b> da 0.372, casi el exacto: $R$ salta de uno en uno y la corrección lo tiene en cuenta.</span></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p_rach}}
+{{out:p_rach}}
+{{check:p_rach|0.1846734}}
+{{check:p_rach|0.3693467}}
+{{check:p_rach|0.2962643}}
+{{check:p_rach|0.3720370}}
+</div>
+<details class="ejemplo"><summary><span>¿Por qué el número máximo de rachas con 19 y 31 es 39?</span></summary><p>Las 19 se intercalan con 20 tramos del otro tipo: $19+20=39$.</p></details>
+
+<h2 id="texacta">3. Distribución exacta de Wilcoxon<small>Clase 2 · lanzar una moneda por cada rango</small></h2>
+<div class="ficha"><div><b>La idea</b>Bajo $H_0$ cada rango es positivo o negativo con probabilidad ½.</div><div><b>Completa a</b><a href="clase-02_bondad-de-ajuste-y-aleatoriedad.html#wil">Wilcoxon de rangos con signo</a> y <a href="clase-03_pareadas-y-dos-independientes.html#wil">Wilcoxon pareado</a></div><div><b>De dónde sale</b>Corzo, p. 37–38</div></div>
+<h3>Teoría</h3>
+<p>Si la distribución es simétrica alrededor de $M_0$, el signo de cada diferencia es como una moneda, sin importar su tamaño. Con $n$ datos hay $2^n$ combinaciones de signos igual de probables. $V$ suma los rangos que salieron positivos. De ahí salen también $E(V)=n(n+1)/4$ y $\mathrm{Var}(V)=n(n+1)(2n+1)/24$: cada rango $i$ aporta $i\cdot\frac12$ a la media e $i^2\cdot\frac14$ a la varianza.</p>
+<div class="ejemplo"><b class="t">Ejemplo a mano · cuatro datos</b><p>Son $2^4=16$ combinaciones:</p>
+{{code:e_t4}}
+{{out:e_t4}}
+{{check:e_t4|P_V_10 
+0.0625}}
+{{check:e_t4|0.125}}
+</div>
+<div class="caja ojo"><b class="t">Con 4 datos no se rechaza nunca al 5 %</b><p>El caso más extremo, los cuatro positivos ($V=10$), tiene probabilidad $1/16=0.0625$. Una cola necesita al menos $n=5$ ($1/32=0.031$) y dos colas, $n=6$ ($2/64=0.031$). Si un estudio tiene menos datos, la prueba no puede dar otra respuesta.</p></div>
+<details class="ejemplo"><summary><span>Con $n=5$, ¿cuánto vale $P(V\ge14)$?</span></summary><p>$V=15$ (todos positivos) y $V=14$ (todos menos el rango 1): $2/32=0.0625$.</p></details>
+
+<h2 id="potencia">4. Potencia de la prueba de signos<small>Clase 2 · cuántos datos necesito</small></h2>
+<div class="ficha"><div><b>La idea</b>La probabilidad de rechazar cuando $H_0$ de verdad es falsa.</div><div><b>Completa a</b><a href="clase-02_bondad-de-ajuste-y-aleatoriedad.html#signos">Prueba de signos</a></div><div><b>De dónde sale</b>Corzo, p. 34–35</div></div>
+<h3>Teoría</h3>
+<p>El conteo $S$ de datos sobre la mediana propuesta es binomial <b>siempre</b>. Si $H_0$ es cierta, con $p=\frac12$; si es falsa, con otra $p=P(X\gt M_0)$. Por eso su potencia se calcula exacta, sin simular:</p>
+<ol><li>Con $p=\frac12$ se busca la región de rechazo: $S\le k$ o $S\ge n-k$.</li><li>Con la $p$ verdadera se calcula la probabilidad de caer ahí.</li></ol>
+<div class="formula">$$\pi=P(S\le k)+P(S\ge n-k),\qquad S\sim B(n,p)$$</div>
+<div class="ejemplo"><b class="t">La simulación de la clase 2, ahora exacta</b><p>Se proponía una mediana de 10 cuando era 10.5, con desviación 1 y $n=45$. En 200 simulaciones, signos rechazó el 69.5 % de las veces.</p>
+{{code:pot}}
+{{out:pot}}
+{{check:pot|0.7039926}}
+{{check:pot|0.0356978}}
+{{check:pot|61}}
+</div>
+<p>La potencia exacta es <b>70.4 %</b>: la simulación estaba bien. Para llegar a 80 % con seguridad hacen falta <b>61 datos</b>.</p>
+{{fig:x_pot|Potencia según la distancia real a la mediana propuesta (datos normales, α = 0.05). El punto es el caso de la clase: 70 %. En el centro la curva baja al α real, algo menor que 0.05.}}
+<div class="caja ojo"><b class="t">El α real no es 0.05</b><p>Como $S$ solo toma valores enteros, no existe un corte que dé 5 % justo. Con $n=45$ el α real es 3.6 %. Por eso la potencia no sube siempre al agregar un dato: a veces el corte cambia y baja un poco.</p></div>
+<div class="caja"><b class="t">Para qué sirve en una PC</b><p>«No se rechaza $H_0$» puede significar que no hay diferencia o que la muestra era chica. La potencia distingue las dos cosas. Se calcula <b>antes</b> de tomar los datos, con la diferencia que te importaría detectar.</p></div>
+<details class="ejemplo"><summary><span>¿Cuánto vale la potencia si $H_0$ es cierta?</span></summary><p>Es el α real: la probabilidad de rechazar cuando no hay diferencia.</p></details>
+
+<h2 id="walsh">5. Hodges-Lehmann con una muestra<small>Clase 2 · la estimación que acompaña a Wilcoxon</small></h2>
+<div class="ficha"><div><b>La idea</b>El mejor candidato a mediana es el que la prueba rechazaría menos.</div><div><b>Completa a</b><a href="clase-02_bondad-de-ajuste-y-aleatoriedad.html#wil">Wilcoxon de rangos con signo</a></div><div><b>De dónde sale</b>Corzo, p. 44–51</div></div>
+<h3>Teoría</h3>
+<p>La prueba dice si 29 es creíble. ¿Cuál es el valor <b>más</b> creíble? Se prueba con todas las medianas posibles $\theta$ y se elige la que deja a $V$ justo en el centro de su distribución. El intervalo de confianza son las $\theta$ que la prueba no rechaza.</p>
+<p>No hay que probar una por una. Se forman los <b>promedios de Walsh</b>: el promedio de cada par de datos, incluido cada dato consigo mismo.</p>
+<div class="formula">$$W_{ij}=\frac{x_i+x_j}{2},\quad i\le j\qquad\qquad \hat\theta_{HL}=\text{mediana de los }W_{ij}$$</div>
+<p>La clave es que $V(\theta)$ es exactamente <b>el número de promedios de Walsh mayores que $\theta$</b>. Por eso la mediana de esos promedios es la que centra a $V$.</p>
+<div class="ejemplo"><b class="t">Ejemplo a mano · cinco datos</b><p>Son $5\cdot6/2=15$ promedios:</p>
+{{code:e_walsh}}
+{{out:e_walsh}}
+{{check:e_walsh|3.5     3.0     3.4}}
+{{check:e_walsh|15        14        14}}
+</div>
+<p>Hay 14 promedios positivos y $V=14$: es el mismo número. La mediana de los 15 es 3.5, la que R llama <i>(pseudo)median</i>.</p>
+{{fig:x_walsh|V baja un escalón en cada promedio de Walsh. Donde cruza su valor central (7.5) está la estimación.}}
+<div class="prob" id="e3">
+<h3>Problema E3 · ¿Cuánto gasta el cliente típico? <span class="chip">Hodges-Lehmann</span></h3>
+<div class="enun">La clase 2 concluyó que la mediana del monto es menor que 29. Estímala y compárala con la media.</div>
+<p><b>Resultado.</b> La estimación es <b>27.75</b> y el intervalo del 97 % va de 26.0 a 29.5. Coincide con la media (27.75) y queda cerca de la mediana muestral (28.25), como se espera en datos casi simétricos.</p>
+<p><b>¿Por qué no usar la media, entonces?</b> Porque un solo dato mal digitado la arruina. Si un cliente aparece con 400, la media salta de 27.75 a 35.05 y Hodges-Lehmann apenas pasa a 28.</p>
+<p><span class="uso">El 29 cae dentro del intervalo y aun así la clase rechazó. No se contradicen: el intervalo es bilateral al 97 % y la prueba fue de una cola al 5 %.</span></p>
+<p><span class="uso"><code class="i">wilcox.exact</code> da 27.625 y no 27.75: con datos repetidos usa otra convención para el punto central.</span></p>
+{{code:p_walsh}}
+{{out:p_walsh}}
+{{check:p_walsh|27.625}}
+{{check:p_walsh|26.0 29.5}}
+{{check:p_walsh|35.04902}}
+{{check:p_walsh|28.25}}
+</div>
+<details class="ejemplo"><summary><span>¿Cuántos promedios de Walsh hay con 50 datos?</span></summary><p>$50\cdot51/2=1275$.</p></details>
+
+<h2 id="uexacta">6. Distribución exacta de U<small>Clase 3 · repartir puestos entre dos grupos</small></h2>
+<div class="ficha"><div><b>La idea</b>Si los grupos son iguales, cualquier reparto de puestos es igual de probable.</div><div><b>Completa a</b><a href="clase-03_pareadas-y-dos-independientes.html#mw">Mann-Whitney</a></div><div><b>De dónde sale</b>Corzo, p. 60</div></div>
+<h3>Teoría</h3>
+<p>Con $m$ datos de X y $n$ de Y hay $\binom{m+n}{n}$ maneras de repartir los puestos. La suma de rangos de Y y el conteo $U$ (pares en que gana Y) llevan la misma información: $U=\text{suma}-n(n+1)/2$.</p>
+<div class="ejemplo"><b class="t">Ejemplo a mano · 3 contra 2</b><p>Son $\binom52=10$ repartos. Cada columna dice qué puestos ocupan los dos datos de Y:</p>
+{{code:e_u}}
+{{out:e_u}}
+{{check:e_u|0.1 0.1 0.2 0.2 0.2 0.1 0.1}}
+</div>
+<p>La distribución es simétrica alrededor de $mn/2=3$. El caso más extremo tiene probabilidad 0.10, así que 3 contra 2 tampoco alcanza para rechazar al 5 %. Es la misma lección de <a href="#texacta">Wilcoxon</a> y <a href="#spear">Spearman</a>.</p>
+<p><span class="uso">Los nombres cambian: Corzo llama $U$ a la suma de rangos y $W$ al conteo; la clase 3 y esta página, al revés. R imprime el conteo con el nombre $W$. Mira la definición antes de comparar valores.</span></p>
+<details class="ejemplo"><summary><span>Con 3 contra 3, ¿se puede rechazar al 5 %?</span></summary><p>Con una cola, justo: $1/\binom63=1/20=0.05$. Con dos colas no: el mínimo es 0.10.</p></details>
+
+<h2 id="hl2">7. ¿Cuánto se separan los grupos?<small>Clase 3 · Hodges-Lehmann con dos muestras</small></h2>
+<div class="ficha"><div><b>La idea</b>Restar todos contra todos y tomar la mediana de las restas.</div><div><b>Completa a</b><a href="clase-03_pareadas-y-dos-independientes.html#mw">Mann-Whitney</a></div><div><b>De dónde sale</b>Corzo, p. 62–63</div></div>
+<h3>Teoría</h3>
+<p>Es la misma idea de los promedios de Walsh, con diferencias en lugar de promedios. $U$ cuenta cuántas de las $mn$ diferencias $y_i-x_j$ son positivas, así que el desplazamiento que centra a $U$ es la mediana de todas ellas:</p>
+<div class="formula">$$\hat\Delta_{HL}=\text{mediana}\{\,y_i-x_j\,\}$$</div>
+<div class="ejemplo"><b class="t">El ejemplo de Mann-Whitney de la clase 3</b><p>Cada celda es un dato de B menos uno de A:</p>
+{{code:e_hl2}}
+{{out:e_hl2}}
+{{check:e_hl2|12     11     11}}
+{{check:e_hl2|4.0          4.5}}
+</div>
+<div class="caja ojo"><b class="t">No es la resta de las medianas</b><p>La mediana de las diferencias (4.0) y la diferencia de las medianas (4.5) son cosas distintas. La que acompaña a Mann-Whitney, y la que da R, es la primera.</p></div>
+<div class="prob" id="e4">
+<h3>Problema E4 · Ingreso de mujeres y hombres <span class="chip">Hodges-Lehmann</span></h3>
+<div class="enun">La clase 3 dio un intervalo del 96 % de (−540; 310) para la diferencia. Falta la estimación puntual.</div>
+<p><b>Resultado.</b> De los 621 pares mujer–hombre, la mediana de las diferencias es <b>−122 soles</b>. La resta de medianas da −332, casi el triple: aquí los dos números cuentan historias distintas.</p>
+<p><b>Tamaño del efecto.</b> $U/(mn)$ se lee directo: al tomar una mujer y un hombre al azar, ella gana más el <b>45 %</b> de las veces (los empates cuentan la mitad). Sin diferencia sería 50 %.</p>
+<p><span class="uso"><code class="i">wilcox.exact</code> da −126 por la misma convención con empates del problema E3.</span></p>
+{{code:p_hl2}}
+{{out:p_hl2}}
+{{check:p_hl2|0.452496}}
+{{check:p_hl2|621         -122         -332}}
+{{check:p_hl2|-126}}
+</div>
+<details class="ejemplo"><summary><span>Si el intervalo de la diferencia incluye el 0, ¿qué dice la prueba bilateral con el mismo α?</span></summary><p>No rechaza. El intervalo son justamente los desplazamientos que la prueba no rechaza.</p></details>
+
+<h2 id="dunn">8. ¿Cuáles grupos difieren?<small>Clase 4 · Dunn con Bonferroni y Holm</small></h2>
+<div class="ficha"><div><b>La idea</b>Comparar por pares, exigiendo más a cada comparación.</div><div><b>Completa a</b><a href="clase-04_varias-muestras-independientes.html#kw">Kruskal-Wallis</a></div><div><b>De dónde sale</b>Corzo, p. 72–73; Rincón, cap. 8</div></div>
+<h3>Teoría</h3>
+<p>Kruskal-Wallis solo dice que <b>alguno</b> difiere. Comparar todos los pares al 5 % cada uno tiene un problema: mientras más comparaciones, más fácil es equivocarse en alguna.</p>
+<div class="ejemplo"><b class="t">Probabilidad de al menos un falso positivo</b>
+{{code:e_falsas}}
+{{out:e_falsas}}
+{{check:e_falsas|0.143    0.265    0.401}}
+</div>
+<p>Con cuatro grupos hay 6 pares y el riesgo sube a 26 % (si las comparaciones fueran independientes). <b>Dunn</b> compara los rangos promedio que ya calculó Kruskal-Wallis:</p>
+<div class="formula">$$z_{ij}=\frac{|\bar R_i-\bar R_j|}{\sqrt{\dfrac{N(N+1)}{12}\left(\dfrac1{n_i}+\dfrac1{n_j}\right)}}$$</div>
+<p>(con empates, el factor $N(N+1)/12$ se reduce un poco). Después se corrige por el número de pares $m=k(k-1)/2$:</p>
+<ul>
+<li><b>Bonferroni:</b> multiplica cada p-valor por $m$. Simple y muy exigente.</li>
+<li><b>Holm:</b> ordena los p-valores; multiplica el menor por $m$, el siguiente por $m-1$, etc., sin dejar que bajen. Controla lo mismo y nunca es peor que Bonferroni: <b>úsalo por defecto</b>.</li>
+</ul>
+<details class="res"><summary><span>La función dunn() paso a paso</span></summary>
+{{code:dunn}}
+</details>
+<div class="prob" id="e5">
+<h3>Problema E5 · ¿Qué centros difieren? <span class="chip">Dunn</span></h3>
+<div class="enun">El <a href="clase-04_varias-muestras-independientes.html#kw">problema 3 de la clase 4</a> rechazó la igualdad de los cuatro centros. Allí los pares se compararon <b>sin corregir</b> por comparaciones múltiples. ¿Se mantiene la conclusión al corregir?</div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> Para cada par, $H_0$: los dos centros tienen la misma distribución. &nbsp; $H_1$: difieren.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.03$ para el conjunto de las 6 comparaciones.</div></li>
+<li><div><b>p-valor.</b> D contra A, B y C: Holm $p=1.1\times10^{-5}$, $1.5\times10^{-5}$ y $0.0012$. Los demás pares: $p\ge0.53$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl si"><b>D difiere de A, B y C</b>, y entre estos tres no hay diferencias. La conclusión de la clase se mantiene con la corrección.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p_dunn}}
+{{out:p_dunn}}
+{{check:p_dunn|1.21e-03}}
+{{check:p_dunn|5.26e-01}}
+{{check:p_dunn|0.001809156}}
+{{check:p_dunn|47.12   27.67}}
+</div>
+<div class="prob" id="e6">
+<h3>Problema E6 · Conducta maternal en ratas <span class="chip">ejercicio de Corzo</span></h3>
+<div class="enun">A cuatro grupos de 8 ratas se les inyecta plasma materno, plasma de antes del celo, de después del celo o solución salina. Se mide cuánto tardan en mostrar conducta maternal. Corzo hace Kruskal-Wallis (p. 71) y deja las comparaciones como ejercicio (p. 73).</div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0$: los cuatro tiempos tienen la misma distribución. &nbsp; $H_1$: alguno difiere.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> Kruskal-Wallis: $H=7.86$, $p=0.049$. Dunn con Holm: el menor p-valor es 0.076 (materno contra salina).</div></li>
+<li><div><b>Conclusión.</b><div class="concl si">Kruskal-Wallis <b>rechaza por muy poco</b>, pero <b>ningún par difiere</b> después de corregir.</div><span class="uso">No es un error. La prueba global junta toda la evidencia y las comparaciones la reparten entre seis. Se informa tal cual: «hay indicios de diferencia global y el plasma materno parece el más rápido, pero no se puede señalar un par». Sin corregir, tres pares habrían salido significativos.</span></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p_ratas}}
+{{out:p_ratas}}
+{{check:p_ratas|7.8587}}
+{{check:p_ratas|p-value = 0.04902}}
+{{check:p_ratas|0.0761 0.0761}}
+{{check:p_ratas|0.1460 0.1210}}
+</div>
+<details class="ejemplo"><summary><span>Con 5 grupos y α = 0.05, ¿con qué nivel compara Bonferroni cada par?</span></summary><p>$m=5\cdot4/2=10$, así que $0.05/10=0.005$.</p></details>
+
+<h2 id="nemenyi">9. ¿Cuáles tratamientos difieren?<small>Clase 4 · después de Friedman</small></h2>
+<div class="ficha"><div><b>La idea</b>Lo mismo que Dunn, con las sumas de rangos dentro de cada bloque.</div><div><b>Completa a</b><a href="clase-04_varias-muestras-independientes.html#fri">Friedman</a></div><div><b>De dónde sale</b>Corzo, p. 76; Rincón, cap. 9</div></div>
+<h3>Teoría</h3>
+<p>Con $n$ bloques y $k$ tratamientos, dos tratamientos difieren si sus sumas de rangos se separan más que</p>
+<div class="formula">$$|R_i-R_j|\ \ge\ z_{\alpha/(2m)}\sqrt{\frac{n\,k(k+1)}{6}},\qquad m=\frac{k(k-1)}2$$</div>
+<p><b>Nemenyi</b> usa la misma diferencia, pero con la distribución del rango estudentizado en vez de dividir α. Suele dar casi lo mismo.</p>
+<div class="prob" id="e7">
+<h3>Problema E7 · Tres métodos en los mismos pacientes <span class="chip">Friedman por pares</span></h3>
+<div class="enun">El <a href="clase-04_varias-muestras-independientes.html#fri">problema 9 de la clase 4</a> rechazó la igualdad de los tres métodos en los 33 pacientes del centro A. ¿Cuáles difieren?</div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> Para cada par, $H_0$: los dos métodos dan resultados iguales. &nbsp; $H_1$: difieren.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.03$ para las 3 comparaciones.</div></li>
+<li><div><b>p-valor.</b> Sumas de rangos 56, 48 y 94. Diferencia crítica: 20.9. Diferencias: 8 (1–2), 38 (1–3) y 46 (2–3). Nemenyi: $p=0.59$, $8.7\times10^{-6}$ y $4.5\times10^{-8}$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl si"><b>El método 3 difiere de los otros dos</b>; 1 y 2 no difieren.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p_fri}}
+{{out:p_fri}}
+{{check:p_fri|20.92614}}
+{{check:p_fri|56    48    94}}
+{{check:p_fri|5.865252e-01}}
+{{check:p_fri|8.668285e-06}}
+{{check:p_fri|4.479527e-08}}
+</div>
+<div class="prob" id="e8">
+<h3>Problema E8 · Emociones y memoria <span class="chip">ejemplo de Corzo</span></h3>
+<div class="enun">15 personas intentan recordar historias que escribieron, de tono positivo, neutro o negativo. Se cuenta cuántas olvidó cada una (Corzo, p. 75–76). ¿El tono influye?</div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0$: se olvida igual en los tres tonos. &nbsp; $H_1$: algún tono difiere.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> Sumas de rangos 25.5, 28 y 36.5; $\chi^2=5.02$, 2 gl, $p=0.081$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl">$p\gt0.05$: <b>no se rechaza $H_0$</b>. Las negativas se olvidan algo más, pero la evidencia no alcanza y <b>no se hacen comparaciones por pares</b>.</div></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p_mem}}
+{{out:p_mem}}
+{{check:p_mem|25.5     28.0     36.5}}
+{{check:p_mem|p-value = 0.08131}}
+{{check:p_mem|5.991465}}
+</div>
+<details class="ejemplo"><summary><span>Si Friedman no rechaza, ¿puedo mirar igual los pares?</span></summary><p>No como prueba: es la <a href="clase-04_varias-muestras-independientes.html#hoja">regla de oro de la clase 4</a>. Buscar el par más separado después de no rechazar es buscar falsos positivos.</p></details>
+
+<h2 id="fuentes">Fuentes y precisiones</h2>
+<ul>
+<li><b>Corzo S., Jimmy A.</b> (2005). <i>Estadística no paramétrica: métodos basados en rangos</i>. Universidad Nacional de Colombia. <a href="https://repositorio.unal.edu.co/handle/unal/53385">PDF gratis en su repositorio</a>, con licencia <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es">CC BY-NC 4.0</a>. De ahí salen también los datos de los problemas E6 y E8, que Corzo toma de Hettmansperger (1984) y Lehmann (1975).</li>
+<li><b>Rincón, Carlos Javier.</b> <i>Estadística no paramétrica</i>, <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html">libro web con comandos de R</a>.</li>
+</ul>
+<p>Lo que conviene saber si los lees:</p>
+<ul>
+<li>Corzo (p. 76) compara Friedman con $\chi^2_{0.95;2}=5.8$. El valor correcto es <b>5.99</b>; su conclusión no cambia.</li>
+<li>Rincón usa el paquete <code class="i">PMCMR</code>, ya reemplazado por <code class="i">PMCMRplus</code>: <code class="i">kwAllPairsDunnTest</code> y <code class="i">frdAllPairsNemenyiTest</code>.</li>
+<li>El PDF de Corzo es un escaneado: el texto copiado trae símbolos cambiados. Las fórmulas de aquí se comprobaron contra R.</li>
+</ul>
+<p style="color:var(--su);font-size:.9rem;margin-top:40px">Generado con <code class="i">html/construir.py extra</code> desde <code class="i">html/extra.R</code>.</p>
+</main>
+</div>
+<script>
+(function(){var t=document.getElementById('toc');
+var links=t.querySelectorAll('a');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-10% 0px -80% 0px'});
+document.querySelectorAll('main h2, .prob').forEach(function(h){io.observe(h)});
+})();
+window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true})});
+document.querySelectorAll('pre.codigo').forEach(function(p){var b=document.createElement('button');b.className='cp';b.textContent='copiar';b.onclick=function(){navigator.clipboard.writeText(p.innerText.replace(/copiar$/,'').trim());b.textContent='copiado';setTimeout(function(){b.textContent='copiar'},1200)};p.appendChild(b)});
+</script>
+</body>
+</html>

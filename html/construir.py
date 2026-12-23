@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Construye un HTML autocontenido por clase.
 
-Uso:  python3 html/construir.py 1
+Uso:  python3 html/construir.py 1        (o 2, 3, 4; "extra" arma material-extra.html)
 
 - Ejecuta html/claseN.R con R (dentro de la carpeta de la clase, para que lea el .xlsx).
 - Pega el código y la salida REAL de cada bloque en html/claseN.tpl.html.
@@ -16,6 +16,12 @@ H = os.path.join(RAIZ, "html")
 CLASES = {1: "01_datos-categoricos", 2: "02_bondad-de-ajuste-y-aleatoriedad",
           3: "03_pareadas-y-dos-independientes", 4: "04_varias-muestras-independientes"}
 
+
+# temas de material-extra.html que completan cada clase
+EXTRA = {1: [("c1", "dónde leerlo y problemas de los libros resueltos"), ("spear", "p-valor exacto de Spearman")],
+         2: [("rachas", "rachas exactas"), ("texacta", "Wilcoxon exacta"), ("potencia", "potencia de signos"), ("walsh", "estimar la mediana")],
+         3: [("uexacta", "U exacta"), ("hl2", "cuánto se separan los grupos")],
+         4: [("dunn", "qué grupos difieren (Dunn)"), ("nemenyi", "comparaciones después de Friedman")]}
 
 EXTRA_CSS = """<style>
 .cinta{border:1px solid #d8e2e0;background:#f6faf9;border-radius:10px;padding:8px 12px;margin:10px 0 14px}
@@ -92,11 +98,13 @@ def katex_css():
 
 
 def main(n):
-    carpeta = os.path.join(RAIZ, "clases", CLASES[n])
-    bl = bloques(open(os.path.join(H, f"clase{n}.R"), encoding="utf8").read())
+    extra_ = n == "extra"                    # complemento de las cuatro clases
+    fuente = "extra" if extra_ else f"clase{n}"
+    carpeta = os.path.join(RAIZ, "clases", "" if extra_ else CLASES[n])
+    bl = bloques(open(os.path.join(H, fuente + ".R"), encoding="utf8").read())
     res = ejecutar(n, bl, carpeta)
     codigo = {c: k for t, c, k in bl if t == "code"}
-    tpl = open(os.path.join(H, f"clase{n}.tpl.html"), encoding="utf8").read()
+    tpl = open(os.path.join(H, fuente + ".tpl.html"), encoding="utf8").read()
 
     errores = []
     def sub(m):
@@ -122,7 +130,10 @@ def main(n):
         sys.exit("Números que no coinciden con la salida de R:\n  " + "\n  ".join(errores))
 
     sys.path.insert(0, H); import mapas, movil
-    tpl = tpl.replace("{{mapa}}", mapas.svg(n))
+    if not extra_:
+        tpl = tpl.replace("{{mapa}}", mapas.svg(n))
+        temas = " · ".join(f'<a href="material-extra.html#{a}">{t}</a>' for a, t in EXTRA[n])
+        tpl = tpl.replace("</header>", f'<div class="caja"><b class="t">Para profundizar</b><p>En el <a href="material-extra.html">material extra</a>: {temas}.</p></div>\n</header>', 1)
     for ancla, cinta in mapas.cintas(n).items():
         tpl, k = re.subn(rf'(<h2 id="{ancla}">.*?</h2>)', lambda m: m.group(1) + cinta, tpl, count=1, flags=re.S)
         if not k: sys.exit(f"conexión sin sección: {ancla}")
@@ -133,10 +144,11 @@ def main(n):
     if p.returncode:
         sys.exit("KaTeX falló:\n" + p.stderr[-1500:])
     tpl = p.stdout
-    destino = os.path.join(H, f"clase-{CLASES[n]}.html")
+    destino = os.path.join(H, "material-extra.html" if extra_ else f"clase-{CLASES[n]}.html")
     open(destino, "w", encoding="utf8").write(tpl)
     print(f"{destino}  {os.path.getsize(destino)//1024} KB, {len(res)} bloques")
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 1)
+    a = sys.argv[1] if len(sys.argv) > 1 else "1"
+    main(a if a == "extra" else int(a))

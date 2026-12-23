@@ -1,0 +1,267 @@
+## Material extra · lo que agregan Corzo (2005) y Rincón a las cuatro clases
+## Datos: los mismos Caso 1 a Caso 4 de clases/
+
+#@ prep
+library(readxl)
+library(exactRankTests)   # Wilcoxon exacta con empates
+library(PMCMRplus)        # Dunn y Nemenyi
+Caso1 <- as.data.frame(read_xlsx("01_datos-categoricos/Caso 1.xlsx"))
+Caso2 <- as.data.frame(read_xlsx("02_bondad-de-ajuste-y-aleatoriedad/Caso 2.xlsx"))
+Caso3 <- as.data.frame(read_xlsx("03_pareadas-y-dos-independientes/Caso 3.xlsx"))
+Caso4 <- as.data.frame(read_xlsx("04_varias-muestras-independientes/Caso 4.xlsx"))
+Caso4$Centro <- factor(Caso4$Centro)
+
+permutaciones <- function(v){            # todas las ordenaciones de v, una por fila
+  if (length(v) == 1) return(matrix(v))
+  do.call(rbind, lapply(seq_along(v), function(i) cbind(v[i], permutaciones(v[-i]))))
+}
+#@ fin
+
+## ---------------- clase 1
+#@ e_spear3
+P <- permutaciones(1:3)
+rs <- apply(P, 1, function(s) cor(1:3, s))
+cbind(P, sum_d2 = apply(P, 1, function(s) sum((1:3 - s)^2)), rs = rs)
+table(rs) / nrow(P)
+#@ fin
+
+#@ e_spear5
+y  <- c(2, 1, 4, 3, 5)                       # los cinco jóvenes de la clase 1
+rs <- apply(permutaciones(1:5), 1, function(s) cor(1:5, s))
+c(ordenaciones = length(rs), observado = cor(1:5, y), tan_extremas = sum(abs(rs) >= 0.8 - 1e-9))
+mean(abs(rs) >= 0.8 - 1e-9)                  # p-valor exacto, bilateral
+cor.test(1:5, y, method = "spearman")$p.value
+#@ fin
+
+#@ p_spear
+tum <- subset(Caso1, Ciudad == "Tumbes")
+obs <- cor(tum$Facebook, tum$Tlectura, method = "spearman"); obs
+set.seed(1)
+sim <- replicate(20000, cor(tum$Facebook, sample(tum$Tlectura), method = "spearman"))
+mean(abs(sim) >= abs(obs) - 1e-9)            # p-valor por permutación, con los empates incluidos
+#@ fin
+
+## ---------------- clase 2
+#@ e_rach
+P_rachas <- function(r, m, n){               # m signos de un tipo y n del otro
+  k <- r %/% 2
+  if (r %% 2 == 0) 2*choose(m-1, k-1)*choose(n-1, k-1) / choose(m+n, m)
+  else (choose(m-1, k)*choose(n-1, k-1) + choose(m-1, k-1)*choose(n-1, k)) / choose(m+n, m)
+}
+p <- sapply(2:9, P_rachas, m = 4, n = 6); names(p) <- 2:9; round(p, 4)
+c(suma = sum(p), esperado = sum(2:9 * p), P_4_o_menos = sum(p[1:3]))
+#@ fin
+
+#@ p_rach
+r <- 2:39                                    # con 19 y 31 puede haber de 2 a 39 rachas
+p <- sapply(r, P_rachas, m = 19, n = 31)
+c(suma = sum(p), P_28_o_mas = sum(p[r >= 28]))
+c(exacto = min(1, 2*min(sum(p[r <= 28]), sum(p[r >= 28]))))
+z <- (28 - 24.56)/sqrt(sum((r - 24.56)^2 * p))
+c(normal = 2*pnorm(-z), normal_corregida = 2*pnorm(-(28 - 0.5 - 24.56)/sqrt(sum((r - 24.56)^2 * p))))
+#@ fin
+
+#@ e_t4
+S <- expand.grid(r1 = 0:1, r2 = 0:1, r3 = 0:1, r4 = 0:1)   # 1: ese rango es positivo
+V <- as.vector(as.matrix(S) %*% 1:4)                       # suma de rangos positivos
+table(V)
+rbind(contado = table(V)/16, R = dsignrank(0:10, 4))
+c(P_V_10 = mean(V == 10))
+#@ fin
+
+#@ pot
+pot_signos <- function(n, p, alfa = 0.05){       # p = P(dato > mediana propuesta)
+  k <- qbinom(alfa/2, n, 0.5) - 1                # mayor k con P(S <= k) <= alfa/2
+  c(k = k, alfa_real = 2*pbinom(k, n, 0.5),
+    potencia = pbinom(k, n, p) + 1 - pbinom(n - k - 1, n, p))
+}
+p <- pnorm(0.5); p                               # mediana real 10.5, propuesta 10, desviación 1
+pot_signos(45, p)
+n <- 10:200
+pots <- sapply(n, function(m) pot_signos(m, p)["potencia"])
+c(n_para_80 = n[max(which(pots < 0.80)) + 1])    # desde aquí ya no baja de 80 %
+#@ fin
+
+#@fig x_pot
+svg("figs/x_pot.svg", width = 7.6, height = 3.4); par(mar = c(4, 4, 1, 1), las = 1, family = "sans")
+d <- seq(-1, 1, 0.01)
+f <- function(n) sapply(d, function(z) pot_signos(n, pnorm(z))["potencia"])
+plot(d, f(100), type = "l", lwd = 2.5, col = "#0f766e", ylim = c(0, 1), xlab = "mediana real − mediana propuesta (en desviaciones)", ylab = "potencia", bty = "l")
+lines(d, f(45), lwd = 2.5, col = "#e07a5f"); lines(d, f(20), lwd = 2.5, col = "#64748b")
+abline(h = 0.05, lty = 3, col = "#94a3b8"); points(0.5, pot_signos(45, pnorm(.5))["potencia"], pch = 19, col = "#e07a5f", cex = 1.3)
+legend("bottomright", c("n = 100", "n = 45", "n = 20"), lwd = 2.5, col = c("#0f766e", "#e07a5f", "#64748b"), bty = "n")
+dev.off()
+#@ fin
+
+#@ e_walsh
+x <- c(-1, 2, 3, 5, 8)
+walsh <- function(x){ m <- outer(x, x, "+")/2; sort(m[lower.tri(m, diag = TRUE)]) }
+w <- walsh(x); w
+c(promedios = length(w), positivos = sum(w > 0), V = sum(rank(abs(x))[x > 0]))
+c(HL = median(w), mediana = median(x), media = mean(x))
+wilcox.test(x, conf.int = TRUE, conf.level = 0.90)[c("estimate", "conf.int")]
+#@ fin
+
+#@fig x_walsh
+svg("figs/x_walsh.svg", width = 7.6, height = 3.4); par(mar = c(4, 4, 1, 1), las = 1, family = "sans")
+th <- seq(-2, 9, 0.01); V <- sapply(th, function(t) sum(w > t))
+plot(th, V, type = "s", lwd = 2.5, col = "#0f766e", xlab = expression("mediana propuesta " * theta), ylab = "promedios de Walsh sobre θ", bty = "l")
+abline(h = 7.5, lty = 2, col = "#e07a5f"); segments(median(w), 0, median(w), 7.5, col = "#e07a5f", lwd = 2)
+text(median(w) + 0.15, 0.7, paste("HL =", median(w)), adj = 0, col = "#b4532f"); text(8.9, 8.2, "centro: 7.5", adj = 1, col = "#b4532f")
+rug(w, col = "#64748b", lwd = 1.5); dev.off()
+#@ fin
+
+#@ p_walsh
+w <- walsh(Caso2$Monto)
+c(promedios = length(w), HL = median(w), mediana = median(Caso2$Monto), media = mean(Caso2$Monto))
+r <- wilcox.exact(Caso2$Monto, mu = 29, conf.int = TRUE, conf.level = 0.97)
+r$estimate; r$conf.int
+sucio <- c(Caso2$Monto, 400)                      # un cliente con el monto mal digitado
+rbind(limpio = c(HL = median(w), media = mean(Caso2$Monto)), con_error = c(median(walsh(sucio)), mean(sucio)))
+#@ fin
+
+## ---------------- clase 3
+#@ e_u
+pos <- combn(5, 2)                                # dónde caen los 2 datos de Y entre los 5 puestos
+suma <- colSums(pos); U <- suma - 2*3/2           # U = pares en que gana Y
+rbind(pos, suma = suma, U = U)
+rbind(contado = table(U)/ncol(pos), R = dwilcox(0:6, 2, 3))
+#@ fin
+
+#@ e_hl2
+A <- c(3, 5, 8); B <- c(6, 9, 10, 12)             # el ejemplo de Mann-Whitney de la clase 3
+D <- outer(B, A, "-"); dimnames(D) <- list(paste0("B=", B), paste0("A=", A)); D
+c(pares = length(D), gana_B = sum(D > 0), U_R = unname(wilcox.test(B, A)$statistic))
+c(HL = median(D), dif_medianas = median(B) - median(A))
+#@ fin
+
+#@ p_hl2
+fem <- subset(Caso3, Género == "Femenino")$Ingresos; mas <- subset(Caso3, Género == "Masculino")$Ingresos
+D <- outer(fem, mas, "-")
+c(pares = length(D), HL = median(D), dif_medianas = median(fem) - median(mas))
+c(gana_mujer = mean(D > 0) + mean(D == 0)/2)      # U / (n1 n2)
+r <- wilcox.exact(fem, mas, conf.int = TRUE, conf.level = 0.96); r$estimate; r$conf.int
+#@ fin
+
+## ---------------- clase 4
+#@ e_falsas
+m <- c(3, 6, 10); names(m) <- paste(c(3, 4, 5), "grupos")
+round(1 - 0.95^m, 3)                              # si las comparaciones fueran independientes
+#@ fin
+
+#@ dunn
+dunn <- function(y, g, alfa){
+  g <- factor(g); r <- rank(y); N <- length(y); n <- table(g); Rm <- tapply(r, g, mean)
+  t <- table(y); V <- N*(N + 1)/12 - sum(t^3 - t)/(12*(N - 1))        # con corrección por empates
+  q <- combn(levels(g), 2); m <- ncol(q)
+  dif <- abs(Rm[q[1, ]] - Rm[q[2, ]]); ee <- sqrt(V*(1/n[q[1, ]] + 1/n[q[2, ]]))
+  p <- 2*pnorm(-dif/ee)
+  data.frame(par = paste(q[1, ], q[2, ], sep = "-"), dif = round(as.vector(dif), 2), critico = round(as.vector(qnorm(1 - alfa/(2*m))*ee), 2),
+             p = signif(as.vector(p), 3), Bonferroni = signif(p.adjust(as.vector(p), "bonferroni"), 3), Holm = signif(p.adjust(as.vector(p), "holm"), 3))
+}
+#@ fin
+
+#@ p_dunn
+kruskal.test(Peso1 ~ Centro, data = Caso4)$p.value
+dunn(Caso4$Peso1, Caso4$Centro, alfa = 0.03)
+kwAllPairsDunnTest(Caso4$Peso1, Caso4$Centro, p.adjust.method = "bonferroni")$p.value
+#@ fin
+
+#@ p_ratas
+horas <- c(0.5, 0.7, 1.0, 1.2, 1.7, 2.3, 2.4, 3.1,     1.1, 1.6, 3.7, 4.3, 4.7, 5.6, 6.6, 8.8,
+           0.4, 1.9, 2.4, 2.8, 3.9, 5.4, 11.4, 20.4,   0.9, 2.1, 3.0, 4.7, 6.4, 6.6, 8.5, 10)
+grupo <- rep(c("materno", "antes", "despues", "salina"), each = 8)
+kruskal.test(horas, factor(grupo))
+dunn(horas, grupo, alfa = 0.05)
+#@ fin
+
+#@ p_fri
+A <- as.matrix(subset(Caso4, Centro == "A")[, c("Peso1", "Peso2", "Peso3")]); n <- nrow(A); k <- 3
+Rj <- colSums(t(apply(A, 1, rank))); Rj
+friedman.test(A)$p.value
+alfa <- 0.03; m <- k*(k - 1)/2
+c(critico = qnorm(1 - alfa/(2*m)) * sqrt(n*k*(k + 1)/6))
+c(d12 = abs(Rj[[1]] - Rj[[2]]), d13 = abs(Rj[[1]] - Rj[[3]]), d23 = abs(Rj[[2]] - Rj[[3]]))
+frdAllPairsNemenyiTest(A)$p.value
+#@ fin
+
+#@ p_mem
+olvido <- matrix(c(3,3,4, 5,1,3, 3,0,3, 2,4,5, 1,0,1, 1,4,3, 2,2,3, 3,1,5, 1,4,1, 1,5,4, 3,3,4, 2,1,3, 0,3,2, 1,1,2, 1,3,0),
+                 ncol = 3, byrow = TRUE, dimnames = list(NULL, c("positivo", "neutro", "negativo")))
+colSums(t(apply(olvido, 1, rank)))
+friedman.test(olvido)
+qchisq(0.95, 2)
+#@ fin
+
+## >>> complemento 1
+#@ l1_multi
+o <- c(5, 1, 0); n <- sum(o); p <- rep(1/3, 3)
+R <- as.matrix(expand.grid(0:n, 0:n, 0:n)); R <- R[rowSums(R) == n, ]      # todos los resultados posibles
+pr <- apply(R, 1, dmultinom, prob = p)
+x2 <- function(v) sum((v - n*p)^2/(n*p))
+c(resultados = nrow(R), suma = sum(pr), X2 = x2(o))
+c(exacto = sum(pr[apply(R, 1, x2) >= x2(o) - 1e-9]), aproximado = 1 - pchisq(x2(o), 2))
+#@ fin
+
+#@ l1_empates
+x <- tum$Facebook; y <- tum$Tlectura; n <- length(x)
+d2 <- sum((rank(x) - rank(y))^2)
+b <- function(v){ t <- table(v); sum(t^3 - t)/12 }                         # corrección por empates
+M <- n*(n^2 - 1)
+c(pearson_en_rangos = cor(rank(x), rank(y)), corta = 1 - 6*d2/M,
+  corregida = (M - 6*d2 - 6*(b(x) + b(y)))/sqrt((M - 12*b(x))*(M - 12*b(y))))
+b2 <- function(v){ t <- table(v); sum((t - 1)^2*t)/12 }                    # como está impresa en Corzo
+c(impresa = (M - 6*d2 - 6*(b2(x) - b2(y)))/sqrt((M - 12*b2(x))*(M - 12*b2(y))))
+#@ fin
+
+#@ l1_mcnemar
+antes   <- c(1,1,1,1,0,0,1,0,1,0,1,0,0,1,1,0,1,0,0,1)     # 1 = dolor alto
+despues <- c(1,0,1,0,0,0,1,0,0,1,1,0,0,0,0,1,1,1,0,0)
+table(antes, despues)
+c(baja_el_dolor = pbinom(3, 9, 0.5), bilateral = binom.test(3, 9)$p.value)
+mcnemar.test(antes, despues)$p.value                      # chi-cuadrado con corrección
+#@ fin
+
+#@ l1_indep
+alcohol <- matrix(c(7,1,33,1, 10,12,55,2, 2,1,9,0, 1,1,6,0), 4, byrow = TRUE,
+  dimnames = list(c("primaria", "secundaria", "tecnica", "universitaria"), c("riesgo", "exceso", "ninguno", "dependencia")))
+r <- suppressWarnings(chisq.test(alcohol))
+c(X2 = unname(r$statistic), gl = unname(r$parameter), p = r$p.value, esperados_bajo_5 = sum(r$expected < 5))
+fisher.test(alcohol)$p.value
+c(V = sqrt(unname(r$statistic)/(sum(alcohol)*3)))
+junta <- cbind(algun_problema = rowSums(alcohol[, -3]), ninguno = alcohol[, 3])
+junta <- rbind(junta[1:2, ], superior = junta[3, ] + junta[4, ]); junta
+chisq.test(junta)
+min(chisq.test(junta)$expected)
+#@ fin
+
+#@ l1_homog
+audit <- matrix(c(13,13,9, 9,10,10, 76,75,80, 2,2,1), 4, byrow = TRUE,
+  dimnames = list(c("riesgo", "exceso", "ninguno", "dependencia"), c("afro", "blancos", "indigenas")))
+r <- suppressWarnings(chisq.test(audit))
+c(X2 = unname(r$statistic), p = r$p.value, esperados_bajo_5 = sum(r$expected < 5), celdas = length(audit))
+junta <- rbind(riesgo_o_dep = audit[1, ] + audit[4, ], audit[2:3, ])
+c(X2 = unname(chisq.test(junta)$statistic), p = chisq.test(junta)$p.value)
+fisher.test(audit)$p.value
+#@ fin
+
+#@ l1_kendall
+e1 <- c(83,78,79,81,68,79,89,90,83,91,86,89,77)
+e2 <- c(85,76,89,78,90,77,69,77,85,89,82,78,77)
+s <- sign(outer(e1, e1, "-")) * sign(outer(e2, e2, "-")); s <- s[lower.tri(s)]
+c(pares = length(s), concordantes = sum(s > 0), discordantes = sum(s < 0), empatados = sum(s == 0))
+emp <- function(v) sum(choose(table(v), 2))
+c(tau_b = sum(s)/sqrt((78 - emp(e1))*(78 - emp(e2))), R = cor(e1, e2, method = "kendall"))
+cor.test(e1, e2, method = "kendall", exact = FALSE, continuity = TRUE)$p.value
+#@ fin
+
+#@ l1_spear
+IME <- c(0.893,0.904,0.884,0.912,0.897,0.904,0.937,0.918,0.906,0.945,0.916,0.916,0.870,0.911,0.914,0.887,0.907,0.890,0.877,0.854,0.859,0.866,0.882)
+NBI <- c(18.2,17.5,7.7,32.7,26.7,16.0,26.9,24.9,34.0,71.3,43.0,20.1,22.2,32.9,36.9,22.8,27.4,17.0,17.8,12.7,37.6,22.5,12.7)
+cor.test(IME, NBI, method = "spearman", exact = FALSE)
+ext <- which.max(NBI)                                    # la ciudad con NBI = 71.3
+round(rbind(todas = c(Spearman = cor(IME, NBI, method = "s"), Pearson = cor(IME, NBI)),
+            sin_extrema = c(cor(IME[-ext], NBI[-ext], method = "s"), cor(IME[-ext], NBI[-ext]))), 3)
+cor.test(IME[-ext], NBI[-ext], method = "spearman", exact = FALSE)$p.value
+#@ fin
+## <<< complemento 1

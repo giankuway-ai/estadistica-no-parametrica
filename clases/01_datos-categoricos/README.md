@@ -14,5 +14,6 @@ Binomial, McNemar, chi-cuadrado y multinomial, Stuart-Maxwell, homogeneidad, Fis
 | Datos de la clase | [Caso 1.xlsx](Caso%201.xlsx) |
 | Práctica dirigida 1 | [script](../../practicas-dirigidas/PD1/PD1.R) · [datos](../../practicas-dirigidas/PD1/PD1.xlsx) · [datos de la PC1](../../practicas-dirigidas/PD1/PC1.xlsx) |
 | Práctica calificada 1 | [enunciado](../../practicas-calificadas/PC1/PC1-enunciado.pdf) · [script](../../practicas-calificadas/PC1/PC1.R) · [datos](../../practicas-calificadas/PC1/PC1.xlsx) |
+| Material extra | [los libros junto a esta clase](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra.html#c1): páginas, problemas resueltos y temas nuevos |
 
 [Inicio](../../README.md) · [2. Una muestra →](../02_bondad-de-ajuste-y-aleatoriedad/README.md)

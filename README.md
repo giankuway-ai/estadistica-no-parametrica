@@ -50,6 +50,8 @@ En las animaciones de las clases: 🔵 datos · 🟠 lo esperado si H₀ es cier
 
 **¿No sabes qué prueba usar?** El mapa general conecta las cuatro clases y te lleva a cada prueba: [abrir](https://giankuway-ai.github.io/estadistica-no-parametrica/mapa-general.html) · [descargar](https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/mapa-general.html).
 
+**¿Quieres ir más allá?** El material extra junta cada clase con dos libros gratuitos: dónde leer cada prueba (con página), qué falta, problemas de los libros resueltos y temas nuevos: [abrir](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra.html) · [descargar](https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/material-extra.html).
+
 ## Más material
 
 <details>

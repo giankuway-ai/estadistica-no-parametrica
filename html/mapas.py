@@ -206,6 +206,7 @@ ol.q{{background:#effaf7;border-radius:10px;padding:12px 16px 12px 36px}}
 </style></head><body><main>
 <h1>Mapa del curso</h1>
 <p>Cómo se conectan las pruebas de las cuatro clases. Cada nombre abre su explicación (deja este archivo en la misma carpeta que los HTML de las clases).</p>
+<p>¿Quieres ir más allá? El <a href="material-extra.html">material extra</a> agrega p-valores exactos, potencia, estimación y comparaciones por pares.</p>
 <h2>Cómo se conectan las clases</h2>
 <p>Cada franja es una misma idea; la flecha dice qué cambia al pasar de una prueba a la otra. Haz clic en una caja para ir a su explicación.</p>
 {red()}
