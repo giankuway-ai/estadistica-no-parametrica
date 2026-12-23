@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="system-ui,sans-serif">
+<rect width="900" height="300" rx="14" fill="#0d1117"/>
+<text x="60" y="44" fill="#e6edf3" font-size="24" font-weight="700">Estadística No Paramétrica</text>
+<text x="60" y="68" fill="#8b949e" font-size="15">de los datos a los rangos · suma de rangos de Wilcoxon</text>
+<text x="840" y="44" text-anchor="end" font-size="15" fill="#58a6ff">● grupo A</text>
+<text x="840" y="68" text-anchor="end" font-size="15" fill="#f0883e">● grupo B</text>
+<line x1="60" y1="170" x2="840" y2="170" stroke="#30363d"/>
+<circle cx="77.9" cy="170" r="11" fill="#58a6ff"><animate attributeName="cx" values="77.9;77.9;80.0;80.0;77.9" keyTimes="0;0.25;0.45;0.85;1" dur="10s" repeatCount="indefinite"/></circle>
+<text x="80.0" y="210" text-anchor="middle" font-size="18" fill="#58a6ff" opacity="0">1<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4;0.5;0.85;0.92;1" dur="10s" repeatCount="indefinite"/></text>
+<circle cx="140.7" cy="170" r="11" fill="#58a6ff"><animate attributeName="cx" values="140.7;140.7;162.2;162.2;140.7" keyTimes="0;0.25;0.45;0.85;1" dur="10s" repeatCount="indefinite"/></circle>
+<text x="162.2" y="210" text-anchor="middle" font-size="18" fill="#58a6ff" opacity="0">2<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4;0.5;0.85;0.92;1" dur="10s" repeatCount="indefinite"/></text>
+<circle cx="176.6" cy="170" r="11" fill="#58a6ff"><animate attributeName="cx" values="176.6;176.6;244.4;244.4;176.6" keyTimes="0;0.25;0.45;0.85;1" dur="10s" repeatCount="indefinite"/></circle>
+<text x="244.4" y="210" text-anchor="middle" font-size="18" fill="#58a6ff" opacity="0">3<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4;0.5;0.85;0.92;1" dur="10s" repeatCount="indefinite"/></text>
+<circle cx="221.4" cy="170" r="11" fill="#f0883e"><animate attributeName="cx" values="221.4;221.4;326.7;326.7;221.4" keyTimes="0;0.25;0.45;0.85;1" dur="10s" repeatCount="indefinite"/></circle>
+<text x="326.7" y="210" text-anchor="middle" font-size="18" fill="#f0883e" opacity="0">4<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4;0.5;0.85;0.92;1" dur="10s" repeatCount="indefinite"/></text>
+<circle cx="248.3" cy="170" r="11" fill="#58a6ff"><animate attributeName="cx" values="248.3;248.3;408.9;408.9;248.3" keyTimes="0;0.25;0.45;0.85;1" dur="10s" repeatCount="indefinite"/></circle>
+<text x="408.9" y="210" text-anchor="middle" font-size="18" fill="#58a6ff" opacity="0">5<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4;0.5;0.85;0.92;1" dur="10s" repeatCount="indefinite"/></text>
+<circle cx="329.0" cy="170" r="11" fill="#f0883e"><animate attributeName="cx" values="329.0;329.0;491.1;491.1;329.0" keyTimes="0;0.25;0.45;0.85;1" dur="10s" repeatCount="indefinite"/></circle>
+<text x="491.1" y="210" text-anchor="middle" font-size="18" fill="#f0883e" opacity="0">6<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4;0.5;0.85;0.92;1" dur="10s" repeatCount="indefinite"/></text>
+<circle cx="364.8" cy="170" r="11" fill="#f0883e"><animate attributeName="cx" values="364.8;364.8;573.3;573.3;364.8" keyTimes="0;0.25;0.45;0.85;1" dur="10s" repeatCount="indefinite"/></circle>
+<text x="573.3" y="210" text-anchor="middle" font-size="18" fill="#f0883e" opacity="0">7<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4;0.5;0.85;0.92;1" dur="10s" repeatCount="indefinite"/></text>
+<circle cx="436.6" cy="170" r="11" fill="#f0883e"><animate attributeName="cx" values="436.6;436.6;655.6;655.6;436.6" keyTimes="0;0.25;0.45;0.85;1" dur="10s" repeatCount="indefinite"/></circle>
+<text x="655.6" y="210" text-anchor="middle" font-size="18" fill="#f0883e" opacity="0">8<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4;0.5;0.85;0.92;1" dur="10s" repeatCount="indefinite"/></text>
+<circle cx="580.0" cy="170" r="11" fill="#58a6ff"><animate attributeName="cx" values="580.0;580.0;737.8;737.8;580.0" keyTimes="0;0.25;0.45;0.85;1" dur="10s" repeatCount="indefinite"/></circle>
+<text x="737.8" y="210" text-anchor="middle" font-size="18" fill="#58a6ff" opacity="0">9<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4;0.5;0.85;0.92;1" dur="10s" repeatCount="indefinite"/></text>
+<circle cx="822.1" cy="170" r="11" fill="#f0883e"><animate attributeName="cx" values="822.1;822.1;820.0;820.0;822.1" keyTimes="0;0.25;0.45;0.85;1" dur="10s" repeatCount="indefinite"/></circle>
+<text x="820.0" y="210" text-anchor="middle" font-size="18" fill="#f0883e" opacity="0">10<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4;0.5;0.85;0.92;1" dur="10s" repeatCount="indefinite"/></text>
+<text x="250" y="260" text-anchor="middle" font-size="20" fill="#58a6ff" opacity="0">suma de rangos A = 20<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.55;0.62;0.85;0.92;1" dur="10s" repeatCount="indefinite"/></text>
+<text x="650" y="260" text-anchor="middle" font-size="20" fill="#f0883e" opacity="0">suma de rangos B = 35<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.55;0.62;0.85;0.92;1" dur="10s" repeatCount="indefinite"/></text>
+</svg>

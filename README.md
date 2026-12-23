@@ -1,5 +1,7 @@
 # Estadística No Paramétrica
 
+![Animación del curso](assets/banner.svg)
+
 Un HTML por clase. **Descargar** guarda el archivo y funciona sin internet; **Abrir** lo muestra en el navegador.
 
 | Clase | Contenido | Descargar | Abrir |
