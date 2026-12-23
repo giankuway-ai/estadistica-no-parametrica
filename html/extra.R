@@ -5,15 +5,54 @@
 library(readxl)
 library(exactRankTests)   # Wilcoxon exacta con empates
 library(PMCMRplus)        # Dunn y Nemenyi
-Caso1 <- as.data.frame(read_xlsx("01_datos-categoricos/Caso 1.xlsx"))
-Caso2 <- as.data.frame(read_xlsx("02_bondad-de-ajuste-y-aleatoriedad/Caso 2.xlsx"))
-Caso3 <- as.data.frame(read_xlsx("03_pareadas-y-dos-independientes/Caso 3.xlsx"))
-Caso4 <- as.data.frame(read_xlsx("04_varias-muestras-independientes/Caso 4.xlsx"))
-Caso4$Centro <- factor(Caso4$Centro)
 
 permutaciones <- function(v){            # todas las ordenaciones de v, una por fila
   if (length(v) == 1) return(matrix(v))
   do.call(rbind, lapply(seq_along(v), function(i) cbind(v[i], permutaciones(v[-i]))))
+}
+#@ fin
+
+#@ prep1
+Caso1 <- as.data.frame(read_xlsx("01_datos-categoricos/Caso 1.xlsx"))
+tum <- subset(Caso1, Ciudad == "Tumbes")
+#@ fin
+
+#@ prep2
+Caso2 <- as.data.frame(read_xlsx("02_bondad-de-ajuste-y-aleatoriedad/Caso 2.xlsx"))
+#@ fin
+
+#@ prep3
+Caso3 <- as.data.frame(read_xlsx("03_pareadas-y-dos-independientes/Caso 3.xlsx"))
+
+# funciones explicadas en el material extra de la clase 2
+P_rachas <- function(r, m, n){               # m signos de un tipo y n del otro
+  k <- r %/% 2
+  if (r %% 2 == 0) 2*choose(m-1, k-1)*choose(n-1, k-1) / choose(m+n, m)
+  else (choose(m-1, k)*choose(n-1, k-1) + choose(m-1, k-1)*choose(n-1, k)) / choose(m+n, m)
+}
+walsh <- function(x){ m <- outer(x, x, "+")/2; sort(m[lower.tri(m, diag = TRUE)]) }
+#@ fin
+
+#@ prep4
+Caso4 <- as.data.frame(read_xlsx("04_varias-muestras-independientes/Caso 4.xlsx"))
+Caso4$Centro <- factor(Caso4$Centro)
+
+# datos de los problemas E6 y E8
+horas <- c(0.5, 0.7, 1.0, 1.2, 1.7, 2.3, 2.4, 3.1,     1.1, 1.6, 3.7, 4.3, 4.7, 5.6, 6.6, 8.8,
+           0.4, 1.9, 2.4, 2.8, 3.9, 5.4, 11.4, 20.4,   0.9, 2.1, 3.0, 4.7, 6.4, 6.6, 8.5, 10)
+grupo <- rep(c("materno", "antes", "despues", "salina"), each = 8)
+olvido <- matrix(c(3,3,4, 5,1,3, 3,0,3, 2,4,5, 1,0,1, 1,4,3, 2,2,3, 3,1,5, 1,4,1, 1,5,4, 3,3,4, 2,1,3, 0,3,2, 1,1,2, 1,3,0),
+                 ncol = 3, byrow = TRUE, dimnames = list(NULL, c("positivo", "neutro", "negativo")))
+
+# comparaciones por pares de Dunn
+dunn <- function(y, g, alfa){
+  g <- factor(g); r <- rank(y); N <- length(y); n <- table(g); Rm <- tapply(r, g, mean)
+  t <- table(y); V <- N*(N + 1)/12 - sum(t^3 - t)/(12*(N - 1))        # con corrección por empates
+  q <- combn(levels(g), 2); m <- ncol(q)
+  dif <- abs(Rm[q[1, ]] - Rm[q[2, ]]); ee <- sqrt(V*(1/n[q[1, ]] + 1/n[q[2, ]]))
+  p <- 2*pnorm(-dif/ee)
+  data.frame(par = paste(q[1, ], q[2, ], sep = "-"), dif = round(as.vector(dif), 2), critico = round(as.vector(qnorm(1 - alfa/(2*m))*ee), 2),
+             p = signif(as.vector(p), 3), Bonferroni = signif(p.adjust(as.vector(p), "bonferroni"), 3), Holm = signif(p.adjust(as.vector(p), "holm"), 3))
 }
 #@ fin
 
@@ -34,7 +73,6 @@ cor.test(1:5, y, method = "spearman")$p.value
 #@ fin
 
 #@ p_spear
-tum <- subset(Caso1, Ciudad == "Tumbes")
 obs <- cor(tum$Facebook, tum$Tlectura, method = "spearman"); obs
 set.seed(1)
 sim <- replicate(20000, cor(tum$Facebook, sample(tum$Tlectura), method = "spearman"))
@@ -149,17 +187,6 @@ m <- c(3, 6, 10); names(m) <- paste(c(3, 4, 5), "grupos")
 round(1 - 0.95^m, 3)                              # si las comparaciones fueran independientes
 #@ fin
 
-#@ dunn
-dunn <- function(y, g, alfa){
-  g <- factor(g); r <- rank(y); N <- length(y); n <- table(g); Rm <- tapply(r, g, mean)
-  t <- table(y); V <- N*(N + 1)/12 - sum(t^3 - t)/(12*(N - 1))        # con corrección por empates
-  q <- combn(levels(g), 2); m <- ncol(q)
-  dif <- abs(Rm[q[1, ]] - Rm[q[2, ]]); ee <- sqrt(V*(1/n[q[1, ]] + 1/n[q[2, ]]))
-  p <- 2*pnorm(-dif/ee)
-  data.frame(par = paste(q[1, ], q[2, ], sep = "-"), dif = round(as.vector(dif), 2), critico = round(as.vector(qnorm(1 - alfa/(2*m))*ee), 2),
-             p = signif(as.vector(p), 3), Bonferroni = signif(p.adjust(as.vector(p), "bonferroni"), 3), Holm = signif(p.adjust(as.vector(p), "holm"), 3))
-}
-#@ fin
 
 #@ p_dunn
 kruskal.test(Peso1 ~ Centro, data = Caso4)$p.value
@@ -168,9 +195,6 @@ kwAllPairsDunnTest(Caso4$Peso1, Caso4$Centro, p.adjust.method = "bonferroni")$p.
 #@ fin
 
 #@ p_ratas
-horas <- c(0.5, 0.7, 1.0, 1.2, 1.7, 2.3, 2.4, 3.1,     1.1, 1.6, 3.7, 4.3, 4.7, 5.6, 6.6, 8.8,
-           0.4, 1.9, 2.4, 2.8, 3.9, 5.4, 11.4, 20.4,   0.9, 2.1, 3.0, 4.7, 6.4, 6.6, 8.5, 10)
-grupo <- rep(c("materno", "antes", "despues", "salina"), each = 8)
 kruskal.test(horas, factor(grupo))
 dunn(horas, grupo, alfa = 0.05)
 #@ fin
@@ -186,8 +210,6 @@ frdAllPairsNemenyiTest(A)$p.value
 #@ fin
 
 #@ p_mem
-olvido <- matrix(c(3,3,4, 5,1,3, 3,0,3, 2,4,5, 1,0,1, 1,4,3, 2,2,3, 3,1,5, 1,4,1, 1,5,4, 3,3,4, 2,1,3, 0,3,2, 1,1,2, 1,3,0),
-                 ncol = 3, byrow = TRUE, dimnames = list(NULL, c("positivo", "neutro", "negativo")))
 colSums(t(apply(olvido, 1, rank)))
 friedman.test(olvido)
 qchisq(0.95, 2)

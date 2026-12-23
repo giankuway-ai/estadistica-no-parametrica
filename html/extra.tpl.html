@@ -86,14 +86,8 @@ figcaption{font-size:.88rem;color:var(--su)}
 <div class="caja ojo"><b class="t">De dónde sale cada cosa</b><p>Los temas vienen de dos textos gratuitos: <a href="https://repositorio.unal.edu.co/handle/unal/53385">Corzo</a> (2005) y <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html">Rincón</a>. Cada tema cita la página de Corzo; el de Rincón es un libro web sin páginas, así que se cita el capítulo. Las explicaciones son mías y todos los números se recalculan en R; cuando un libro se equivoca, se avisa. No es material del profesor: úsalo como complemento.</p></div>
 </header>
 
-<h2 id="hoja">Qué agrega a cada clase</h2>
-<!-- partes --><h3>Complemento de cada clase</h3>
-<ul>
-<li><a href="#c1">Clase 1 · categóricos: dónde leer cada prueba, empates en Spearman y Kendall, 5 problemas</a></li>
-<li><a href="#c2">Clase 2 · una muestra: tendencia, empates y ceros en Wilcoxon, la trampa de KS, 8 problemas</a></li>
-<li><a href="#c3">Clase 3 · dos muestras: empates en Mann-Whitney, rachas contra rangos, Mood, 6 problemas</a></li>
-<li><a href="#c4">Clase 4 · k muestras: empates en H y Friedman, Jonckheere, Cochran exacta, 5 problemas</a></li>
-</ul><!-- /partes -->
+<h2 id="hoja">Un archivo por clase</h2>
+{{indice}}
 <h3>Temas nuevos</h3>
 <div class="scroll"><table>
 <tr><th>Clase</th><th>Tema</th><th>Qué responde</th><th>Fuente</th></tr>
@@ -108,9 +102,6 @@ figcaption{font-size:.88rem;color:var(--su)}
 <tr><td><a href="clase-04_varias-muestras-independientes.html#fri">4 · Friedman</a></td><td><a href="#nemenyi">Comparaciones por pares</a></td><td>¿Cuáles tratamientos difieren?</td><td>Corzo, p. 76; Rincón, cap. 9</td></tr>
 </table></div>
 <div class="caja"><b class="t">El hilo común</b><p>Las clases contestan «¿se rechaza $H_0$?». Aquí van las tres preguntas que siguen: <b>¿de dónde salió ese p-valor?</b>, <b>¿habría detectado la diferencia si existiera?</b> y <b>¿de cuánto es y entre quiénes?</b></p></div>
-<details class="res"><summary><span>Paquetes y datos que usa todo el documento</span></summary>
-{{code:prep}}
-</details>
 
 <!-- complemento 1 -->
 <h2 id="c1">Clase 1 · Lo que los libros suman a lo visto<small>Datos categóricos · dónde leer, qué falta y 5 problemas resueltos</small></h2>
@@ -232,7 +223,7 @@ figcaption{font-size:.88rem;color:var(--su)}
 </div>
 <!-- /complemento 1 -->
 
-<h2 id="spear">1. Spearman exacto<small>Clase 1 · el p-valor es contar ordenaciones</small></h2>
+<h2 id="spear">Spearman exacto<small>Clase 1 · el p-valor es contar ordenaciones</small></h2>
 <div class="ficha"><div><b>La idea</b>Si no hay relación, cualquier orden de Y es igual de probable.</div><div><b>Completa a</b><a href="clase-01_datos-categoricos.html#corr">Correlación de Spearman y Kendall</a></div><div><b>De dónde sale</b>Corzo, p. 80–81</div></div>
 <h3>Teoría</h3>
 <p>Ordena a las personas por X. Si X e Y no tienen relación, los rangos de Y pueden caer en cualquiera de los $n!$ órdenes posibles, todos con la misma probabilidad. El p-valor es la proporción de esos órdenes que dan un $|r_s|$ tan grande como el observado o mayor. No hace falta la normal.</p>
@@ -429,7 +420,7 @@ figcaption{font-size:.88rem;color:var(--su)}
 </div>
 <!-- /complemento 2 -->
 
-<h2 id="rachas">2. Distribución exacta de las rachas<small>Clase 2 · cuánto se equivoca la normal</small></h2>
+<h2 id="rachas">Distribución exacta de las rachas<small>Clase 2 · cuánto se equivoca la normal</small></h2>
 <div class="ficha"><div><b>La idea</b>Contar de cuántas maneras se arman $r$ tramos con $m$ signos de un tipo y $n$ del otro.</div><div><b>Completa a</b><a href="clase-02_bondad-de-ajuste-y-aleatoriedad.html#azar">Rachas y Bartels</a></div><div><b>De dónde sale</b>Corzo, p. 28 (Wald y Wolfowitz, 1940)</div></div>
 <h3>Teoría</h3>
 <p>Si el orden es al azar, los $\binom{m+n}{m}$ ordenamientos son igual de probables. Para tener $r=2k$ rachas, cada tipo debe partirse en $k$ tramos no vacíos. Partir $m$ objetos en $k$ tramos se puede hacer de $\binom{m-1}{k-1}$ maneras, y se multiplica por 2 porque cualquiera puede ir primero:</p>
@@ -462,7 +453,7 @@ figcaption{font-size:.88rem;color:var(--su)}
 </div>
 <details class="ejemplo"><summary><span>¿Por qué el número máximo de rachas con 19 y 31 es 39?</span></summary><p>Las 19 se intercalan con 20 tramos del otro tipo: $19+20=39$.</p></details>
 
-<h2 id="texacta">3. Distribución exacta de Wilcoxon<small>Clase 2 · lanzar una moneda por cada rango</small></h2>
+<h2 id="texacta">Distribución exacta de Wilcoxon<small>Clase 2 · lanzar una moneda por cada rango</small></h2>
 <div class="ficha"><div><b>La idea</b>Bajo $H_0$ cada rango es positivo o negativo con probabilidad ½.</div><div><b>Completa a</b><a href="clase-02_bondad-de-ajuste-y-aleatoriedad.html#wil">Wilcoxon de rangos con signo</a> y <a href="clase-03_pareadas-y-dos-independientes.html#wil">Wilcoxon pareado</a></div><div><b>De dónde sale</b>Corzo, p. 37–38</div></div>
 <h3>Teoría</h3>
 <p>Si la distribución es simétrica alrededor de $M_0$, el signo de cada diferencia es como una moneda, sin importar su tamaño. Con $n$ datos hay $2^n$ combinaciones de signos igual de probables. $V$ suma los rangos que salieron positivos. De ahí salen también $E(V)=n(n+1)/4$ y $\mathrm{Var}(V)=n(n+1)(2n+1)/24$: cada rango $i$ aporta $i\cdot\frac12$ a la media e $i^2\cdot\frac14$ a la varianza.</p>
@@ -476,7 +467,7 @@ figcaption{font-size:.88rem;color:var(--su)}
 <div class="caja ojo"><b class="t">Con 4 datos no se rechaza nunca al 5 %</b><p>El caso más extremo, los cuatro positivos ($V=10$), tiene probabilidad $1/16=0.0625$. Una cola necesita al menos $n=5$ ($1/32=0.031$) y dos colas, $n=6$ ($2/64=0.031$). Si un estudio tiene menos datos, la prueba no puede dar otra respuesta.</p></div>
 <details class="ejemplo"><summary><span>Con $n=5$, ¿cuánto vale $P(V\ge14)$?</span></summary><p>$V=15$ (todos positivos) y $V=14$ (todos menos el rango 1): $2/32=0.0625$.</p></details>
 
-<h2 id="potencia">4. Potencia de la prueba de signos<small>Clase 2 · cuántos datos necesito</small></h2>
+<h2 id="potencia">Potencia de la prueba de signos<small>Clase 2 · cuántos datos necesito</small></h2>
 <div class="ficha"><div><b>La idea</b>La probabilidad de rechazar cuando $H_0$ de verdad es falsa.</div><div><b>Completa a</b><a href="clase-02_bondad-de-ajuste-y-aleatoriedad.html#signos">Prueba de signos</a></div><div><b>De dónde sale</b>Corzo, p. 34–35</div></div>
 <h3>Teoría</h3>
 <p>El conteo $S$ de datos sobre la mediana propuesta es binomial <b>siempre</b>. Si $H_0$ es cierta, con $p=\frac12$; si es falsa, con otra $p=P(X\gt M_0)$. Por eso su potencia se calcula exacta, sin simular:</p>
@@ -495,7 +486,7 @@ figcaption{font-size:.88rem;color:var(--su)}
 <div class="caja"><b class="t">Para qué sirve en una PC</b><p>«No se rechaza $H_0$» puede significar que no hay diferencia o que la muestra era chica. La potencia distingue las dos cosas. Se calcula <b>antes</b> de tomar los datos, con la diferencia que te importaría detectar.</p></div>
 <details class="ejemplo"><summary><span>¿Cuánto vale la potencia si $H_0$ es cierta?</span></summary><p>Es el α real: la probabilidad de rechazar cuando no hay diferencia.</p></details>
 
-<h2 id="walsh">5. Hodges-Lehmann con una muestra<small>Clase 2 · la estimación que acompaña a Wilcoxon</small></h2>
+<h2 id="walsh">Hodges-Lehmann con una muestra<small>Clase 2 · la estimación que acompaña a Wilcoxon</small></h2>
 <div class="ficha"><div><b>La idea</b>El mejor candidato a mediana es el que la prueba rechazaría menos.</div><div><b>Completa a</b><a href="clase-02_bondad-de-ajuste-y-aleatoriedad.html#wil">Wilcoxon de rangos con signo</a></div><div><b>De dónde sale</b>Corzo, p. 44–51</div></div>
 <h3>Teoría</h3>
 <p>La prueba dice si 29 es creíble. ¿Cuál es el valor <b>más</b> creíble? Se prueba con todas las medianas posibles $\theta$ y se elige la que deja a $V$ justo en el centro de su distribución. El intervalo de confianza son las $\theta$ que la prueba no rechaza.</p>
@@ -658,7 +649,7 @@ figcaption{font-size:.88rem;color:var(--su)}
 </div>
 <!-- /complemento 3 -->
 
-<h2 id="uexacta">6. Distribución exacta de U<small>Clase 3 · repartir puestos entre dos grupos</small></h2>
+<h2 id="uexacta">Distribución exacta de U<small>Clase 3 · repartir puestos entre dos grupos</small></h2>
 <div class="ficha"><div><b>La idea</b>Si los grupos son iguales, cualquier reparto de puestos es igual de probable.</div><div><b>Completa a</b><a href="clase-03_pareadas-y-dos-independientes.html#mw">Mann-Whitney</a></div><div><b>De dónde sale</b>Corzo, p. 60</div></div>
 <h3>Teoría</h3>
 <p>Con $m$ datos de X y $n$ de Y hay $\binom{m+n}{n}$ maneras de repartir los puestos. La suma de rangos de Y y el conteo $U$ (pares en que gana Y) llevan la misma información: $U=\text{suma}-n(n+1)/2$.</p>
@@ -671,7 +662,7 @@ figcaption{font-size:.88rem;color:var(--su)}
 <p><span class="uso">Los nombres cambian: Corzo llama $U$ a la suma de rangos y $W$ al conteo; la clase 3 y esta página, al revés. R imprime el conteo con el nombre $W$. Mira la definición antes de comparar valores.</span></p>
 <details class="ejemplo"><summary><span>Con 3 contra 3, ¿se puede rechazar al 5 %?</span></summary><p>Con una cola, justo: $1/\binom63=1/20=0.05$. Con dos colas no: el mínimo es 0.10.</p></details>
 
-<h2 id="hl2">7. ¿Cuánto se separan los grupos?<small>Clase 3 · Hodges-Lehmann con dos muestras</small></h2>
+<h2 id="hl2">¿Cuánto se separan los grupos?<small>Clase 3 · Hodges-Lehmann con dos muestras</small></h2>
 <div class="ficha"><div><b>La idea</b>Restar todos contra todos y tomar la mediana de las restas.</div><div><b>Completa a</b><a href="clase-03_pareadas-y-dos-independientes.html#mw">Mann-Whitney</a></div><div><b>De dónde sale</b>Corzo, p. 62–63</div></div>
 <h3>Teoría</h3>
 <p>Es la misma idea de los promedios de Walsh, con diferencias en lugar de promedios. $U$ cuenta cuántas de las $mn$ diferencias $y_i-x_j$ son positivas, así que el desplazamiento que centra a $U$ es la mediana de todas ellas:</p>
@@ -809,7 +800,7 @@ figcaption{font-size:.88rem;color:var(--su)}
 <p>Otros dos casos de Corzo están resueltos más abajo: <a href="#e6">ratas y conducta maternal</a> (p. 69–73) y <a href="#e8">emociones y memoria</a> (p. 75–76).</p>
 <!-- /complemento 4 -->
 
-<h2 id="dunn">8. ¿Cuáles grupos difieren?<small>Clase 4 · Dunn con Bonferroni y Holm</small></h2>
+<h2 id="dunn">¿Cuáles grupos difieren?<small>Clase 4 · Dunn con Bonferroni y Holm</small></h2>
 <div class="ficha"><div><b>La idea</b>Comparar por pares, exigiendo más a cada comparación.</div><div><b>Completa a</b><a href="clase-04_varias-muestras-independientes.html#kw">Kruskal-Wallis</a></div><div><b>De dónde sale</b>Corzo, p. 72–73; Rincón, cap. 8</div></div>
 <h3>Teoría</h3>
 <p>Kruskal-Wallis solo dice que <b>alguno</b> difiere. Comparar todos los pares al 5 % cada uno tiene un problema: mientras más comparaciones, más fácil es equivocarse en alguna.</p>
@@ -825,9 +816,7 @@ figcaption{font-size:.88rem;color:var(--su)}
 <li><b>Bonferroni:</b> multiplica cada p-valor por $m$. Simple y muy exigente.</li>
 <li><b>Holm:</b> ordena los p-valores; multiplica el menor por $m$, el siguiente por $m-1$, etc., sin dejar que bajen. Controla lo mismo y nunca es peor que Bonferroni: <b>úsalo por defecto</b>.</li>
 </ul>
-<details class="res"><summary><span>La función dunn() paso a paso</span></summary>
-{{code:dunn}}
-</details>
+<p>La función <code class="i">dunn()</code> que se usa abajo está al inicio, en «Paquetes, datos y funciones».</p>
 <div class="prob" id="e5">
 <h3>Problema E5 · ¿Qué centros difieren? <span class="chip">Dunn</span></h3>
 <div class="enun">El <a href="clase-04_varias-muestras-independientes.html#kw">problema 3 de la clase 4</a> rechazó la igualdad de los cuatro centros. Allí los pares se compararon <b>sin corregir</b> por comparaciones múltiples. ¿Se mantiene la conclusión al corregir?</div>
@@ -864,7 +853,7 @@ figcaption{font-size:.88rem;color:var(--su)}
 </div>
 <details class="ejemplo"><summary><span>Con 5 grupos y α = 0.05, ¿con qué nivel compara Bonferroni cada par?</span></summary><p>$m=5\cdot4/2=10$, así que $0.05/10=0.005$.</p></details>
 
-<h2 id="nemenyi">9. ¿Cuáles tratamientos difieren?<small>Clase 4 · después de Friedman</small></h2>
+<h2 id="nemenyi">¿Cuáles tratamientos difieren?<small>Clase 4 · después de Friedman</small></h2>
 <div class="ficha"><div><b>La idea</b>Lo mismo que Dunn, con las sumas de rangos dentro de cada bloque.</div><div><b>Completa a</b><a href="clase-04_varias-muestras-independientes.html#fri">Friedman</a></div><div><b>De dónde sale</b>Corzo, p. 76; Rincón, cap. 9</div></div>
 <h3>Teoría</h3>
 <p>Con $n$ bloques y $k$ tratamientos, dos tratamientos difieren si sus sumas de rangos se separan más que</p>

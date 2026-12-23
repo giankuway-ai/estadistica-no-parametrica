@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Construye un HTML autocontenido por clase.
 
-Uso:  python3 html/construir.py 1        (o 2, 3, 4; "extra" arma material-extra.html)
+Uso:  python3 html/construir.py 1        (o 2, 3, 4; "extra" arma material-extra.html y uno por clase)
 
 - Ejecuta html/claseN.R con R (dentro de la carpeta de la clase, para que lea el .xlsx).
 - Pega el código y la salida REAL de cada bloque en html/claseN.tpl.html.
@@ -17,7 +17,7 @@ CLASES = {1: "01_datos-categoricos", 2: "02_bondad-de-ajuste-y-aleatoriedad",
           3: "03_pareadas-y-dos-independientes", 4: "04_varias-muestras-independientes"}
 
 
-# temas de material-extra.html que completan cada clase
+# temas del material extra que completan cada clase
 EXTRA = {1: [("c1", "dónde leerlo y problemas de los libros resueltos"), ("spear", "p-valor exacto de Spearman")],
          2: [("c2", "dónde leerlo y problemas de los libros resueltos"), ("rachas", "rachas exactas"), ("texacta", "Wilcoxon exacta"), ("potencia", "potencia de signos"), ("walsh", "estimar la mediana")],
          3: [("c3", "dónde leerlo y problemas de los libros resueltos"), ("uexacta", "U exacta"), ("hl2", "cuánto se separan los grupos")],
@@ -132,11 +132,55 @@ def main(n):
     sys.path.insert(0, H); import mapas, movil
     if not extra_:
         tpl = tpl.replace("{{mapa}}", mapas.svg(n))
-        temas = " · ".join(f'<a href="material-extra.html#{a}">{t}</a>' for a, t in EXTRA[n])
-        tpl = tpl.replace("</header>", f'<div class="caja"><b class="t">Para profundizar</b><p>En el <a href="material-extra.html">material extra</a>: {temas}.</p></div>\n</header>', 1)
+        temas = " · ".join(f'<a href="material-extra-clase-{n}.html#{a}">{t}</a>' for a, t in EXTRA[n])
+        tpl = tpl.replace("</header>", f'<div class="caja"><b class="t">Para profundizar</b><p>En el <a href="material-extra-clase-{n}.html">material extra de esta clase</a>: {temas}.</p></div>\n</header>', 1)
+    if extra_:
+        for nombre, pagina in partir(tpl).items():
+            terminar(pagina, nombre, movil)
+        return
     for ancla, cinta in mapas.cintas(n).items():
         tpl, k = re.subn(rf'(<h2 id="{ancla}">.*?</h2>)', lambda m: m.group(1) + cinta, tpl, count=1, flags=re.S)
         if not k: sys.exit(f"conexión sin sección: {ancla}")
+    terminar(tpl, f"clase-{CLASES[n]}.html", movil)
+
+
+TITULOS = {1: ("Datos categóricos", "5 problemas"), 2: ("Una muestra", "8 problemas"), 3: ("Pareadas y dos muestras", "6 problemas"), 4: ("Tres o más grupos", "5 problemas")}
+RESUMEN = {1: "Dónde leer cada prueba, empates en Spearman y Kendall, el p-valor exacto de la χ² y de Spearman.",
+           2: "Tendencia, empates y ceros en Wilcoxon, la trampa de KS, rachas exactas, potencia y cómo estimar la mediana.",
+           3: "Empates en Mann-Whitney, rachas contra rangos, Mood, U exacta y cuánto se separan dos grupos.",
+           4: "Empates en Kruskal-Wallis y Friedman, Jonckheere, Cochran exacta y qué grupos difieren."}
+
+
+def partir(tpl):
+    """Una página por clase y una portada. Los enlaces #ancla a otra clase pasan a apuntar a su archivo."""
+    ini, resto = tpl.split("<!-- complemento 1 -->", 1)
+    cuerpo, fin = resto.split('<h2 id="fuentes">', 1)
+    fin = '<h2 id="fuentes">' + fin
+    trozos = re.split(r"<!-- complemento [234] -->", cuerpo)
+    assert len(trozos) == 4
+    antes, hoja = ini.split("</header>", 1)
+    codigo = {c: k for t, c, k in bloques(open(os.path.join(H, "extra.R"), encoding="utf8").read())}
+    arch = {i: f"material-extra-clase-{i}.html" for i in TITULOS}
+    pag, donde = {}, {"hoja": "material-extra.html"}
+    for i, c in enumerate(trozos, 1):
+        donde.update({a: arch[i] for a in re.findall(r'\sid="([^"]+)"', c)})
+        cab, k = re.subn(r"<h1>.*?</h1>\n<p>.*?</p>", f"<h1>Material extra · Clase {i}. {TITULOS[i][0]}</h1>\n<p>{RESUMEN[i]}</p>", antes, flags=re.S); assert k == 1
+        cab = re.sub(r"<title>.*?</title>", f"<title>Material extra, clase {i} — Estadística No Paramétrica</title>", cab)
+        otras = " · ".join(f"<b>Clase {j}</b>" if j == i else f'<a href="{arch[j]}">Clase {j}</a>' for j in arch)
+        prep = html.escape(codigo["prep"] + "\n" + codigo[f"prep{i}"].rstrip())
+        pag[arch[i]] = (cab + f'<p>Completa a la <a href="clase-{CLASES[i]}.html">clase {i}</a>. Material extra: {otras} · <a href="material-extra.html">portada</a></p>\n</header>\n'
+                        + f'<details class="res"><summary><span>Paquetes, datos y funciones que usa esta página</span></summary>\n<p>El directorio de trabajo es la carpeta <code class="i">clases</code>.</p>\n<pre class="codigo"><code>{prep}</code></pre>\n</details>\n' + c + fin)
+    lista = "<ul>\n" + "".join(f'<li><a href="{arch[i]}"><b>Clase {i}. {t}</b></a>, {p} de los libros. {RESUMEN[i]}</li>\n' for i, (t, p) in TITULOS.items()) + "</ul>"
+    viejas = "{" + ",".join(f'"{a}":"{f}"' for a, f in donde.items() if a != "hoja") + "}"
+    salto = "<script>(function(){var d=" + viejas + ",a=location.hash.slice(1);if(d[a])location.replace(d[a]+'#'+a)})();</script>\n"
+    pag["material-extra.html"] = antes + "</header>\n" + hoja.replace("{{indice}}", lista) + fin.replace("</body>", salto + "</body>")
+    for f in pag:
+        propias = set(re.findall(r'\sid="([^"]+)"', pag[f]))
+        pag[f] = re.sub(r'href="#([^"]+)"', lambda m: m[0] if m[1] in propias else f'href="{donde[m[1]]}#{m[1]}"', pag[f])
+    return pag
+
+
+def terminar(tpl, nombre, movil):
     tpl = tpl.replace("</head>", EXTRA_CSS + "</head>").replace("</body>", EXTRA_JS + "</body>")
     tpl = tpl.replace("/*KATEX_CSS*/", katex_css())
     tpl = movil.adaptar(movil.indice(tpl))
@@ -144,9 +188,9 @@ def main(n):
     if p.returncode:
         sys.exit("KaTeX falló:\n" + p.stderr[-1500:])
     tpl = p.stdout
-    destino = os.path.join(H, "material-extra.html" if extra_ else f"clase-{CLASES[n]}.html")
+    destino = os.path.join(H, nombre)
     open(destino, "w", encoding="utf8").write(tpl)
-    print(f"{destino}  {os.path.getsize(destino)//1024} KB, {len(res)} bloques")
+    print(f"{destino}  {os.path.getsize(destino)//1024} KB")
 
 
 if __name__ == "__main__":
