@@ -299,7 +299,7 @@ figcaption{font-size:.88rem;color:var(--su)}
 {{check:p7|p-value = 0.1145}}
 </div>
 
-<h2 id="sim">6. Simetría: Cabilio-Masaro y MGG<small>El requisito para usar Wilcoxon</small></h2>
+<h2 id="sim">6. Simetría: Cabilio-Masaro, MGG y tríadas<small>El requisito para usar Wilcoxon</small></h2>
 <div class="ficha">
 <div><b>Qué compara</b>Media con mediana.</div>
 <div><b>Esperado bajo $H_0$</b>Media $=$ mediana.</div>
@@ -309,15 +309,16 @@ figcaption{font-size:.88rem;color:var(--su)}
 </div>
 <h3>Teoría</h3>
 <p>Una cola larga arrastra la media hacia su lado, pero casi no mueve la mediana. Por eso su diferencia delata la asimetría. CM la divide entre la desviación estándar; MGG, entre una dispersión alrededor de la mediana, más resistente a atípicos.</p>
+<p><b>Tríadas</b> (Randles y otros) no usa medias: toma todos los tríos de datos y cada uno vota. Si el dato del medio está más cerca del menor, el trío apunta a una cola derecha ($+1$); si está más cerca del mayor, a una cola izquierda ($-1$). Con simetría los votos se compensan y $T\approx0$; se usa $Z=T/\hat\sigma_T$, aproximadamente normal.</p>
 {{fig:t_forma|La distancia entre las dos líneas es lo que miden estas pruebas.}}
 
 <div class="prob" id="p8">
-<h3>Problema 8 · Simetría del monto <span class="chip">CM · MGG</span></h3>
+<h3>Problema 8 · Simetría del monto <span class="chip">CM · MGG · tríadas</span></h3>
 <div class="enun"><b>Enunciado (propuesto).</b> ¿La distribución del monto es simétrica?</div>
 <ol class="pasos">
 <li><div><b>Hipótesis.</b> $H_0:$ simétrica. &nbsp; $H_1:$ asimétrica.</div></li>
 <li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
-<li><div><b>p-valor.</b> Media 27.75, mediana 28.25. CM $p=0.321$; MGG $p=0.3168$.</div></li>
+<li><div><b>p-valor.</b> Media 27.75, mediana 28.25. CM $p=0.321$; MGG $p=0.3168$. Tríadas: de 19 600 tríos, 8791 votan derecha y 9903 izquierda; $Z=-0.805$, $p=0.4209$.</div></li>
 <li><div><b>Conclusión.</b><div class="concl"><b>No se rechaza</b> la simetría: es razonable usar Wilcoxon.</div></div></li>
 <li class="cod"><div><b>Código.</b></div></li>
 </ol>
@@ -325,6 +326,14 @@ figcaption{font-size:.88rem;color:var(--su)}
 {{out:p8}}
 {{check:p8|p-value = 0.321}}
 {{check:p8|p-value = 0.3168}}
+<p>R base no trae la prueba de tríadas. Aquí va escrita como función; da lo mismo que <code class="i">NSM3::RFPW</code>.</p>
+{{code:p8_triadas}}
+{{out:p8_triadas}}
+{{check:p8_triadas|0.4209}}
+{{check:p8_triadas|-0.8048}}
+{{check:p8_triadas|19600}}
+{{check:p8_triadas|8791}}
+{{check:p8_triadas|9903}}
 </div>
 
 <h2 id="signos">7. Prueba de signos<small>La binomial de la clase 1 aplicada a la mediana</small></h2>
@@ -530,7 +539,7 @@ figcaption{font-size:.88rem;color:var(--su)}
 <li><b><code class="i">SIGN.test</code> y <code class="i">wilcox.exact</code> sin <code class="i">md</code>/<code class="i">mu</code></b> contrastan mediana 0: de esas llamadas solo sirve el intervalo.</li>
 <li><b>Pesos sin semilla:</b> cambiaban en cada corrida; se añadió <code class="i">set.seed</code>.</li>
 <li><b>Nombres repetidos:</b> <code class="i">runs.test</code>, <code class="i">ad.test</code> y <code class="i">cvm.test</code> existen en varios paquetes; se escribe <code class="i">paquete::función</code>.</li>
-<li><b>No incluido:</b> <code class="i">PoweR::statcompute</code> (el paquete no se pudo instalar) y la prueba de tríadas, que en el script queda pendiente.</li>
+<li><b>Tríadas:</b> el script preguntaba si existe en R. Sí: <code class="i">NSM3::RFPW</code>; está resuelta en el <a href="#p8">problema 8</a>. <code class="i">PoweR::statcompute(1, x)</code> es la prueba de Lilliefors, la misma del <a href="#p4">problema 4</a>.</li>
 </ul>
 <p style="color:var(--su);font-size:.9rem;margin-top:40px">Generado con <code class="i">html/construir.py</code> desde <code class="i">html/clase2.R</code>.</p>
 </main>

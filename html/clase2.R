@@ -104,6 +104,23 @@ symmetry.test(monto, option = "CM", boot = FALSE)
 symmetry.test(monto, option = "MGG", boot = FALSE)
 #@ fin
 
+#@ p8_triadas
+# Cada trío de datos vota: +1 si el del medio está más cerca del menor (cola a la derecha), -1 si más cerca del mayor
+triadas <- function(x){
+  n <- length(x); i <- slice.index(array(0, c(n, n, n)), 1); j <- aperm(i, c(2, 1, 3)); k <- aperm(i, c(3, 2, 1))
+  a <- x[i]; b <- x[j]; d <- x[k]
+  voto <- array(sign(a + b - 2*d) + sign(a + d - 2*b) + sign(b + d - 2*a), c(n, n, n))
+  voto[i == j | i == k | j == k] <- 0                       # solo tríos de datos distintos
+  T <- sum(voto)/6; Bi <- apply(voto, 1, sum)/2; Bij <- apply(voto, c(1, 2), sum)
+  N <- n*(n - 1)*(n - 2)
+  v <- (n-3)*(n-4)/((n-1)*(n-2))*sum(Bi^2) + (n-3)/(n-4)*sum(Bij^2)/2 + N/6 - (1 - (n-3)*(n-4)*(n-5)/N)*T^2
+  z <- T/sqrt(v)
+  c(trios = choose(n, 3), derecha = sum(voto > 0)/6, izquierda = sum(voto < 0)/6, T = T, Z = z, p = 2*pnorm(-abs(z)))
+}
+triadas(c(1, 2, 3, 4, 20))[1:4]                            # ejemplo chico: 5 datos, 10 tríos
+round(triadas(monto), 4)
+#@ fin
+
 ## ---------------- posición
 #@ e_signos
 d <- c(3, -1, 4, 2, -2, 5, 1, 6, -0.5, 7)   # diferencias con la mediana propuesta

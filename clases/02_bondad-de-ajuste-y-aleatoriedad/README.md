@@ -1,6 +1,6 @@
 # 2. Una muestra
 
-Kolmogorov-Smirnov, chi-cuadrado, Cramér-von Mises, Anderson-Darling, Shapiro, D'Agostino, Jarque-Bera, Lilliefors, rachas, Bartels.
+Kolmogorov-Smirnov, chi-cuadrado, Cramér-von Mises, Anderson-Darling, Shapiro, D'Agostino, Jarque-Bera, Lilliefors, rachas, Bartels, tríadas.
 
 <p align="center"><img src="../../assets/clase-2.svg" width="640" alt="La escalera de los datos se compara con la curva normal y se marca la mayor separación"></p>
 

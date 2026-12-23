@@ -61,7 +61,7 @@ Cada carpeta tiene el script junto a sus datos. Antes de correrlo, pon esa carpe
 | Carpeta | Pruebas |
 |---|---|
 | [01_datos-categoricos](clases/01_datos-categoricos/README.md) | Binomial, McNemar, chi-cuadrado y multinomial, Stuart-Maxwell, homogeneidad, Fisher, Mantel-Haenszel-Cochran |
-| [02_bondad-de-ajuste-y-aleatoriedad](clases/02_bondad-de-ajuste-y-aleatoriedad/README.md) | Kolmogorov-Smirnov, chi-cuadrado, Cramér-von Mises, Anderson-Darling, Shapiro, D'Agostino, Jarque-Bera, Lilliefors, rachas, Bartels |
+| [02_bondad-de-ajuste-y-aleatoriedad](clases/02_bondad-de-ajuste-y-aleatoriedad/README.md) | Kolmogorov-Smirnov, chi-cuadrado, Cramér-von Mises, Anderson-Darling, Shapiro, D'Agostino, Jarque-Bera, Lilliefors, rachas, Bartels, tríadas |
 | [03_pareadas-y-dos-independientes](clases/03_pareadas-y-dos-independientes/README.md) | Signos, Wilcoxon, Grambsch, McCulloch, KS, Wald-Wolfowitz, Mann-Whitney, Fligner-Policello |
 | [04_varias-muestras-independientes](clases/04_varias-muestras-independientes/README.md) | Anderson-Darling, mediana, Kruskal-Wallis, Van der Waerden, Jonckheere-Terpstra, Levene, Fligner-Killeen, Klotz, Conover |
 
@@ -108,7 +108,7 @@ Cada carpeta tiene el script junto a sus datos. Antes de correrlo, pon esa carpe
 | 3. Corregir el código | una versión que corre completa; las correcciones se anotan al final de cada clase y los scripts originales quedan en `clases/` | `html/claseN.R` |
 | 4. Explicar | teoría y ejemplos chicos, con figuras hechas en R | `html/claseN.tpl.html` |
 | 5. Resolver | 66 problemas: hipótesis, alfa, p-valor, conclusión y código; 21 son de las calificadas | `html/claseN.tpl.html` |
-| 6. Ejecutar en R | correr 130 bloques, pegar la salida real y comprobar 130 cifras del texto contra ella | [`construir.py`](html/construir.py): `python3 html/construir.py N` (necesita R y node) |
+| 6. Ejecutar en R | correr 131 bloques, pegar la salida real y comprobar 135 cifras del texto contra ella | [`construir.py`](html/construir.py): `python3 html/construir.py N` (necesita R y node) |
 | 7. Conectar | un árbol de decisión por clase y el mapa general | [`mapas.py`](html/mapas.py) |
 | 8. Llevar al celular | fórmulas dibujadas de antemano, tablas como tarjetas e índice plegable | [`prerender.js`](html/prerender.js), [`movil.py`](html/movil.py) |
 | 9. Publicar | página web y un HTML por clase que funciona sin internet | GitHub Pages y Releases |
