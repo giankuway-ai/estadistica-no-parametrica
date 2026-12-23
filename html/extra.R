@@ -347,3 +347,76 @@ V <- 0:55; p <- dsignrank(V, 10); m <- sum(V*p)                        # n = 10
 c(E = m, formula = 10*11/4, Var = sum((V - m)^2*p), formula = 10*11*21/24)
 #@ fin
 ## <<< complemento 2
+
+## >>> complemento 3
+#@ l3_exacta
+antes <- c(18, 19, 11, 3, 5, 3); despues <- c(10, 16, 7, 4, 7, 2)      # hipnosis (Rincón, cap. 2)
+manana <- c(201, 182, 191, 188, 188, 174); noche <- c(203, 178, 186, 183, 181, 165)   # tallas (cap. 3)
+d <- manana - noche; rbind(d = d, rango = rank(abs(d)))
+c(exacta = wilcox.exact(manana, noche, paired = TRUE)$p.value,
+  normal = suppressWarnings(wilcox.test(manana, noche, paired = TRUE, exact = FALSE, correct = FALSE)$p.value),
+  normal_corregida = suppressWarnings(wilcox.test(manana, noche, paired = TRUE, exact = FALSE)$p.value),
+  minimo_posible = 2/2^6)
+#@ fin
+
+#@ l3_empates
+X <- c(2.1, 1.2, 0.5); Y <- c(1.2, 2.2)
+r <- rank(c(X, Y)); W <- colSums(combn(r, 2))                          # suma de rangos de Y en los 10 repartos
+table(W)/10
+c(W_obs = sum(r[4:5]), P_W_7.5_o_mas = mean(W >= 7.5))
+m <- 3; n <- 2; N <- 5; t <- table(r)
+c(sin_corregir = m*n*(N + 1)/12, corregida = m*n*(N + 1)/12 - m*n*sum(t^3 - t)/(12*N*(N - 1)), real = mean((W - mean(W))^2))
+#@ fin
+
+#@ l3_mood
+A <- c(2, 9, 12); B <- c(5, 6, 7, 8)
+m <- 3; n <- 4; N <- 7
+a <- (rank(c(A, B)) - (N + 1)/2)^2; a                                  # distancia al rango central, al cuadrado
+M <- sum(a[1:3]); todos <- colSums(combn(a, 3))
+c(M = M, E = m*(N^2 - 1)/12, V = m*n*(N + 1)*(N^2 - 4)/180, exacta = mean(todos >= M))
+c(E_contada = mean(todos), V_contada = mean((todos - mean(todos))^2))
+mood.test(A, B, alternative = "greater")
+#@ fin
+
+#@ l3_ratones
+enr <- c(689,663,653,740,699,690,685,718,742,651,687,679)              # corteza, ambiente enriquecido
+emp <- c(657,646,642,650,698,621,647,689,652,661,612,678)              # hermano en ambiente pobre
+d <- enr - emp; d
+wilcox.exact(enr, emp, paired = TRUE, alternative = "greater")
+w <- walsh(d); k <- 14
+c(HL = median(w), desde = w[k + 1], hasta = w[length(w) - k], confianza = 1 - 2*psignrank(k, 12))
+c(signos = binom.test(11, 12, alternative = "greater")$p.value, t = t.test(d, alternative = "greater")$p.value)
+#@ fin
+
+#@ l3_hipnosis
+antes - despues
+c(signos = binom.test(4, 6, alternative = "greater")$p.value, wilcoxon = wilcox.exact(antes, despues, paired = TRUE, alternative = "greater")$p.value)
+#@ fin
+
+#@ l3_notas
+trad <- c(68, 69, 72, 78, 79, 80, 84); nuevo <- c(60, 64, 68, 70, 72, 73)
+wilcox.exact(trad, nuevo, conf.int = TRUE)
+c(gana_tradicional = mean(outer(trad, nuevo, ">")) + mean(outer(trad, nuevo, "=="))/2)
+#@ fin
+
+#@ l3_estudio
+hom <- c(5.6, 4.8, 5.7, 7.0, 5.4, 3.4, 5.4, 8.0, 3.4, 4.7, 4.8, 5.0)
+muj <- c(6.5, 7.8, 7.5, 8.1, 7.9, 8.1, 6.5, 8.0, 4.3, 5.6, 7.1)
+g <- rep(c("H", "M"), c(12, 11)); h <- c(hom, muj)
+cuenta <- function(primero) { s <- g[order(h, g != primero)]; 1 + sum(s[-1] != s[-23]) }
+c(empates_H_primero = cuenta("H"), empates_M_primero = cuenta("M"))
+c(rachas = sum(sapply(2:10, P_rachas, m = 12, n = 11)), KS = suppressWarnings(ks.test(hom, muj)$p.value), Mann_Whitney = wilcox.exact(hom, muj)$p.value)
+c(medianas = c(H = median(hom), M = median(muj)), HL = unname(wilcox.exact(muj, hom, conf.int = TRUE)$estimate))
+#@ fin
+
+#@ l3_salk
+sube <- matrix(c(71, 31, 37, 75), 2, dimnames = list(c("sube", "no sube"), c("latido", "sin_latido"))); sube
+fisher.test(sube, alternative = "greater")$p.value
+#@ fin
+
+#@ l3_ejer
+m <- 4; n <- 3; N <- m + n
+W <- colSums(combn(N, n))
+c(E = mean(W), formula = n*(N + 1)/2, Var = mean((W - mean(W))^2), formula = m*n*(N + 1)/12)
+#@ fin
+## <<< complemento 3

@@ -14,5 +14,6 @@ Signos, Wilcoxon, Grambsch, McCulloch, KS, Wald-Wolfowitz, Mann-Whitney, Fligner
 | Datos de la clase | [Caso 3.xlsx](Caso%203.xlsx) |
 | Práctica dirigida 3 | [script](../../practicas-dirigidas/PD3/PD3.R) · [datos](../../practicas-dirigidas/PD3/PD3.xlsx) |
 | Práctica calificada 3 | [enunciado](../../practicas-calificadas/PC3/PC3-enunciado.pdf) · [script](../../practicas-calificadas/PC3/PC3.R) · [datos](../../practicas-calificadas/PC3/PC3.xlsx) |
+| Material extra | [los libros junto a esta clase](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra.html#c3): páginas, problemas resueltos y temas nuevos |
 
 [← 2. Una muestra](../02_bondad-de-ajuste-y-aleatoriedad/README.md) · [Inicio](../../README.md) · [4. Varias muestras →](../04_varias-muestras-independientes/README.md)

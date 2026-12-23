@@ -91,6 +91,7 @@ figcaption{font-size:.88rem;color:var(--su)}
 <ul>
 <li><a href="#c1">Clase 1 · categóricos: dónde leer cada prueba, empates en Spearman y Kendall, 5 problemas</a></li>
 <li><a href="#c2">Clase 2 · una muestra: tendencia, empates y ceros en Wilcoxon, la trampa de KS, 8 problemas</a></li>
+<li><a href="#c3">Clase 3 · dos muestras: empates en Mann-Whitney, rachas contra rangos, Mood, 6 problemas</a></li>
 </ul><!-- /partes -->
 <h3>Temas nuevos</h3>
 <div class="scroll"><table>
@@ -523,6 +524,138 @@ figcaption{font-size:.88rem;color:var(--su)}
 {{check:p_walsh|28.25}}
 </div>
 <details class="ejemplo"><summary><span>¿Cuántos promedios de Walsh hay con 50 datos?</span></summary><p>$50\cdot51/2=1275$.</p></details>
+
+<!-- complemento 3 -->
+<h2 id="c3">Clase 3 · Lo que los libros suman a lo visto<small>Pareadas y dos muestras · dónde leer, qué falta y 6 problemas resueltos</small></h2>
+<div class="scroll"><table>
+<tr><th>Prueba de la clase</th><th>Qué agrega el libro</th><th>Dónde leerlo</th></tr>
+<tr><td><a href="clase-03_pareadas-y-dos-independientes.html#signos">Signos para pares</a></td><td>Un caso completo de antes y después</td><td><a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-del-signo">Rincón, cap. 2</a></td></tr>
+<tr><td><a href="clase-03_pareadas-y-dos-independientes.html#wil">Wilcoxon para pares</a></td><td>El experimento de los ratones, con intervalo para la diferencia</td><td>Corzo, p. 38–40, 52; <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-de-rangos-de-signos-de-wilcoxon">Rincón, cap. 3</a></td></tr>
+<tr><td><a href="clase-03_pareadas-y-dos-independientes.html#forma">KS y rachas</a></td><td>Regiones de rechazo, empates entre grupos y por qué rachas no dice la dirección</td><td>Corzo, p. 54–56; <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-de-rachas-de-wald---wolfowitz">Rincón, cap. 5</a></td></tr>
+<tr><td><a href="clase-03_pareadas-y-dos-independientes.html#mw">Mann-Whitney</a></td><td>Distribución exacta, media y varianza de $W$, empates e intervalo</td><td>Corzo, p. 56–64; <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-u-de-mann-whitney---wilcoxon">Rincón, cap. 4</a></td></tr>
+<tr><td><a href="clase-03_pareadas-y-dos-independientes.html#disp">Mood</a></td><td>Media, varianza y región crítica</td><td>Corzo, p. 64–67</td></tr>
+</table></div>
+<p>Grambsch, McCulloch, Fligner-Policello, Ansari-Bradley, Siegel-Tukey, Conover, Miller y Moses no están en ninguno de los dos: para esas, quédate con la clase.</p>
+
+<h3>Con pocos pares, exacta o normal cambia la decisión</h3>
+<p><a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-de-rangos-de-signos-de-wilcoxon">Rincón, cap. 3</a>, mide a 6 estudiantes en la mañana y en la noche. ¿La talla cambia? Los mismos datos dan dos respuestas:</p>
+<div class="ejemplo"><b class="t">Seis pares, tres p-valores</b>
+{{code:l3_exacta}}
+{{out:l3_exacta}}
+{{check:l3_exacta|0.06250000}}
+{{check:l3_exacta|0.04579959}}
+</div>
+<p>La normal sin corregir daría $p=0.046$ y rechazaría; la exacta da $0.0625$ y <b>no rechaza</b>. Manda la exacta. Además, con 6 pares el menor p-valor bilateral posible es $2/2^6=0.031$: solo se rechaza si los seis cambian en la misma dirección (<a href="#texacta">por qué</a>).</p>
+
+<h3>Mann-Whitney con empates</h3>
+<p>Se usan rangos promedio y la distribución se cuenta igual, con esos rangos. Para la normal, la varianza baja (Corzo, p. 64; <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-u-de-mann-whitney---wilcoxon">Rincón, cap. 4</a>):</p>
+<div class="formula">$$V(W)=\frac{n_1n_2(N+1)}{12}-\frac{n_1n_2\sum(t^3-t)}{12\,N(N-1)}$$</div>
+<div class="ejemplo"><b class="t">Ejemplo a mano · 3 y 2 datos con un empate (Corzo, p. 63–64)</b><p>X = 2.1, 1.2, 0.5 &nbsp; Y = 1.2, 2.2. Los dos 1.2 reciben el rango 2.5.</p>
+{{code:l3_empates}}
+{{out:l3_empates}}
+{{check:l3_empates|P_W_7.5_o_mas}}
+</div>
+<p>El libro cierra diciendo que $P(W=7.5)=0.1$; su propia tabla dice <b>0.2</b>, que es lo correcto. La probabilidad de 7.5 o más es 0.3.</p>
+
+<h3>Mood, con sus fórmulas</h3>
+<p>La clase da el puntaje, (rango − rango central)². Corzo, p. 66, agrega con qué compararlo cuando el primer grupo tiene $m$ datos y el segundo $n$:</p>
+<div class="formula">$$E(M)=\frac{m(N^2-1)}{12},\qquad V(M)=\frac{mn(N+1)(N^2-4)}{180}$$</div>
+<div class="ejemplo"><b class="t">Ejemplo a mano · ¿A está más esparcido que B?</b>
+{{code:l3_mood}}
+{{out:l3_mood}}
+</div>
+<p>A ocupa los rangos 1, 6 y 7: $M=9+4+9=22$, cuando se esperaba 12. La normal da $p\approx0.02$ y el conteo exacto $2/35=0.057$. Otra vez, con muestras tan chicas la normal exagera.</p>
+
+<div class="prob" id="l3-1">
+<h3>Problema L3-1 · Ratones, juguetes y cerebro <span class="chip">Wilcoxon pareado</span></h3>
+<div class="enun">De 12 camadas se toma un ratón para una jaula con juguetes y un hermano para una jaula vacía. Se mide el peso de la corteza cerebral. ¿El ambiente enriquecido la aumenta? <small>(Corzo, p. 38–40, 52, datos de Rosenzweig y otros, 1972)</small></div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $d$ = enriquecido − pobre. $H_0:M_d=0$ &nbsp; $H_1:M_d\gt0$. Son pares porque son hermanos.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.01$.</div></li>
+<li><div><b>p-valor.</b> Solo una diferencia es negativa ($-10$, rango 3). $V=78-3=75$ y $p=0.0012$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl si">$p\lt0.01$: <b>se rechaza $H_0$</b>. El ambiente enriquecido aumenta el peso de la corteza.</div><span class="uso">¿Cuánto? Hodges-Lehmann: 36.5, con intervalo [11, 59.5] de 94.8 % de confianza. Signos llega a lo mismo ($p=0.0032$) y la $t$ también (0.0022).</span></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:l3_ratones}}
+{{out:l3_ratones}}
+{{check:l3_ratones|V = 75, p-value = 0.001221}}
+{{check:l3_ratones|36.5000000 11.0000000 59.5000000  0.9477539}}
+</div>
+
+<div class="prob" id="l3-2">
+<h3>Problema L3-2 · ¿El entrenamiento baja la hipnosis? <span class="chip">signos para pares</span></h3>
+<div class="enun">Se mide la susceptibilidad a la hipnosis de 6 personas antes (18, 19, 11, 3, 5, 3) y después (10, 16, 7, 4, 7, 2) de un entrenamiento. ¿Disminuye? <small>(<a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-del-signo">Rincón, cap. 2</a>)</small></div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $d$ = antes − después. $H_0:M_d=0$ &nbsp; $H_1:M_d\gt0$.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> 4 de 6 bajan: $P(S\ge4)=22/64=0.344$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl">$p\gt0.05$: <b>no se rechaza $H_0$</b>. No hay evidencia de que disminuya.</div><span class="uso">Las bajas son grandes (8, 3, 4) y las subidas chicas (1, 2). Signos no lo ve; Wilcoxon sí y baja a 0.125, pero tampoco alcanza con 6 personas.</span></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:l3_hipnosis}}
+{{out:l3_hipnosis}}
+{{check:l3_hipnosis|0.34375  0.12500}}
+</div>
+
+<div class="prob" id="l3-3">
+<h3>Problema L3-3 · Método tradicional o nuevo <span class="chip">Mann-Whitney</span></h3>
+<div class="enun">Notas de 7 estudiantes con el método tradicional (68, 69, 72, 78, 79, 80, 84) y de 6 con el nuevo (60, 64, 68, 70, 72, 73). ¿Difieren? <small>(<a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-u-de-mann-whitney---wilcoxon">Rincón, cap. 4</a>)</small></div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0$: las notas se distribuyen igual. &nbsp; $H_1$: difieren en posición.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> $U=34$ de 42 pares, $p=0.068$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl">$p\gt0.05$: <b>no se rechaza $H_0$</b>, por poco.</div><span class="uso">El tradicional gana en el 81 % de los pares y su ventaja estimada es de 7.5 puntos, con IC95 [−1, 15]. Un intervalo tan ancho pide más estudiantes, no la conclusión de que los métodos son iguales.</span></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:l3_notas}}
+{{out:l3_notas}}
+{{check:l3_notas|W = 34, p-value = 0.0676}}
+{{check:l3_notas|0.8095238}}
+</div>
+
+<div class="prob" id="l3-4">
+<h3>Problema L3-4 · Horas de estudio, tres pruebas <span class="chip">rachas, KS y Mann-Whitney</span></h3>
+<div class="enun">Horas semanales de estudio de 12 hombres y 11 mujeres de medicina. ¿Difieren? <small>(<a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-de-rachas-de-wald---wolfowitz">Rincón, cap. 5</a>, que lo resuelve solo con rachas)</small></div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0$: las dos distribuciones son iguales. &nbsp; $H_1$: difieren.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> Hay 10 rachas: $P(R\le10)=0.202$. KS: $0.0066$. Mann-Whitney: $0.0053$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl si">Rachas <b>no rechaza</b>; KS y Mann-Whitney <b>sí</b>. Las mujeres estudian unas 2.15 horas más.</div><span class="uso">Es el mejor ejemplo de lo que dice la clase: rachas detecta «cualquier diferencia» y por eso tiene poca potencia para un cambio de posición. <b>La prueba se elige antes, según la pregunta</b>, no por el p-valor que sale.<br>Empates: 5.6 y 8.0 aparecen en los dos grupos y el número de rachas podría depender de a quién pones primero. El libro recomienda quedarse con el mayor; aquí da 10 de las dos formas.</span></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:l3_estudio}}
+{{out:l3_estudio}}
+{{check:l3_estudio|0.201699}}
+{{check:l3_estudio|0.00526}}
+</div>
+
+<div class="prob" id="l3-5">
+<h3>Problema L3-5 · Latidos y llanto del recién nacido <span class="chip">diseño</span></h3>
+<div class="enun">102 bebés escuchan durante cuatro días el latido grabado de un corazón y otros 112 no. Con latido, el 70 % subió de peso y la mediana fue +40 g; sin latido, el 33 % y −20 g. ¿Qué prueba corresponde y qué se puede concluir? <small>(Corzo, p. 57–58, estudio de Salk, 1973)</small></div>
+<ul>
+<li><b>Prueba:</b> dos muestras independientes, cambio de peso numérico y pregunta de posición → <b>Mann-Whitney</b> con $H_1$: el grupo con latido gana más. Corzo no publica los datos, así que no se puede calcular.</li>
+<li><b>Lo que sí se puede:</b> con los porcentajes, subir o no de peso es una tabla 2×2 (unos 71 de 102 contra 37 de 112). <a href="clase-01_datos-categoricos.html#fisher">Fisher</a> da $p\approx7\times10^{-8}$: con latido suben de peso muchos más.</li>
+<li><b>Límite:</b> los bebés no se asignaron al azar. Aunque se rechace, la diferencia podría venir de otra cosa, y solo vale para esos bebés.</li>
+</ul>
+{{code:l3_salk}}
+{{out:l3_salk}}
+{{check:l3_salk|7.039293e-08}}
+</div>
+
+<div class="prob" id="l3-6">
+<h3>Problema L3-6 · Media y varianza de W <span class="chip">ejercicio de Corzo</span></h3>
+<div class="enun">Demuestra que la suma de rangos del grupo de $n$ datos cumple $E(W)=\dfrac{n(N+1)}2$ y $V(W)=\dfrac{mn(N+1)}{12}$, con $N=m+n$. <small>(Corzo, p. 59–61)</small></div>
+<p>Bajo $H_0$ cada rango $Q_i$ es un número al azar entre 1 y $N$, sin repetirse. De ahí:</p>
+<div class="formula">$$E(Q_i)=\frac{N+1}2,\qquad \text{Var}(Q_i)=\frac{N^2-1}{12},\qquad \text{Cov}(Q_i,Q_j)=-\frac{N+1}{12}$$</div>
+<p>La covarianza sale de que los $N$ rangos siempre suman lo mismo: $0=N\,\text{Var}(Q)+N(N-1)\,\text{Cov}$. Ahora se suman los $n$ rangos del grupo:</p>
+<div class="formula">$$E(W)=n\cdot\frac{N+1}2$$</div>
+<div class="formula">$$V(W)=n\,\frac{N^2-1}{12}-n(n-1)\frac{N+1}{12}=\frac{n(N+1)}{12}\,(N-1-n+1)=\frac{mn(N+1)}{12}$$</div>
+<p>La covarianza negativa es la razón de que aparezca $m$: si un grupo se lleva los rangos altos, al otro le quedan los bajos.</p>
+{{code:l3_ejer}}
+{{out:l3_ejer}}
+{{check:l3_ejer|12      12       8       8}}
+</div>
+<!-- /complemento 3 -->
 
 <h2 id="uexacta">6. Distribución exacta de U<small>Clase 3 · repartir puestos entre dos grupos</small></h2>
 <div class="ficha"><div><b>La idea</b>Si los grupos son iguales, cualquier reparto de puestos es igual de probable.</div><div><b>Completa a</b><a href="clase-03_pareadas-y-dos-independientes.html#mw">Mann-Whitney</a></div><div><b>De dónde sale</b>Corzo, p. 60</div></div>
