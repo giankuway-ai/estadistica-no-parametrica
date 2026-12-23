@@ -8,50 +8,49 @@
 <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/"><b>🌐 Leer en la web</b></a> ·
 <a href="https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/mapa-general.html"><b>⬇️ Mapa general</b></a> ·
 <a href="https://github.com/giankuway-ai/estadistica-no-parametrica/releases/tag/material"><b>Todas las descargas</b></a> ·
-<a href="#prácticas-código-y-datos"><b>Código y datos</b></a>
+<a href="#más-material"><b>Código y datos</b></a>
 </p>
 
 ## Clases
 
-**Descargar** guarda un HTML que funciona sin internet. **Abrir** lo muestra en el navegador.
+**Descargar** guarda un HTML que funciona sin internet. **Abrir** lo muestra en el navegador. **Script** es el código en R del profesor.
 
-<a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html"><img src="assets/clase-1.svg" width="420" align="left" alt="Un dado: cada cara se compara con lo esperado y las distancias suman el χ²"></a>
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html"><img src="assets/clase-1.svg" width="100%" alt="Un dado: cada cara se compara con lo esperado y las distancias suman el χ²"></a>
 <h3><a href="clases/01_datos-categoricos/README.md">1. Datos categóricos</a></h3>
-<p>Conteos y proporciones: binomial, χ², McNemar, Stuart-Maxwell, Fisher y Mantel-Haenszel.</p>
-<p>Incluye la PC1 resuelta.</p>
-<p><a href="https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/clase-01_datos-categoricos.html"><b>⬇️ Descargar</b></a> · <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html"><b>Abrir</b></a></p>
-<p><a href="clases/01_datos-categoricos/README.md">Código y datos</a> · <a href="practicas-dirigidas/PD1">PD1</a> · <a href="practicas-calificadas/PC1">PC1</a></p>
-<br clear="all">
-
-<a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html"><img src="assets/clase-2.svg" width="420" align="left" alt="La escalera de los datos se compara con la curva normal y se marca la mayor separación"></a>
+<p>Conteos y proporciones: binomial, χ², McNemar, Stuart-Maxwell, Fisher y Mantel-Haenszel · PC1 resuelta</p>
+<p><a href="https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/clase-01_datos-categoricos.html"><b>⬇️ Descargar</b></a> · <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html"><b>Abrir</b></a> · <a href="practicas-dirigidas/PD1">PD1</a> · <a href="practicas-calificadas/PC1">PC1</a> · <a href="clases/01_datos-categoricos/01_datos-categoricos.R">Script</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html"><img src="assets/clase-2.svg" width="100%" alt="La escalera de los datos se compara con la curva normal y se marca la mayor separación"></a>
 <h3><a href="clases/02_bondad-de-ajuste-y-aleatoriedad/README.md">2. Una muestra</a></h3>
-<p>Bondad de ajuste, normalidad, aleatoriedad, simetría, signos, Wilcoxon y datos atípicos.</p>
-<p>Incluye la PC2 resuelta.</p>
-<p><a href="https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/clase-02_bondad-de-ajuste-y-aleatoriedad.html"><b>⬇️ Descargar</b></a> · <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html"><b>Abrir</b></a></p>
-<p><a href="clases/02_bondad-de-ajuste-y-aleatoriedad/README.md">Código y datos</a> · <a href="practicas-dirigidas/PD2">PD2</a> · <a href="practicas-calificadas/PC2">PC2</a></p>
-<br clear="all">
-
-<a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html"><img src="assets/clase-3.svg" width="420" align="left" alt="27 diferencias: signos cuenta cuántas suben y Wilcoxon además pesa su tamaño"></a>
+<p>Bondad de ajuste, normalidad, aleatoriedad, simetría, signos, Wilcoxon y datos atípicos · PC2 resuelta</p>
+<p><a href="https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/clase-02_bondad-de-ajuste-y-aleatoriedad.html"><b>⬇️ Descargar</b></a> · <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html"><b>Abrir</b></a> · <a href="practicas-dirigidas/PD2">PD2</a> · <a href="practicas-calificadas/PC2">PC2</a> · <a href="clases/02_bondad-de-ajuste-y-aleatoriedad/02_bondad-de-ajuste-y-aleatoriedad.R">Script</a></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html"><img src="assets/clase-3.svg" width="100%" alt="27 diferencias: signos cuenta cuántas suben y Wilcoxon además pesa su tamaño"></a>
 <h3><a href="clases/03_pareadas-y-dos-independientes/README.md">3. Pareadas y dos independientes</a></h3>
-<p>Antes y después, o dos grupos: signos, Wilcoxon, Mann-Whitney y pruebas de dispersión.</p>
-<p>Incluye la PC3 resuelta.</p>
-<p><a href="https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/clase-03_pareadas-y-dos-independientes.html"><b>⬇️ Descargar</b></a> · <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html"><b>Abrir</b></a></p>
-<p><a href="clases/03_pareadas-y-dos-independientes/README.md">Código y datos</a> · <a href="practicas-dirigidas/PD3">PD3</a> · <a href="practicas-calificadas/PC3">PC3</a></p>
-<br clear="all">
-
-<a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html"><img src="assets/clase-4.svg" width="420" align="left" alt="Tres grupos se ordenan juntos y se compara su rango medio con el esperado"></a>
+<p>Antes y después, o dos grupos: signos, Wilcoxon, Mann-Whitney y pruebas de dispersión · PC3 resuelta</p>
+<p><a href="https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/clase-03_pareadas-y-dos-independientes.html"><b>⬇️ Descargar</b></a> · <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html"><b>Abrir</b></a> · <a href="practicas-dirigidas/PD3">PD3</a> · <a href="practicas-calificadas/PC3">PC3</a> · <a href="clases/03_pareadas-y-dos-independientes/03_pareadas-y-dos-independientes.R">Script</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html"><img src="assets/clase-4.svg" width="100%" alt="Tres grupos se ordenan juntos y se compara su rango medio con el esperado"></a>
 <h3><a href="clases/04_varias-muestras-independientes/README.md">4. Varias muestras</a></h3>
-<p>Tres o más grupos o mediciones: Kruskal-Wallis, Jonckheere, Friedman, Quade, Page y Cochran.</p>
-<p>Incluye la PC4 resuelta.</p>
-<p><a href="https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/clase-04_varias-muestras-independientes.html"><b>⬇️ Descargar</b></a> · <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html"><b>Abrir</b></a></p>
-<p><a href="clases/04_varias-muestras-independientes/README.md">Código y datos</a> · <a href="practicas-dirigidas/PD4">PD4</a> · <a href="practicas-calificadas/PC4">PC4</a></p>
-<br clear="all">
+<p>Tres o más grupos o mediciones: Kruskal-Wallis, Jonckheere, Friedman, Quade, Page y Cochran · PC4 resuelta</p>
+<p><a href="https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/clase-04_varias-muestras-independientes.html"><b>⬇️ Descargar</b></a> · <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html"><b>Abrir</b></a> · <a href="practicas-dirigidas/PD4">PD4</a> · <a href="practicas-calificadas/PC4">PC4</a> · <a href="clases/04_varias-muestras-independientes/04_varias-muestras-independientes.R">Script</a></p>
+</td>
+</tr>
+</table>
 
 En las animaciones de las clases: 🔵 datos · 🟠 lo esperado si H₀ es cierta · 🟣 resultado.
 
 **¿No sabes qué prueba usar?** El mapa general conecta las cuatro clases y te lleva a cada prueba: [abrir](https://giankuway-ai.github.io/estadistica-no-parametrica/mapa-general.html) · [descargar](https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/mapa-general.html).
 
-## Prácticas, código y datos
+## Más material
 
 <details>
 <summary><b>Clases</b>: scripts en R y sus datos</summary>
