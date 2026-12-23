@@ -7,6 +7,7 @@
 <p align="center">
 <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/"><b>🌐 Leer en la web</b></a> ·
 <a href="https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/mapa-general.html"><b>⬇️ Mapa general</b></a> ·
+<a href="https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra.html"><b>📚 Material extra</b></a> ·
 <a href="https://github.com/giankuway-ai/estadistica-no-parametrica/releases/tag/material"><b>Todas las descargas</b></a> ·
 <a href="#más-material"><b>Código y datos</b></a>
 </p>
