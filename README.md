@@ -47,7 +47,7 @@
 <p><a href="clases/04_varias-muestras-independientes/README.md">Código y datos</a> · <a href="practicas-dirigidas/PD4">PD4</a> · <a href="practicas-calificadas/PC4">PC4</a></p>
 <br clear="all">
 
-En todas las animaciones: 🔵 datos · 🟠 lo esperado si H₀ es cierta · 🟣 resultado.
+En las animaciones de las clases: 🔵 datos · 🟠 lo esperado si H₀ es cierta · 🟣 resultado.
 
 **¿No sabes qué prueba usar?** El mapa general conecta las cuatro clases y te lleva a cada prueba: [abrir](https://giankuway-ai.github.io/estadistica-no-parametrica/mapa-general.html) · [descargar](https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/mapa-general.html).
 
@@ -91,10 +91,28 @@ Cada carpeta tiene el script junto a sus datos. Antes de correrlo, pon esa carpe
 
 </details>
 
-<details>
-<summary><b>Cómo se generan los HTML y las animaciones</b></summary>
+## Cómo se construyó
 
-- `html/claseN.R` y `html/claseN.tpl.html` se unen con `python3 html/construir.py N` (necesita R y node).
-- Las animaciones salen de `uv run assets/animaciones.py`, que comprueba sus resultados contra la salida de R del material.
+<picture>
+<source media="(max-width: 600px)" srcset="assets/proceso-celular.svg">
+<img src="assets/proceso.svg" width="100%" alt="Nueve pasos: reunir, ordenar, corregir el código, explicar, resolver, ejecutar en R, conectar, llevar al celular y publicar">
+</picture>
+
+<details>
+<summary><b>Cada paso y su script</b></summary>
+
+| Paso | Qué se hizo | Con qué |
+|---|---|---|
+| 1. Reunir | 12 scripts del profesor, 13 Excel y 4 enunciados de prácticas calificadas | material del curso |
+| 2. Ordenar | una carpeta por clase, con su práctica dirigida y su calificada | [`clases/`](clases), [`practicas-dirigidas/`](practicas-dirigidas), [`practicas-calificadas/`](practicas-calificadas) |
+| 3. Corregir el código | una versión que corre completa; las correcciones se anotan al final de cada clase y los scripts originales quedan en `clases/` | `html/claseN.R` |
+| 4. Explicar | teoría y ejemplos chicos, con figuras hechas en R | `html/claseN.tpl.html` |
+| 5. Resolver | 66 problemas: hipótesis, alfa, p-valor, conclusión y código; 21 son de las calificadas | `html/claseN.tpl.html` |
+| 6. Ejecutar en R | correr 130 bloques, pegar la salida real y comprobar 130 cifras del texto contra ella | [`construir.py`](html/construir.py): `python3 html/construir.py N` (necesita R y node) |
+| 7. Conectar | un árbol de decisión por clase y el mapa general | [`mapas.py`](html/mapas.py) |
+| 8. Llevar al celular | fórmulas dibujadas de antemano, tablas como tarjetas e índice plegable | [`prerender.js`](html/prerender.js), [`movil.py`](html/movil.py) |
+| 9. Publicar | página web y un HTML por clase que funciona sin internet | GitHub Pages y Releases |
+
+Las animaciones salen de [`animaciones.py`](assets/animaciones.py) (`uv run assets/animaciones.py`), que comprueba sus resultados contra la salida de R, y este diagrama de [`proceso.py`](assets/proceso.py).
 
 </details>
