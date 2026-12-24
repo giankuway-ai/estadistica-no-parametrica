@@ -15,6 +15,7 @@ Escribe assets/inventario.svg y assets/inventario-celular.svg, y rellena lo que 
              {"tema": "CUPED", "estado": "enlace", "enlace": "https://..."}],
    "material": [["ejercicios de libros", "https://..."]]}]
 }
+"papers": "guia/papers.md" (opcional) agrega una tarjeta que cuenta las filas «| año | ...» de esa página; no se suman a los temas.
 "nueva": true si la unidad no está en el curso. Estados: profesor, aqui, ejercicios, enlace.
 Las rutas van desde la raíz de la repo. Todo tema extra necesita su enlace: así el número se puede comprobar.
 """
@@ -26,7 +27,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 D = json.loads(Path(RAIZ / 'scripts/temas.json').read_text(encoding='utf-8'))
 UNA, VARIAS = D['unidad']; MASC = D.get('masculino', VARIAS[-2] == 'o'); CARPETA = D.get('carpeta', 'assets')
 TXT, GRIS, FONDO, CAJA = '#e6edf3', '#a3acb7', '#0d1117', '#161b22'
-PROFE, AQUI, FUERA = '#4ade80', '#60a5fa', '#8b949e'
+PROFE, AQUI, FUERA, PAPER = '#4ade80', '#60a5fa', '#8b949e', '#c084fc'
 esc = lambda s: str(s).replace('&', '&amp;').replace('<', '&lt;').replace('"', '&quot;')
 web = lambda u: bool(re.match('https?://', u))
 
@@ -47,8 +48,9 @@ if [f[6] for f in FILAS] != sorted(f[6] for f in FILAS): errores.append('las uni
 if errores: sys.exit('Corrige el inventario:\n  ' + '\n  '.join(errores))
 VISTO, LEER, ENLACE = (sum(f[k] for f in FILAS) for k in (2, 3, 4))
 TODO, NUEVAS = VISTO + LEER + ENLACE, sum(f[6] for f in FILAS)
+ANIOS = [int(a) for a in re.findall(r'(?m)^\| (\d{4}) \|', (RAIZ / D['papers']).read_text(encoding='utf-8'))] if D.get('papers') else []
 plural = lambda n, s: f'{n} {s}' + ('' if n == 1 else 's')
-ALT = esc(f'{TODO} temas en {len(FILAS)} {VARIAS}: {VISTO} del profesor, {LEER} extra para leer aquí y {ENLACE} extra con enlace a su fuente. ' + '; '.join(f'{f[1]}: {f[2]}, {f[3]} y {f[4]}' for f in FILAS))
+ALT = esc(f'{TODO} temas en {len(FILAS)} {VARIAS}: {VISTO} del profesor, {LEER} extra para leer aquí y {ENLACE} extra con enlace a su fuente. ' + '; '.join(f'{f[1]}: {f[2]}, {f[3]} y {f[4]}' for f in FILAS) + (f'. Aparte, {len(ANIOS)} papers de {min(ANIOS)} a {max(ANIOS)}' if ANIOS else ''))
 
 
 def t(x, y, s, c=TXT, f=15, b=False, a='start'):
@@ -64,6 +66,7 @@ def tramo(x, y, w, h, n, col):
 parte = lambda n: f'{100 * n / TODO:.0f} % del total'
 KPIS = [(len(FILAS), VARIAS, f'{len(FILAS)-NUEVAS} del curso, {plural(NUEVAS, "nuevo" if MASC else "nueva")}' if NUEVAS else 'del curso', TXT), (TODO, 'temas', 'para estudiar', TXT),
         (VISTO, 'del profesor', parte(VISTO), PROFE), (LEER, 'para leer aquí', parte(LEER), AQUI), (ENLACE, 'con enlace', parte(ENLACE), FUERA)]
+if ANIOS: KPIS.append((len(ANIOS), 'papers', f'de {min(ANIOS)} a {max(ANIOS)}', PAPER))
 largo = max(len(f'{f[0]}. {f[1]}') for f in FILAS)
 
 
@@ -71,10 +74,13 @@ def dibuja(archivo, w, cel):
     s = []
     for i, (n, a, b, col) in enumerate(KPIS):
         if cel: cw = 195 if i < 2 else 126; x, y = (20 + i * 205, 20) if i < 2 else (20 + (i - 2) * 137, 132)
+        elif ANIOS: cw = 160 if i == 0 else 132; x, y = 20 if i == 0 else 188 + (i - 1) * 140, 20
         else: cw = 164; x, y = 20 + i * 174, 20
+        if cel and i == 5:      # en el celular, los papers van en una franja propia
+            s.append(f'<rect x="20" y="244" width="400" height="62" rx="12" fill="{CAJA}"/>' + t(34, 287, n, col, 36, True) + t(92, 271, a, TXT, 14, True) + t(92, 291, b, GRIS, 13)); continue
         s.append(f'<rect x="{x}" y="{y}" width="{cw}" height="102" rx="12" fill="{CAJA}"' + (f' stroke="{col}" stroke-width="1.5" stroke-dasharray="4 3"' if col == FUERA else '') + '/>'
                  + t(x + 14, y + 44, n, TXT if col == FUERA else col, 36, True) + t(x + 14, y + 69, a, TXT, 14, True) + t(x + 14, y + 89, b, GRIS, 13))
-    y = 268 if cel else 156
+    y = (268 + 74 * bool(ANIOS)) if cel else 156
     x0 = 20 if cel else max(150, min(400, 40 + int(largo * 8.2)))
     k = (w - x0 - (20 if cel else 70)) / max(1, max(sum(f[2:5]) for f in FILAS))
     grupo = None
@@ -103,6 +109,7 @@ for pag, destino in D['paginas'].items():
     txt += f'- **Del profesor ({VISTO}):** lo que enseña el curso. Es lo primero.\n'
     if LEER: txt += f'- **Extra, para leer aquí ({LEER}):** ' + (f'{LEER - SOLO_EJ} con explicación o casos resueltos y {SOLO_EJ} solo con ejercicios resueltos.\n' if SOLO_EJ else 'con explicación o casos resueltos.\n')
     if ENLACE: txt += f'- **Extra, con enlace a su fuente ({ENLACE}):** aquí está la pregunta que responde y dónde estudiarla.\n'
+    if ANIOS: txt += f'- **[Papers]({desde(D["papers"])}) ({len(ANIOS)}):** de dónde salen las pruebas y qué se investiga hoy. Van aparte: no se suman a los {TODO} temas.\n'
     if any(f[5] for f in FILAS):
         txt += f'\n<details>\n<summary><b>Qué material extra hay en cada {UNA}</b></summary>\n\n| {UNA.capitalize()} | Material extra para leer aquí |\n|---|---|\n'
         txt += '\n'.join(f'| {f[0]}. {f[1]} | ' + (' · '.join(f'[{a}]({desde(b)})' for a, b in f[5]) or 'todavía nada') + ' |' for f in FILAS) + '\n\n</details>\n'

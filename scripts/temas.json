@@ -12,6 +12,7 @@
   "guia/temas.md": "#la-lista"
  },
  "temas_en": "guia/temas.md",
+ "papers": "guia/papers.md",
  "unidades": [
   {
    "nombre": "Datos categóricos",

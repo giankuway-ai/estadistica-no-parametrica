@@ -10,13 +10,14 @@ Qué enseña el curso, qué hay extra y por dónde empezar cada tema.
 <a href="#la-lista">
 <picture>
 <source media="(max-width: 600px)" srcset="../assets/inventario-celular.svg">
-<img src="../assets/inventario.svg" width="100%" alt="83 temas en 6 bloques: 38 del profesor, 21 extra para leer aquí y 24 extra con enlace a su fuente. Datos categóricos: 9, 3 y 4; Una muestra: 9, 5 y 4; Pareadas y dos independientes: 8, 3 y 3; Varias muestras: 12, 2 y 5; Evaluar modelos: 0, 5 y 3; Pruebas A/B: 0, 3 y 5">
+<img src="../assets/inventario.svg" width="100%" alt="83 temas en 6 bloques: 38 del profesor, 21 extra para leer aquí y 24 extra con enlace a su fuente. Datos categóricos: 9, 3 y 4; Una muestra: 9, 5 y 4; Pareadas y dos independientes: 8, 3 y 3; Varias muestras: 12, 2 y 5; Evaluar modelos: 0, 5 y 3; Pruebas A/B: 0, 3 y 5. Aparte, 47 papers de 1904 a 2026">
 </picture>
 </a>
 
 - **Del profesor (38):** lo que enseña el curso. Es lo primero.
 - **Extra, para leer aquí (21):** con explicación o casos resueltos.
 - **Extra, con enlace a su fuente (24):** aquí está la pregunta que responde y dónde estudiarla.
+- **[Papers](papers.md) (47):** de dónde salen las pruebas y qué se investiga hoy. Van aparte: no se suman a los 83 temas.
 
 <details>
 <summary><b>Qué material extra hay en cada bloque</b></summary>
