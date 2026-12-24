@@ -2,7 +2,7 @@
 
 Uso: python3 scripts/temas.py (lee scripts/temas.json)
 Escribe assets/mapa.svg y su versión de celular. Si hay "temas_en": "pagina.md", rellena ahí
-lo que esté entre <!-- temas --> y <!-- /temas -->.
+lo que esté entre <!-- temas --> y <!-- /temas -->. Si una unidad tiene "pagina", rellena ahí <!-- ahondar -->.
 
 Campos que agrega a los de inventario.py (los del profesor solo necesitan "tema"):
  general  "marca": {"letra": "M", "emoji": "Ⓜ️", "significa": "suele necesitar MCMC"}      opcional
@@ -182,6 +182,17 @@ def tablas(pag):
     p.write_text(doc, encoding='utf-8')
 
 
+def ahondar(u):
+    # en la página de cada clase: sus temas extra que solo tienen enlace
+    filas = ''.join(f"| **{x['tema']}** | {x['pregunta']} | {' · '.join(f'[{a}]({b})' for a, b in x['fuentes'])} |\n" for x in u['temas'] if x['estado'] == 'enlace')
+    p = RAIZ / u['pagina']
+    doc, k = re.subn(r'(<!-- ahondar -->\n).*?(<!-- /ahondar -->)', lambda m: m[1] + '\n| Prueba | Qué responde | Dónde estudiarla |\n|---|---|---|\n' + filas + '\n' + m[2], p.read_text(encoding='utf-8'), flags=re.S)
+    if k != 1: sys.exit(f"{u['pagina']}: faltan las marcas <!-- ahondar --> y <!-- /ahondar -->")
+    p.write_text(doc, encoding='utf-8')
+
+
 escritorio(); celular()
+for u in D['unidades']:
+    if u.get('pagina'): ahondar(u)
 if D.get('temas_en'): tablas(D['temas_en'])
 print(ALT)

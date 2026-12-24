@@ -10,13 +10,13 @@ Qué enseña el curso, qué hay extra y por dónde empezar cada tema.
 <a href="#la-lista">
 <picture>
 <source media="(max-width: 600px)" srcset="../assets/inventario-celular.svg">
-<img src="../assets/inventario.svg" width="100%" alt="67 temas en 6 bloques: 38 del profesor, 21 extra para leer aquí y 8 extra con enlace a su fuente. Datos categóricos: 9, 3 y 0; Una muestra: 9, 5 y 0; Pareadas y dos independientes: 8, 3 y 0; Varias muestras: 12, 2 y 0; Evaluar modelos: 0, 5 y 3; Pruebas A/B: 0, 3 y 5">
+<img src="../assets/inventario.svg" width="100%" alt="83 temas en 6 bloques: 38 del profesor, 21 extra para leer aquí y 24 extra con enlace a su fuente. Datos categóricos: 9, 3 y 4; Una muestra: 9, 5 y 4; Pareadas y dos independientes: 8, 3 y 3; Varias muestras: 12, 2 y 5; Evaluar modelos: 0, 5 y 3; Pruebas A/B: 0, 3 y 5">
 </picture>
 </a>
 
 - **Del profesor (38):** lo que enseña el curso. Es lo primero.
 - **Extra, para leer aquí (21):** con explicación o casos resueltos.
-- **Extra, con enlace a su fuente (8):** aquí está la pregunta que responde y dónde estudiarla.
+- **Extra, con enlace a su fuente (24):** aquí está la pregunta que responde y dónde estudiarla.
 
 <details>
 <summary><b>Qué material extra hay en cada bloque</b></summary>
@@ -51,7 +51,7 @@ Qué enseña el curso, qué hay extra y por dónde empezar cada tema.
 <!-- temas -->
 
 <details>
-<summary><b>1. Datos categóricos</b>: 3 temas, 3 con 📗</summary>
+<summary><b>1. Datos categóricos</b>: 7 temas, 3 con 📗</summary>
 
 **Lo enseña el profesor:** **1a** [Prueba binomial](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html#binomial) · **1b** [χ² de bondad de ajuste y multinomial](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html#gof) · **1c** [McNemar](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html#mcnemar) · **1d** [Stuart-Maxwell](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html#sm) · **1e** [χ² de homogeneidad e independencia](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html#homog) · **1f** [Fisher](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html#fisher) · **1g** [Mantel-Haenszel](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html#mh) · **1h** [Medidas de asociación](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html#asoc) · **1i** [Spearman y Kendall](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html#corr).
 
@@ -68,10 +68,19 @@ Qué enseña el curso, qué hay extra y por dónde empezar cada tema.
 | 1.2 | 📗 **Gamma, tau-b, tau-c y Tschuprow** | ¿Qué tan fuerte es la relación entre dos categorías? | [ayuda de DescTools](https://search.r-project.org/CRAN/refmans/DescTools/html/GoodmanKruskalGamma.html) | **[leer aquí](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#coef)** |
 | 1.3 | 📗 **Correlación parcial** | ¿Qué queda de la relación si descuento otra variable? | [Kim (2015)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4681537/) | **[leer aquí](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#parcial)** |
 
+**Otras pruebas para tablas.** Sale de 1b (χ² de bondad de ajuste y multinomial), 1c (McNemar), 1e (χ² de homogeneidad e independencia) y 1f (Fisher). Al terminar puedes elegir según si hay orden, acuerdo o pocos datos.
+
+| | Tema | Qué responde | Empieza por | Además |
+|---|---|---|---|---|
+| 1.4 | **Kappa de Cohen** | ¿Cuánto coinciden dos personas al clasificar, más allá del azar? | [ayuda de DescTools](https://search.r-project.org/CRAN/refmans/DescTools/html/CohenKappa.html) | - |
+| 1.5 | **Tendencia de Cochran-Armitage** | ¿La proporción sube o baja con categorías ordenadas? | [ayuda de DescTools](https://search.r-project.org/CRAN/refmans/DescTools/html/CochranArmitageTest.html) | [tablas ordinales, Mangiafico](https://rcompanion.org/handbook/H_09.html) |
+| 1.6 | **Barnard y Boschloo** | Tabla 2×2 con pocos datos: ¿hay otra opción además de Fisher? | [ayuda de DescTools](https://search.r-project.org/CRAN/refmans/DescTools/html/BarnardTest.html) | [ayuda de Exact](https://search.r-project.org/CRAN/refmans/Exact/html/exact.test.html) |
+| 1.7 | **Prueba G** | ¿Y si comparo lo observado y lo esperado con razones y no con restas? | [McDonald, bondad de ajuste](http://www.biostathandbook.com/gtestgof.html) | [McDonald, independencia](https://www.biostathandbook.com/gtestind.html) |
+
 </details>
 
 <details>
-<summary><b>2. Una muestra</b>: 5 temas, 5 con 📗</summary>
+<summary><b>2. Una muestra</b>: 9 temas, 5 con 📗</summary>
 
 **Lo enseña el profesor:** **2a** [Aleatoriedad: rachas y Bartels](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#azar) · **2b** [Kolmogorov-Smirnov y Lilliefors](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#ks) · **2c** [Anderson-Darling y Cramér-von Mises](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#colas) · **2d** [χ² para un modelo](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#chi) · **2e** [Pruebas de normalidad](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#norm) · **2f** [Simetría](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#sim) · **2g** [Signos](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#signos) · **2h** [Wilcoxon](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#wil) · **2i** [Datos atípicos](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#atip).
 
@@ -95,10 +104,19 @@ Qué enseña el curso, qué hay extra y por dónde empezar cada tema.
 |---|---|---|---|---|
 | 2.5 | 📗 **Eficiencia de Pitman** | ¿Cuántos datos me cuesta usar rangos? | [DasGupta, cap. 24, p. 4–11](https://www.stat.purdue.edu/~dasgupta/np.pdf) | **[leer aquí](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#pitman)** |
 
+**Tendencia y forma.** Sale de 2a (Aleatoriedad: rachas y Bartels) y 2b (Kolmogorov-Smirnov y Lilliefors). Al terminar puedes ver si los datos suben, cambian o tienen dos picos.
+
+| | Tema | Qué responde | Empieza por | Además |
+|---|---|---|---|---|
+| 2.6 | **Mann-Kendall y pendiente de Sen** | ¿Los datos suben o bajan con el tiempo, y cuánto? | [guía de trend, p. 2 y 9](https://cran.r-project.org/web/packages/trend/vignettes/trend.pdf) | [ayuda de trend](https://search.r-project.org/CRAN/refmans/trend/html/mk.test.html) |
+| 2.7 | **Punto de cambio de Pettitt** | ¿En qué momento cambió la serie? | [guía de trend, p. 10](https://cran.r-project.org/web/packages/trend/vignettes/trend.pdf) | - |
+| 2.8 | **Densidad por núcleos** | ¿Qué forma tienen los datos, sin elegir una distribución? | [García-Portugués, cap. 2](https://bookdown.org/egarpor/NP-UC3M/kde-i.html) | [ayuda de R](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/density.html) |
+| 2.9 | **Prueba dip de Hartigan** | ¿Hay un solo pico o más de uno? | [ayuda de diptest](https://search.r-project.org/CRAN/refmans/diptest/html/dip.test.html) | - |
+
 </details>
 
 <details>
-<summary><b>3. Pareadas y dos independientes</b>: 3 temas, 3 con 📗</summary>
+<summary><b>3. Pareadas y dos independientes</b>: 6 temas, 3 con 📗</summary>
 
 **Lo enseña el profesor:** **3a** [Signos para pares](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#signos) · **3b** [Wilcoxon para pares](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#wil) · **3c** [Dispersión en pares](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#disp2) · **3d** [KS y rachas de dos muestras](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#forma) · **3e** [Mann-Whitney](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#mw) · **3f** [Fligner-Policello](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#fp) · **3g** [Dispersión con dos muestras](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#disp) · **3h** [Moses](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#moses).
 
@@ -115,10 +133,18 @@ Qué enseña el curso, qué hay extra y por dónde empezar cada tema.
 |---|---|---|---|---|
 | 3.3 | 📗 **Lepage** | ¿Cambió la posición, la dispersión o ambas? | [Hussain y Tsagris (2025), p. 9](https://arxiv.org/abs/2509.19126v3) | **[leer aquí](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#lepage)** |
 
+**Otras formas de comparar dos grupos.** Sale de 3b (Wilcoxon para pares), 3e (Mann-Whitney) y 3f (Fligner-Policello). Al terminar puedes decir cuánto difieren, o que son casi iguales.
+
+| | Tema | Qué responde | Empieza por | Además |
+|---|---|---|---|---|
+| 3.4 | **Brunner-Munzel** | ¿Un grupo tiende a ser mayor, aunque la dispersión sea distinta? | [guía de brunnermunzel](https://cran.r-project.org/web/packages/brunnermunzel/vignettes/usage.html) | [ayuda de brunnermunzel](https://search.r-project.org/CRAN/refmans/brunnermunzel/html/brunnermunzel.test.html) |
+| 3.5 | **Delta de Cliff y A de Vargha-Delaney** | ¿Qué tan grande es la diferencia, no solo si existe? | [Mangiafico, Mann-Whitney](https://rcompanion.org/handbook/F_04.html) | - |
+| 3.6 | **Equivalencia con Wilcoxon (TOST)** | ¿Puedo afirmar que dos grupos son casi iguales? | [guía de TOSTER](https://cran.r-project.org/web/packages/TOSTER/vignettes/robustTOST.html) | - |
+
 </details>
 
 <details>
-<summary><b>4. Varias muestras</b>: 2 temas, 2 con 📗</summary>
+<summary><b>4. Varias muestras</b>: 7 temas, 2 con 📗</summary>
 
 **Lo enseña el profesor:** **4a** [Anderson-Darling para k muestras](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html#ad) · **4b** [Prueba de la mediana](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html#med) · **4c** [Kruskal-Wallis](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html#kw) · **4d** [Van der Waerden](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html#vdw) · **4e** [Jonckheere-Terpstra](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html#jt) · **4f** [Dispersión con k grupos](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html#disp) · **4g** [Q de Cochran](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html#coch) · **4h** [Friedman](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html#fri) · **4i** [Quade](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html#quade) · **4j** [Page](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html#page) · **4k** [Durbin](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html#durbin) · **4l** [Skillings-Mack](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html#sm).
 
@@ -128,6 +154,16 @@ Qué enseña el curso, qué hay extra y por dónde empezar cada tema.
 |---|---|---|---|---|
 | 4.1 | 📗 **Dunn, con Bonferroni y Holm** | Kruskal-Wallis rechazó: ¿qué grupos difieren? | [Corzo, p. 72–73](https://repositorio.unal.edu.co/handle/unal/53385) | **[leer aquí](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-4.html#dunn)** · [Rincón, cap. 8](https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#kruskall-wallis) |
 | 4.2 | 📗 **Nemenyi** | Friedman rechazó: ¿qué tratamientos difieren? | [Corzo, p. 76](https://repositorio.unal.edu.co/handle/unal/53385) | **[leer aquí](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-4.html#nemenyi)** · [Rincón, cap. 9](https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-de-friedman) |
+
+**Otros diseños y preguntas.** Sale de 4a (Anderson-Darling para k muestras), 4c (Kruskal-Wallis), 4e (Jonckheere-Terpstra) y 4h (Friedman). Al terminar puedes analizar dos factores, un punto máximo o varias respuestas.
+
+| | Tema | Qué responde | Empieza por | Además |
+|---|---|---|---|---|
+| 4.3 | **Dwass-Steel-Critchlow-Fligner** | ¿Qué grupos difieren, si ordeno de nuevo en cada par? | [ayuda de PMCMRplus](https://search.r-project.org/CRAN/refmans/PMCMRplus/html/dscfAllPairsTest.html) | - |
+| 4.4 | **Mack-Wolfe** | ¿El efecto sube hasta un punto y luego baja? | [ayuda de PMCMRplus](https://search.r-project.org/CRAN/refmans/PMCMRplus/html/mackWolfeTest.html) | - |
+| 4.5 | **W de Kendall** | ¿Cuánto se parecen los rangos que dan varios jueces? | [Mangiafico, Friedman](https://rcompanion.org/handbook/F_10.html) | [ayuda de DescTools](https://search.r-project.org/CRAN/refmans/DescTools/html/KendallW.html) |
+| 4.6 | **Dos factores con rangos alineados (ART)** | ¿El efecto de un factor depende del otro? | [Mangiafico, rangos alineados](https://rcompanion.org/handbook/F_16.html) | [guía de ARTool](https://cran.r-project.org/web/packages/ARTool/readme/README.html) |
+| 4.7 | **PERMANOVA** | ¿Difieren los grupos en varias medidas a la vez? | [ayuda de vegan](https://search.r-project.org/CRAN/refmans/vegan/html/adonis.html) | - |
 
 </details>
 

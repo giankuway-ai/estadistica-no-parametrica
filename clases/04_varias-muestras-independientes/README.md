@@ -25,6 +25,22 @@ Trae la teoría, ejemplos a mano, problemas resueltos y la PC4 paso a paso.
 
 [abrir](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-4.html) · [descargar](https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/material-extra-clase-4.html): los libros junto a esta clase, con páginas y problemas resueltos.
 
+## Para ahondar
+
+Pruebas ligadas a esta clase que aquí todavía no se explican. Cada una lleva a una fuente gratuita, casi todas en inglés.
+
+<!-- ahondar -->
+
+| Prueba | Qué responde | Dónde estudiarla |
+|---|---|---|
+| **Dwass-Steel-Critchlow-Fligner** | ¿Qué grupos difieren, si ordeno de nuevo en cada par? | [ayuda de PMCMRplus](https://search.r-project.org/CRAN/refmans/PMCMRplus/html/dscfAllPairsTest.html) |
+| **Mack-Wolfe** | ¿El efecto sube hasta un punto y luego baja? | [ayuda de PMCMRplus](https://search.r-project.org/CRAN/refmans/PMCMRplus/html/mackWolfeTest.html) |
+| **W de Kendall** | ¿Cuánto se parecen los rangos que dan varios jueces? | [Mangiafico, Friedman](https://rcompanion.org/handbook/F_10.html) · [ayuda de DescTools](https://search.r-project.org/CRAN/refmans/DescTools/html/KendallW.html) |
+| **Dos factores con rangos alineados (ART)** | ¿El efecto de un factor depende del otro? | [Mangiafico, rangos alineados](https://rcompanion.org/handbook/F_16.html) · [guía de ARTool](https://cran.r-project.org/web/packages/ARTool/readme/README.html) |
+| **PERMANOVA** | ¿Difieren los grupos en varias medidas a la vez? | [ayuda de vegan](https://search.r-project.org/CRAN/refmans/vegan/html/adonis.html) |
+
+<!-- /ahondar -->
+
 Qué temas del curso y cuáles extra tiene esta clase: [todos los temas](../../guia/temas.md#la-lista).
 
 [← 3. Pareadas y dos independientes](../03_pareadas-y-dos-independientes/README.md) · [Inicio](../../README.md)

@@ -112,6 +112,74 @@
        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4681537/"
       ]
      ]
+    },
+    {
+     "tema": "Kappa de Cohen",
+     "corto": "Kappa",
+     "estado": "enlace",
+     "rama": "Otras pruebas para tablas",
+     "pregunta": "¿Cuánto coinciden dos personas al clasificar, más allá del azar?",
+     "enlace": "https://search.r-project.org/CRAN/refmans/DescTools/html/CohenKappa.html",
+     "fuentes": [
+      [
+       "ayuda de DescTools",
+       "https://search.r-project.org/CRAN/refmans/DescTools/html/CohenKappa.html"
+      ]
+     ]
+    },
+    {
+     "tema": "Tendencia de Cochran-Armitage",
+     "corto": "Cochran-|Armitage",
+     "estado": "enlace",
+     "rama": "Otras pruebas para tablas",
+     "pregunta": "¿La proporción sube o baja con categorías ordenadas?",
+     "enlace": "https://search.r-project.org/CRAN/refmans/DescTools/html/CochranArmitageTest.html",
+     "fuentes": [
+      [
+       "ayuda de DescTools",
+       "https://search.r-project.org/CRAN/refmans/DescTools/html/CochranArmitageTest.html"
+      ],
+      [
+       "tablas ordinales, Mangiafico",
+       "https://rcompanion.org/handbook/H_09.html"
+      ]
+     ]
+    },
+    {
+     "tema": "Barnard y Boschloo",
+     "corto": "Barnard y|Boschloo",
+     "estado": "enlace",
+     "rama": "Otras pruebas para tablas",
+     "pregunta": "Tabla 2×2 con pocos datos: ¿hay otra opción además de Fisher?",
+     "enlace": "https://search.r-project.org/CRAN/refmans/DescTools/html/BarnardTest.html",
+     "fuentes": [
+      [
+       "ayuda de DescTools",
+       "https://search.r-project.org/CRAN/refmans/DescTools/html/BarnardTest.html"
+      ],
+      [
+       "ayuda de Exact",
+       "https://search.r-project.org/CRAN/refmans/Exact/html/exact.test.html"
+      ]
+     ]
+    },
+    {
+     "tema": "Prueba G",
+     "corto": "Prueba G",
+     "estado": "enlace",
+     "rama": "Otras pruebas para tablas",
+     "pregunta": "¿Y si comparo lo observado y lo esperado con razones y no con restas?",
+     "enlace": "http://www.biostathandbook.com/gtestgof.html",
+     "fuentes": [
+      [
+       "McDonald, bondad de ajuste",
+       "http://www.biostathandbook.com/gtestgof.html"
+      ],
+      [
+       "McDonald, independencia",
+       "https://www.biostathandbook.com/gtestind.html"
+      ]
+     ]
     }
    ],
    "ramas": {
@@ -121,6 +189,10 @@
     },
     "En el sílabo, sin script": {
      "sale": "1h 1i"
+    },
+    "Otras pruebas para tablas": {
+     "sale": "1b 1c 1e 1f",
+     "meta": "elegir según si hay orden, acuerdo o pocos datos"
     }
    },
    "material": [
@@ -140,7 +212,8 @@
      "correlación parcial",
      "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#parcial"
     ]
-   ]
+   ],
+   "pagina": "clases/01_datos-categoricos/README.md"
   },
   {
    "nombre": "Una muestra",
@@ -269,6 +342,70 @@
        "https://www.stat.purdue.edu/~dasgupta/np.pdf"
       ]
      ]
+    },
+    {
+     "tema": "Mann-Kendall y pendiente de Sen",
+     "corto": "Mann-Kendall|y Sen",
+     "estado": "enlace",
+     "rama": "Tendencia y forma",
+     "pregunta": "¿Los datos suben o bajan con el tiempo, y cuánto?",
+     "enlace": "https://cran.r-project.org/web/packages/trend/vignettes/trend.pdf",
+     "fuentes": [
+      [
+       "guía de trend, p. 2 y 9",
+       "https://cran.r-project.org/web/packages/trend/vignettes/trend.pdf"
+      ],
+      [
+       "ayuda de trend",
+       "https://search.r-project.org/CRAN/refmans/trend/html/mk.test.html"
+      ]
+     ]
+    },
+    {
+     "tema": "Punto de cambio de Pettitt",
+     "corto": "Pettitt",
+     "estado": "enlace",
+     "rama": "Tendencia y forma",
+     "pregunta": "¿En qué momento cambió la serie?",
+     "enlace": "https://cran.r-project.org/web/packages/trend/vignettes/trend.pdf",
+     "fuentes": [
+      [
+       "guía de trend, p. 10",
+       "https://cran.r-project.org/web/packages/trend/vignettes/trend.pdf"
+      ]
+     ]
+    },
+    {
+     "tema": "Densidad por núcleos",
+     "corto": "Densidad|por núcleos",
+     "estado": "enlace",
+     "rama": "Tendencia y forma",
+     "pregunta": "¿Qué forma tienen los datos, sin elegir una distribución?",
+     "enlace": "https://bookdown.org/egarpor/NP-UC3M/kde-i.html",
+     "fuentes": [
+      [
+       "García-Portugués, cap. 2",
+       "https://bookdown.org/egarpor/NP-UC3M/kde-i.html"
+      ],
+      [
+       "ayuda de R",
+       "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/density.html"
+      ]
+     ]
+    },
+    {
+     "tema": "Prueba dip de Hartigan",
+     "corto": "Dip de|Hartigan",
+     "estado": "enlace",
+     "rama": "Tendencia y forma",
+     "pregunta": "¿Hay un solo pico o más de uno?",
+     "enlace": "https://search.r-project.org/CRAN/refmans/diptest/html/dip.test.html",
+     "fuentes": [
+      [
+       "ayuda de diptest",
+       "https://search.r-project.org/CRAN/refmans/diptest/html/dip.test.html"
+      ]
+     ]
     }
    ],
    "ramas": {
@@ -282,6 +419,10 @@
     },
     "En el sílabo, sin script": {
      "sale": "2g 2h"
+    },
+    "Tendencia y forma": {
+     "sale": "2a 2b",
+     "meta": "ver si los datos suben, cambian o tienen dos picos"
     }
    },
    "material": [
@@ -309,7 +450,8 @@
      "Pitman",
      "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#pitman"
     ]
-   ]
+   ],
+   "pagina": "clases/02_bondad-de-ajuste-y-aleatoriedad/README.md"
   },
   {
    "nombre": "Pareadas y dos independientes",
@@ -404,6 +546,52 @@
        "https://arxiv.org/abs/2509.19126v3"
       ]
      ]
+    },
+    {
+     "tema": "Brunner-Munzel",
+     "corto": "Brunner-|Munzel",
+     "estado": "enlace",
+     "rama": "Otras formas de comparar dos grupos",
+     "pregunta": "¿Un grupo tiende a ser mayor, aunque la dispersión sea distinta?",
+     "enlace": "https://cran.r-project.org/web/packages/brunnermunzel/vignettes/usage.html",
+     "fuentes": [
+      [
+       "guía de brunnermunzel",
+       "https://cran.r-project.org/web/packages/brunnermunzel/vignettes/usage.html"
+      ],
+      [
+       "ayuda de brunnermunzel",
+       "https://search.r-project.org/CRAN/refmans/brunnermunzel/html/brunnermunzel.test.html"
+      ]
+     ]
+    },
+    {
+     "tema": "Delta de Cliff y A de Vargha-Delaney",
+     "corto": "Delta de|Cliff",
+     "estado": "enlace",
+     "rama": "Otras formas de comparar dos grupos",
+     "pregunta": "¿Qué tan grande es la diferencia, no solo si existe?",
+     "enlace": "https://rcompanion.org/handbook/F_04.html",
+     "fuentes": [
+      [
+       "Mangiafico, Mann-Whitney",
+       "https://rcompanion.org/handbook/F_04.html"
+      ]
+     ]
+    },
+    {
+     "tema": "Equivalencia con Wilcoxon (TOST)",
+     "corto": "Equivalencia|(TOST)",
+     "estado": "enlace",
+     "rama": "Otras formas de comparar dos grupos",
+     "pregunta": "¿Puedo afirmar que dos grupos son casi iguales?",
+     "enlace": "https://cran.r-project.org/web/packages/TOSTER/vignettes/robustTOST.html",
+     "fuentes": [
+      [
+       "guía de TOSTER",
+       "https://cran.r-project.org/web/packages/TOSTER/vignettes/robustTOST.html"
+      ]
+     ]
     }
    ],
    "ramas": {
@@ -413,6 +601,10 @@
     },
     "En el sílabo, sin script": {
      "sale": "3e 3g"
+    },
+    "Otras formas de comparar dos grupos": {
+     "sale": "3b 3e 3f",
+     "meta": "decir cuánto difieren, o que son casi iguales"
     }
    },
    "material": [
@@ -432,7 +624,8 @@
      "Lepage",
      "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#lepage"
     ]
-   ]
+   ],
+   "pagina": "clases/03_pareadas-y-dos-independientes/README.md"
   },
   {
    "nombre": "Varias muestras",
@@ -545,12 +738,94 @@
        "https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-de-friedman"
       ]
      ]
+    },
+    {
+     "tema": "Dwass-Steel-Critchlow-Fligner",
+     "corto": "DSCF",
+     "estado": "enlace",
+     "rama": "Otros diseños y preguntas",
+     "pregunta": "¿Qué grupos difieren, si ordeno de nuevo en cada par?",
+     "enlace": "https://search.r-project.org/CRAN/refmans/PMCMRplus/html/dscfAllPairsTest.html",
+     "fuentes": [
+      [
+       "ayuda de PMCMRplus",
+       "https://search.r-project.org/CRAN/refmans/PMCMRplus/html/dscfAllPairsTest.html"
+      ]
+     ]
+    },
+    {
+     "tema": "Mack-Wolfe",
+     "corto": "Mack-Wolfe",
+     "estado": "enlace",
+     "rama": "Otros diseños y preguntas",
+     "pregunta": "¿El efecto sube hasta un punto y luego baja?",
+     "enlace": "https://search.r-project.org/CRAN/refmans/PMCMRplus/html/mackWolfeTest.html",
+     "fuentes": [
+      [
+       "ayuda de PMCMRplus",
+       "https://search.r-project.org/CRAN/refmans/PMCMRplus/html/mackWolfeTest.html"
+      ]
+     ]
+    },
+    {
+     "tema": "W de Kendall",
+     "corto": "W de|Kendall",
+     "estado": "enlace",
+     "rama": "Otros diseños y preguntas",
+     "pregunta": "¿Cuánto se parecen los rangos que dan varios jueces?",
+     "enlace": "https://rcompanion.org/handbook/F_10.html",
+     "fuentes": [
+      [
+       "Mangiafico, Friedman",
+       "https://rcompanion.org/handbook/F_10.html"
+      ],
+      [
+       "ayuda de DescTools",
+       "https://search.r-project.org/CRAN/refmans/DescTools/html/KendallW.html"
+      ]
+     ]
+    },
+    {
+     "tema": "Dos factores con rangos alineados (ART)",
+     "corto": "Dos factores|(ART)",
+     "estado": "enlace",
+     "rama": "Otros diseños y preguntas",
+     "pregunta": "¿El efecto de un factor depende del otro?",
+     "enlace": "https://rcompanion.org/handbook/F_16.html",
+     "fuentes": [
+      [
+       "Mangiafico, rangos alineados",
+       "https://rcompanion.org/handbook/F_16.html"
+      ],
+      [
+       "guía de ARTool",
+       "https://cran.r-project.org/web/packages/ARTool/readme/README.html"
+      ]
+     ]
+    },
+    {
+     "tema": "PERMANOVA",
+     "corto": "PERMANOVA",
+     "estado": "enlace",
+     "rama": "Otros diseños y preguntas",
+     "pregunta": "¿Difieren los grupos en varias medidas a la vez?",
+     "enlace": "https://search.r-project.org/CRAN/refmans/vegan/html/adonis.html",
+     "fuentes": [
+      [
+       "ayuda de vegan",
+       "https://search.r-project.org/CRAN/refmans/vegan/html/adonis.html"
+      ]
+     ]
     }
    ],
    "ramas": {
     "¿Cuáles difieren?": {
      "sale": "4c 4h",
      "meta": "comparar por pares sin inflar el error"
+    },
+    "Otros diseños y preguntas": {
+     "sale": "4a 4c 4e 4h",
+     "meta": "analizar dos factores, un punto máximo o varias respuestas"
     }
    },
    "material": [
@@ -566,7 +841,8 @@
      "Nemenyi",
      "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-4.html#nemenyi"
     ]
-   ]
+   ],
+   "pagina": "clases/04_varias-muestras-independientes/README.md"
   },
   {
    "nombre": "Evaluar modelos",

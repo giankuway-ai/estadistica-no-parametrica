@@ -33,7 +33,7 @@ Los bloques 1 a 4 son las clases. El 5 (evaluar modelos) y el 6 (pruebas A/B) no
 |---|---|---|
 | código 3e | placa cuadrada; verde en las barras | lo enseña el profesor |
 | 📗 | círculo relleno; azul en las barras | extra, para leer aquí |
-| sin símbolo | círculo vacío; punteado en las barras | extra, con enlace a su libro o artículo |
+| sin símbolo | círculo vacío; punteado en las barras | extra, con enlace a su fuente: libro, artículo o ayuda de R |
 
 ## Colores
 

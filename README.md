@@ -18,13 +18,13 @@
 <a href="guia/temas.md">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/inventario-celular.svg">
-<img src="assets/inventario.svg" width="100%" alt="67 temas en 6 bloques: 38 del profesor, 21 extra para leer aquí y 8 extra con enlace a su fuente. Datos categóricos: 9, 3 y 0; Una muestra: 9, 5 y 0; Pareadas y dos independientes: 8, 3 y 0; Varias muestras: 12, 2 y 0; Evaluar modelos: 0, 5 y 3; Pruebas A/B: 0, 3 y 5">
+<img src="assets/inventario.svg" width="100%" alt="83 temas en 6 bloques: 38 del profesor, 21 extra para leer aquí y 24 extra con enlace a su fuente. Datos categóricos: 9, 3 y 4; Una muestra: 9, 5 y 4; Pareadas y dos independientes: 8, 3 y 3; Varias muestras: 12, 2 y 5; Evaluar modelos: 0, 5 y 3; Pruebas A/B: 0, 3 y 5">
 </picture>
 </a>
 
 - **Del profesor (38):** lo que enseña el curso. Es lo primero.
 - **Extra, para leer aquí (21):** con explicación o casos resueltos.
-- **Extra, con enlace a su fuente (8):** aquí está la pregunta que responde y dónde estudiarla.
+- **Extra, con enlace a su fuente (24):** aquí está la pregunta que responde y dónde estudiarla.
 
 <details>
 <summary><b>Qué material extra hay en cada bloque</b></summary>
@@ -124,7 +124,7 @@ No es del profesor: úsalo como complemento. Junta cada clase con dos libros gra
 
 - **Placa cuadrada (3e):** lo enseña el profesor. **Círculo:** tema extra.
 - **← 3e:** esa rama continúa el tema 3e del curso.
-- **Círculo relleno:** ya se puede leer aquí. **Vacío:** por ahora, solo su libro o paper.
+- **Círculo relleno:** ya se puede leer aquí. **Vacío:** por ahora, solo el enlace a su fuente.
 
 **[Ver todos los temas, con lo que responde cada uno](guia/temas.md)**. Los de modelos y pruebas A/B, con 12 ejemplos en R, están en una página aparte: [abrir](https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html) · [descargar](https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/mas-alla.html).
 

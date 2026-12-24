@@ -34,7 +34,7 @@ Las fechas salen del historial de cambios.
 
 Las clases, el material extra y «Más allá del curso» se ejecutan igual: el programa corre el código en R, pega la salida real y se detiene si una cifra marcada del texto no aparece en ella.
 
-**Por hacer:** los 8 temas que hoy solo tienen enlace a su fuente. Están en [la lista de temas](temas.md#la-lista), sin 📗.
+**Por hacer:** los 24 temas que hoy solo tienen enlace a su fuente. Están en [la lista de temas](temas.md#la-lista), sin 📗.
 
 Los gráficos salen de [`scripts/`](../scripts/README.md).
 

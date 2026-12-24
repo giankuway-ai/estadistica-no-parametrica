@@ -25,6 +25,20 @@ Trae la teoría, ejemplos a mano, problemas resueltos y la PC3 paso a paso.
 
 [abrir](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html) · [descargar](https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/material-extra-clase-3.html): los libros junto a esta clase, con páginas y problemas resueltos.
 
+## Para ahondar
+
+Pruebas ligadas a esta clase que aquí todavía no se explican. Cada una lleva a una fuente gratuita, casi todas en inglés.
+
+<!-- ahondar -->
+
+| Prueba | Qué responde | Dónde estudiarla |
+|---|---|---|
+| **Brunner-Munzel** | ¿Un grupo tiende a ser mayor, aunque la dispersión sea distinta? | [guía de brunnermunzel](https://cran.r-project.org/web/packages/brunnermunzel/vignettes/usage.html) · [ayuda de brunnermunzel](https://search.r-project.org/CRAN/refmans/brunnermunzel/html/brunnermunzel.test.html) |
+| **Delta de Cliff y A de Vargha-Delaney** | ¿Qué tan grande es la diferencia, no solo si existe? | [Mangiafico, Mann-Whitney](https://rcompanion.org/handbook/F_04.html) |
+| **Equivalencia con Wilcoxon (TOST)** | ¿Puedo afirmar que dos grupos son casi iguales? | [guía de TOSTER](https://cran.r-project.org/web/packages/TOSTER/vignettes/robustTOST.html) |
+
+<!-- /ahondar -->
+
 Qué temas del curso y cuáles extra tiene esta clase: [todos los temas](../../guia/temas.md#la-lista).
 
 [← 2. Una muestra](../02_bondad-de-ajuste-y-aleatoriedad/README.md) · [Inicio](../../README.md) · [4. Varias muestras →](../04_varias-muestras-independientes/README.md)

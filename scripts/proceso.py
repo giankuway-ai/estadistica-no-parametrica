@@ -38,7 +38,7 @@ HOY = [('#60a5fa', 'Para ver', '5', 'animaciones', 'La portada y una', 'por clas
        ('#facc15', 'Para estudiar', '4', 'clases', f'{clases} problemas,', 'paso a paso'), ('#facc15', 'Para ampliar', '4', 'HTML extra', f'{extra} problemas, con', 'libro y página'),
        ('#2dd4bf', 'Para explorar', str(temas), 'temas', 'De dónde sale', 'cada uno'), ('#2dd4bf', 'Para explorar', str(papers), 'papers', 'De 1904 a 2026,', 'con su enlace'),
        ('#f87171', 'Para aplicar', str(ejemplos), 'ejemplos en R', 'Evaluar modelos', 'y pruebas A/B')]
-FALTA = (f'{faltan} temas por explicar', 'Hoy solo tienen el enlace', 'a su libro o paper')
+FALTA = (f'{faltan} temas por explicar', 'Hoy solo tienen el enlace', 'a su fuente')
 
 
 def t(x, y, s, c=TXT, f=14, b=False, medio=True):

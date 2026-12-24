@@ -25,6 +25,21 @@ Trae la teoría, ejemplos a mano, problemas resueltos y la PC2 paso a paso.
 
 [abrir](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html) · [descargar](https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/material-extra-clase-2.html): los libros junto a esta clase, con páginas y problemas resueltos.
 
+## Para ahondar
+
+Pruebas ligadas a esta clase que aquí todavía no se explican. Cada una lleva a una fuente gratuita, casi todas en inglés.
+
+<!-- ahondar -->
+
+| Prueba | Qué responde | Dónde estudiarla |
+|---|---|---|
+| **Mann-Kendall y pendiente de Sen** | ¿Los datos suben o bajan con el tiempo, y cuánto? | [guía de trend, p. 2 y 9](https://cran.r-project.org/web/packages/trend/vignettes/trend.pdf) · [ayuda de trend](https://search.r-project.org/CRAN/refmans/trend/html/mk.test.html) |
+| **Punto de cambio de Pettitt** | ¿En qué momento cambió la serie? | [guía de trend, p. 10](https://cran.r-project.org/web/packages/trend/vignettes/trend.pdf) |
+| **Densidad por núcleos** | ¿Qué forma tienen los datos, sin elegir una distribución? | [García-Portugués, cap. 2](https://bookdown.org/egarpor/NP-UC3M/kde-i.html) · [ayuda de R](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/density.html) |
+| **Prueba dip de Hartigan** | ¿Hay un solo pico o más de uno? | [ayuda de diptest](https://search.r-project.org/CRAN/refmans/diptest/html/dip.test.html) |
+
+<!-- /ahondar -->
+
 Qué temas del curso y cuáles extra tiene esta clase: [todos los temas](../../guia/temas.md#la-lista).
 
 [← 1. Datos categóricos](../01_datos-categoricos/README.md) · [Inicio](../../README.md) · [3. Pareadas y dos independientes →](../03_pareadas-y-dos-independientes/README.md)
