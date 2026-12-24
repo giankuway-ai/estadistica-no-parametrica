@@ -1,7 +1,7 @@
 """Mapa «del curso a todo lo que sigue» y sus tablas, desde el mismo temas.json de los KPIs.
 
 Uso: python3 scripts/temas.py (lee scripts/temas.json)
-Escribe assets/mapa-temas.svg y su versión de celular. Si hay "temas_en": "pagina.md", rellena ahí
+Escribe assets/mapa.svg y su versión de celular. Si hay "temas_en": "pagina.md", rellena ahí
 lo que esté entre <!-- temas --> y <!-- /temas -->.
 
 Campos que agrega a los de inventario.py (los del profesor solo necesitan "tema"):

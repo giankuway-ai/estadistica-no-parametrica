@@ -5,7 +5,7 @@
  ],
  "masculino": true,
  "carpeta": "assets",
- "mapa": "mapa-temas",
+ "mapa": "mapa",
  "titulo": "Del curso a todo lo que sigue",
  "paginas": {
   "README.md": "guia/temas.md",

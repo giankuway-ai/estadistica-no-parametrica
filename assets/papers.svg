@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1944" font-family="system-ui,sans-serif">
+<title>Línea de tiempo de 39 papers de 1904 a 2026 en tres grupos: las pruebas del curso, sin fórmula con la computadora, y datos de hoy</title>
+<rect width="1120" height="1944" rx="14" fill="#0d1117"/>
+<text x="28" y="42" fill="#e6edf3" font-size="26" text-anchor="start" font-weight="700">No paramétrica en papers, de 1904 a 2026</text>
+<text x="28" y="70" fill="#a3acb7" font-size="15" text-anchor="start">Tres grupos. En punteado, preprints: todavía sin revisión por pares conocida.</text>
+<text x="16" y="118" fill="#e6edf3" font-size="20" text-anchor="start" font-weight="700">Las pruebas del curso</text>
+<text x="1104" y="118" fill="#a3acb7" font-size="15" text-anchor="end">de dónde salen y qué se discute hoy</text>
+<text x="131" y="146" fill="#a3acb7" font-size="14.5" text-anchor="middle" font-weight="700">Hasta 1960</text>
+<text x="345.5" y="146" fill="#a3acb7" font-size="14.5" text-anchor="middle" font-weight="700">1961 a 2010</text>
+<text x="560" y="146" fill="#a3acb7" font-size="14.5" text-anchor="middle" font-weight="700">2011 a 2020</text>
+<text x="774.5" y="146" fill="#a3acb7" font-size="14.5" text-anchor="middle" font-weight="700">2021 a 2024</text>
+<text x="989" y="146" fill="#a3acb7" font-size="14.5" text-anchor="middle" font-weight="700">2025 y 2026</text>
+<rect x="16" y="158" width="1088" height="277" rx="14" fill="#161b22" stroke="#4ade80" stroke-opacity=".45"/>
+<text x="28" y="182" fill="#4ade80" font-size="17" text-anchor="start" font-weight="700">Comparar dos grupos</text>
+<text x="1092" y="182" fill="#a3acb7" font-size="14.5" text-anchor="end">signos, Wilcoxon y Mann-Whitney</text>
+<rect x="28.0" y="196" width="206" height="72" rx="10" fill="#0d1117" stroke="#4ade80" stroke-width="1.5"/>
+<text x="40" y="218" fill="#4ade80" font-size="14" text-anchor="start" font-weight="700">Wilcoxon, 1945</text>
+<text x="40" y="239" fill="#e6edf3" font-size="13.5" text-anchor="start">Cambiar los datos</text>
+<text x="40" y="256" fill="#e6edf3" font-size="13.5" text-anchor="start">por sus rangos</text>
+<rect x="28.0" y="275" width="206" height="72" rx="10" fill="#0d1117" stroke="#4ade80" stroke-width="1.5"/>
+<text x="40" y="297" fill="#4ade80" font-size="14" text-anchor="start" font-weight="700">Mann y Whitney, 1947</text>
+<text x="40" y="318" fill="#e6edf3" font-size="13.5" text-anchor="start">¿Un grupo tiende a</text>
+<text x="40" y="335" fill="#e6edf3" font-size="13.5" text-anchor="start">ser mayor que otro?</text>
+<rect x="242.5" y="196" width="206" height="72" rx="10" fill="#0d1117" stroke="#4ade80" stroke-width="1.5"/>
+<text x="254.5" y="218" fill="#4ade80" font-size="14" text-anchor="start" font-weight="700">Lepage, 1971</text>
+<text x="254.5" y="239" fill="#e6edf3" font-size="13.5" text-anchor="start">Posición y dispersión</text>
+<text x="254.5" y="256" fill="#e6edf3" font-size="13.5" text-anchor="start">en una sola prueba</text>
+<rect x="242.5" y="275" width="206" height="72" rx="10" fill="#0d1117" stroke="#4ade80" stroke-width="1.5"/>
+<text x="254.5" y="297" fill="#4ade80" font-size="14" text-anchor="start" font-weight="700">Brunner y Munzel, 2000</text>
+<text x="254.5" y="318" fill="#e6edf3" font-size="13.5" text-anchor="start">Comparar con varianzas</text>
+<text x="254.5" y="335" fill="#e6edf3" font-size="13.5" text-anchor="start">distintas</text>
+<rect x="242.5" y="354" width="206" height="72" rx="10" fill="#0d1117" stroke="#4ade80" stroke-width="1.5"/>
+<text x="254.5" y="376" fill="#4ade80" font-size="14" text-anchor="start" font-weight="700">Fay y Proschan, 2010</text>
+<text x="254.5" y="397" fill="#e6edf3" font-size="13.5" text-anchor="start">¿Mann-Whitney o t?</text>
+<text x="254.5" y="414" fill="#e6edf3" font-size="13.5" text-anchor="start">Qué supone cada una</text>
+<rect x="886.0" y="196" width="206" height="72" rx="10" fill="#0d1117" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="898" y="218" fill="#4ade80" font-size="14" text-anchor="start" font-weight="700">Grendar, 2025</text>
+<text x="898" y="239" fill="#e6edf3" font-size="13.5" text-anchor="start">Su H₀ real es AUC = 0.5,</text>
+<text x="898" y="256" fill="#e6edf3" font-size="13.5" text-anchor="start">no «todo igual»</text>
+<rect x="886.0" y="275" width="206" height="72" rx="10" fill="#0d1117" stroke="#4ade80" stroke-width="1.5"/>
+<text x="898" y="297" fill="#4ade80" font-size="14" text-anchor="start" font-weight="700">Urbano, 2026</text>
+<text x="898" y="318" fill="#e6edf3" font-size="13.5" text-anchor="start">No uses Wilcoxon solo</text>
+<text x="898" y="335" fill="#e6edf3" font-size="13.5" text-anchor="start">por falta de normalidad</text>
+<rect x="886.0" y="354" width="206" height="72" rx="10" fill="#0d1117" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="898" y="376" fill="#4ade80" font-size="14" text-anchor="start" font-weight="700">Lou, 2026</text>
+<text x="898" y="397" fill="#e6edf3" font-size="13.5" text-anchor="start">Ganar precisión con</text>
+<text x="898" y="414" fill="#e6edf3" font-size="13.5" text-anchor="start">datos previos</text>
+<rect x="16" y="447" width="1088" height="198" rx="14" fill="#161b22" stroke="#c084fc" stroke-opacity=".45"/>
+<text x="28" y="471" fill="#c084fc" font-size="17" text-anchor="start" font-weight="700">Comparar tres o más</text>
+<text x="1092" y="471" fill="#a3acb7" font-size="14.5" text-anchor="end">Friedman, Kruskal-Wallis y qué grupos difieren</text>
+<rect x="28.0" y="485" width="206" height="72" rx="10" fill="#0d1117" stroke="#c084fc" stroke-width="1.5"/>
+<text x="40" y="507" fill="#c084fc" font-size="14" text-anchor="start" font-weight="700">Friedman, 1937</text>
+<text x="40" y="528" fill="#e6edf3" font-size="13.5" text-anchor="start">Rangos dentro de</text>
+<text x="40" y="545" fill="#e6edf3" font-size="13.5" text-anchor="start">cada bloque</text>
+<rect x="28.0" y="564" width="206" height="72" rx="10" fill="#0d1117" stroke="#c084fc" stroke-width="1.5"/>
+<text x="40" y="586" fill="#c084fc" font-size="14" text-anchor="start" font-weight="700">Kruskal y Wallis, 1952</text>
+<text x="40" y="607" fill="#e6edf3" font-size="13.5" text-anchor="start">Rangos con tres o</text>
+<text x="40" y="624" fill="#e6edf3" font-size="13.5" text-anchor="start">más grupos</text>
+<rect x="242.5" y="485" width="206" height="72" rx="10" fill="#0d1117" stroke="#c084fc" stroke-width="1.5"/>
+<text x="254.5" y="507" fill="#c084fc" font-size="14" text-anchor="start" font-weight="700">Benjamini, 1995</text>
+<text x="254.5" y="528" fill="#e6edf3" font-size="13.5" text-anchor="start">Controlar los falsos</text>
+<text x="254.5" y="545" fill="#e6edf3" font-size="13.5" text-anchor="start">descubrimientos</text>
+<rect x="242.5" y="564" width="206" height="72" rx="10" fill="#0d1117" stroke="#c084fc" stroke-width="1.5"/>
+<text x="254.5" y="586" fill="#c084fc" font-size="14" text-anchor="start" font-weight="700">Demšar, 2006</text>
+<text x="254.5" y="607" fill="#e6edf3" font-size="13.5" text-anchor="start">Comparar algoritmos</text>
+<text x="254.5" y="624" fill="#e6edf3" font-size="13.5" text-anchor="start">con Friedman</text>
+<rect x="457.0" y="485" width="206" height="72" rx="10" fill="#0d1117" stroke="#c084fc" stroke-width="1.5"/>
+<text x="469" y="507" fill="#c084fc" font-size="14" text-anchor="start" font-weight="700">Benavoli, 2015</text>
+<text x="469" y="528" fill="#e6edf3" font-size="13.5" text-anchor="start">Cuidado: A contra B</text>
+<text x="469" y="545" fill="#e6edf3" font-size="13.5" text-anchor="start">depende de los demás</text>
+<rect x="16" y="657" width="1088" height="198" rx="14" fill="#161b22" stroke="#22d3ee" stroke-opacity=".45"/>
+<text x="28" y="681" fill="#22d3ee" font-size="17" text-anchor="start" font-weight="700">Medir una relación</text>
+<text x="1092" y="681" fill="#a3acb7" font-size="14.5" text-anchor="end">de Spearman a los coeficientes nuevos</text>
+<rect x="28.0" y="695" width="206" height="72" rx="10" fill="#0d1117" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="40" y="717" fill="#22d3ee" font-size="14" text-anchor="start" font-weight="700">Spearman, 1904</text>
+<text x="40" y="738" fill="#e6edf3" font-size="13.5" text-anchor="start">Correlación entre</text>
+<text x="40" y="755" fill="#e6edf3" font-size="13.5" text-anchor="start">rangos</text>
+<rect x="28.0" y="774" width="206" height="72" rx="10" fill="#0d1117" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="40" y="796" fill="#22d3ee" font-size="14" text-anchor="start" font-weight="700">Kendall, 1938</text>
+<text x="40" y="817" fill="#e6edf3" font-size="13.5" text-anchor="start">Contar pares que van</text>
+<text x="40" y="834" fill="#e6edf3" font-size="13.5" text-anchor="start">en el mismo sentido</text>
+<rect x="242.5" y="695" width="206" height="72" rx="10" fill="#0d1117" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="254.5" y="717" fill="#22d3ee" font-size="14" text-anchor="start" font-weight="700">Székely, 2007</text>
+<text x="254.5" y="738" fill="#e6edf3" font-size="13.5" text-anchor="start">Detecta relaciones</text>
+<text x="254.5" y="755" fill="#e6edf3" font-size="13.5" text-anchor="start">que no son rectas</text>
+<rect x="457.0" y="695" width="206" height="72" rx="10" fill="#0d1117" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="469" y="717" fill="#22d3ee" font-size="14" text-anchor="start" font-weight="700">Chatterjee, 2020</text>
+<text x="469" y="738" fill="#e6edf3" font-size="13.5" text-anchor="start">¿Y es función de X?</text>
+<text x="469" y="755" fill="#e6edf3" font-size="13.5" text-anchor="start">Un coeficiente simple</text>
+<rect x="671.5" y="695" width="206" height="72" rx="10" fill="#0d1117" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="683.5" y="717" fill="#22d3ee" font-size="14" text-anchor="start" font-weight="700">Shi, 2021</text>
+<text x="683.5" y="738" fill="#e6edf3" font-size="13.5" text-anchor="start">Crítica: detecta poco</text>
+<text x="683.5" y="755" fill="#e6edf3" font-size="13.5" text-anchor="start">si la relación es débil</text>
+<rect x="886.0" y="695" width="206" height="72" rx="10" fill="#0d1117" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="898" y="717" fill="#22d3ee" font-size="14" text-anchor="start" font-weight="700">Azadkia, 2025</text>
+<text x="898" y="738" fill="#e6edf3" font-size="13.5" text-anchor="start">Corregir el sesgo con</text>
+<text x="898" y="755" fill="#e6edf3" font-size="13.5" text-anchor="start">varias variables</text>
+<text x="16" y="903" fill="#e6edf3" font-size="20" text-anchor="start" font-weight="700">Sin fórmula, con la computadora</text>
+<text x="1104" y="903" fill="#a3acb7" font-size="15" text-anchor="end">remuestrear y predecir</text>
+<text x="131" y="931" fill="#a3acb7" font-size="14.5" text-anchor="middle" font-weight="700">Hasta 1960</text>
+<text x="345.5" y="931" fill="#a3acb7" font-size="14.5" text-anchor="middle" font-weight="700">1961 a 2010</text>
+<text x="560" y="931" fill="#a3acb7" font-size="14.5" text-anchor="middle" font-weight="700">2011 a 2020</text>
+<text x="774.5" y="931" fill="#a3acb7" font-size="14.5" text-anchor="middle" font-weight="700">2021 a 2024</text>
+<text x="989" y="931" fill="#a3acb7" font-size="14.5" text-anchor="middle" font-weight="700">2025 y 2026</text>
+<rect x="16" y="943" width="1088" height="198" rx="14" fill="#161b22" stroke="#facc15" stroke-opacity=".45"/>
+<text x="28" y="967" fill="#facc15" font-size="17" text-anchor="start" font-weight="700">Permutar y remuestrear</text>
+<text x="1092" y="967" fill="#a3acb7" font-size="14.5" text-anchor="end">repartir al azar en vez de usar una tabla</text>
+<rect x="28.0" y="981" width="206" height="72" rx="10" fill="#0d1117" stroke="#facc15" stroke-width="1.5"/>
+<text x="40" y="1003" fill="#facc15" font-size="14" text-anchor="start" font-weight="700">Pitman, 1937</text>
+<text x="40" y="1024" fill="#e6edf3" font-size="13.5" text-anchor="start">Pruebas válidas para</text>
+<text x="40" y="1041" fill="#e6edf3" font-size="13.5" text-anchor="start">cualquier población</text>
+<rect x="242.5" y="981" width="206" height="72" rx="10" fill="#0d1117" stroke="#facc15" stroke-width="1.5"/>
+<text x="254.5" y="1003" fill="#facc15" font-size="14" text-anchor="start" font-weight="700">Efron, 1979</text>
+<text x="254.5" y="1024" fill="#e6edf3" font-size="13.5" text-anchor="start">Bootstrap: tomar</text>
+<text x="254.5" y="1041" fill="#e6edf3" font-size="13.5" text-anchor="start">muestras de la muestra</text>
+<rect x="242.5" y="1060" width="206" height="72" rx="10" fill="#0d1117" stroke="#facc15" stroke-width="1.5"/>
+<text x="254.5" y="1082" fill="#facc15" font-size="14" text-anchor="start" font-weight="700">Phipson y Smyth, 2010</text>
+<text x="254.5" y="1103" fill="#e6edf3" font-size="13.5" text-anchor="start">El p-valor por azar</text>
+<text x="254.5" y="1120" fill="#e6edf3" font-size="13.5" text-anchor="start">nunca es cero</text>
+<rect x="457.0" y="981" width="206" height="72" rx="10" fill="#0d1117" stroke="#facc15" stroke-width="1.5"/>
+<text x="469" y="1003" fill="#facc15" font-size="14" text-anchor="start" font-weight="700">Chung y Romano, 2013</text>
+<text x="469" y="1024" fill="#e6edf3" font-size="13.5" text-anchor="start">Que funcione también</text>
+<text x="469" y="1041" fill="#e6edf3" font-size="13.5" text-anchor="start">con varianzas distintas</text>
+<rect x="886.0" y="981" width="206" height="72" rx="10" fill="#0d1117" stroke="#facc15" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="898" y="1003" fill="#facc15" font-size="14" text-anchor="start" font-weight="700">Domingo-Enrich, 2025</text>
+<text x="898" y="1024" fill="#e6edf3" font-size="13.5" text-anchor="start">Permutar por grupos:</text>
+<text x="898" y="1041" fill="#e6edf3" font-size="13.5" text-anchor="start">casi igual, más rápido</text>
+<rect x="16" y="1153" width="1088" height="198" rx="14" fill="#161b22" stroke="#fb923c" stroke-opacity=".45"/>
+<text x="28" y="1177" fill="#fb923c" font-size="17" text-anchor="start" font-weight="700">Predecir con margen</text>
+<text x="1092" y="1177" fill="#a3acb7" font-size="14.5" text-anchor="end">intervalos conformales, sin suponer normalidad</text>
+<rect x="457.0" y="1191" width="206" height="72" rx="10" fill="#0d1117" stroke="#fb923c" stroke-width="1.5"/>
+<text x="469" y="1213" fill="#fb923c" font-size="14" text-anchor="start" font-weight="700">Lei, 2018</text>
+<text x="469" y="1234" fill="#e6edf3" font-size="13.5" text-anchor="start">Bandas válidas para</text>
+<text x="469" y="1251" fill="#e6edf3" font-size="13.5" text-anchor="start">cualquier regresión</text>
+<rect x="457.0" y="1270" width="206" height="72" rx="10" fill="#0d1117" stroke="#fb923c" stroke-width="1.5"/>
+<text x="469" y="1292" fill="#fb923c" font-size="14" text-anchor="start" font-weight="700">Romano, 2019</text>
+<text x="469" y="1313" fill="#e6edf3" font-size="13.5" text-anchor="start">Margen que cambia</text>
+<text x="469" y="1330" fill="#e6edf3" font-size="13.5" text-anchor="start">según el caso</text>
+<rect x="671.5" y="1191" width="206" height="72" rx="10" fill="#0d1117" stroke="#fb923c" stroke-width="1.5"/>
+<text x="683.5" y="1213" fill="#fb923c" font-size="14" text-anchor="start" font-weight="700">Angelopoulos, 2021</text>
+<text x="683.5" y="1234" fill="#e6edf3" font-size="13.5" text-anchor="start">La introducción</text>
+<text x="683.5" y="1251" fill="#e6edf3" font-size="13.5" text-anchor="start">paso a paso</text>
+<rect x="671.5" y="1270" width="206" height="72" rx="10" fill="#0d1117" stroke="#fb923c" stroke-width="1.5"/>
+<text x="683.5" y="1292" fill="#fb923c" font-size="14" text-anchor="start" font-weight="700">Barber, 2023</text>
+<text x="683.5" y="1313" fill="#e6edf3" font-size="13.5" text-anchor="start">¿Y si los datos</text>
+<text x="683.5" y="1330" fill="#e6edf3" font-size="13.5" text-anchor="start">cambian con el tiempo?</text>
+<rect x="886.0" y="1191" width="206" height="72" rx="10" fill="#0d1117" stroke="#fb923c" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="898" y="1213" fill="#fb923c" font-size="14" text-anchor="start" font-weight="700">Rubin-Toles, 2025</text>
+<text x="898" y="1234" fill="#e6edf3" font-size="13.5" text-anchor="start">Filtrar errores de un</text>
+<text x="898" y="1251" fill="#e6edf3" font-size="13.5" text-anchor="start">modelo de lenguaje</text>
+<text x="16" y="1399" fill="#e6edf3" font-size="20" text-anchor="start" font-weight="700">Datos de hoy</text>
+<text x="1104" y="1399" fill="#a3acb7" font-size="15" text-anchor="end">muchas variables, y resultados que llegan de a pocos</text>
+<text x="131" y="1427" fill="#a3acb7" font-size="14.5" text-anchor="middle" font-weight="700">Hasta 1960</text>
+<text x="345.5" y="1427" fill="#a3acb7" font-size="14.5" text-anchor="middle" font-weight="700">1961 a 2010</text>
+<text x="560" y="1427" fill="#a3acb7" font-size="14.5" text-anchor="middle" font-weight="700">2011 a 2020</text>
+<text x="774.5" y="1427" fill="#a3acb7" font-size="14.5" text-anchor="middle" font-weight="700">2021 a 2024</text>
+<text x="989" y="1427" fill="#a3acb7" font-size="14.5" text-anchor="middle" font-weight="700">2025 y 2026</text>
+<rect x="16" y="1439" width="1088" height="198" rx="14" fill="#161b22" stroke="#f472b6" stroke-opacity=".45"/>
+<text x="28" y="1463" fill="#f472b6" font-size="17" text-anchor="start" font-weight="700">Muchas variables a la vez</text>
+<text x="1092" y="1463" fill="#a3acb7" font-size="14.5" text-anchor="end">¿dos conjuntos vienen de la misma población?</text>
+<rect x="242.5" y="1477" width="206" height="72" rx="10" fill="#0d1117" stroke="#f472b6" stroke-width="1.5"/>
+<text x="254.5" y="1499" fill="#f472b6" font-size="14" text-anchor="start" font-weight="700">Friedman y Rafsky, 1979</text>
+<text x="254.5" y="1520" fill="#e6edf3" font-size="13.5" text-anchor="start">Rachas y KS con</text>
+<text x="254.5" y="1537" fill="#e6edf3" font-size="13.5" text-anchor="start">varias variables</text>
+<rect x="457.0" y="1477" width="206" height="72" rx="10" fill="#0d1117" stroke="#f472b6" stroke-width="1.5"/>
+<text x="469" y="1499" fill="#f472b6" font-size="14" text-anchor="start" font-weight="700">Gretton, 2012</text>
+<text x="469" y="1520" fill="#e6edf3" font-size="13.5" text-anchor="start">MMD: comparar todo</text>
+<text x="469" y="1537" fill="#e6edf3" font-size="13.5" text-anchor="start">el conjunto</text>
+<rect x="457.0" y="1556" width="206" height="72" rx="10" fill="#0d1117" stroke="#f472b6" stroke-width="1.5"/>
+<text x="469" y="1578" fill="#f472b6" font-size="14" text-anchor="start" font-weight="700">Lopez-Paz, 2016</text>
+<text x="469" y="1599" fill="#e6edf3" font-size="13.5" text-anchor="start">Si un modelo los</text>
+<text x="469" y="1616" fill="#e6edf3" font-size="13.5" text-anchor="start">distingue, son distintos</text>
+<rect x="671.5" y="1477" width="206" height="72" rx="10" fill="#0d1117" stroke="#f472b6" stroke-width="1.5"/>
+<text x="683.5" y="1499" fill="#f472b6" font-size="14" text-anchor="start" font-weight="700">Deb y Sen, 2021</text>
+<text x="683.5" y="1520" fill="#e6edf3" font-size="13.5" text-anchor="start">Rangos con varias</text>
+<text x="683.5" y="1537" fill="#e6edf3" font-size="13.5" text-anchor="start">variables</text>
+<rect x="671.5" y="1556" width="206" height="72" rx="10" fill="#0d1117" stroke="#f472b6" stroke-width="1.5"/>
+<text x="683.5" y="1578" fill="#f472b6" font-size="14" text-anchor="start" font-weight="700">Schrab, 2023</text>
+<text x="683.5" y="1599" fill="#e6edf3" font-size="13.5" text-anchor="start">MMD sin tener que</text>
+<text x="683.5" y="1616" fill="#e6edf3" font-size="13.5" text-anchor="start">elegir el ajuste</text>
+<rect x="16" y="1649" width="1088" height="277" rx="14" fill="#161b22" stroke="#f87171" stroke-opacity=".45"/>
+<text x="28" y="1673" fill="#f87171" font-size="17" text-anchor="start" font-weight="700">Mirar antes de terminar</text>
+<text x="1092" y="1673" fill="#a3acb7" font-size="14.5" text-anchor="end">pruebas A/B que se revisan cada día</text>
+<rect x="242.5" y="1687" width="206" height="72" rx="10" fill="#0d1117" stroke="#f87171" stroke-width="1.5"/>
+<text x="254.5" y="1709" fill="#f87171" font-size="14" text-anchor="start" font-weight="700">Darling y Robbins, 1967</text>
+<text x="254.5" y="1730" fill="#e6edf3" font-size="13.5" text-anchor="start">Intervalos válidos en</text>
+<text x="254.5" y="1747" fill="#e6edf3" font-size="13.5" text-anchor="start">todo momento</text>
+<rect x="671.5" y="1687" width="206" height="72" rx="10" fill="#0d1117" stroke="#f87171" stroke-width="1.5"/>
+<text x="683.5" y="1709" fill="#f87171" font-size="14" text-anchor="start" font-weight="700">Johari, 2022</text>
+<text x="683.5" y="1730" fill="#e6edf3" font-size="13.5" text-anchor="start">p-valores que se pueden</text>
+<text x="683.5" y="1747" fill="#e6edf3" font-size="13.5" text-anchor="start">mirar cada día</text>
+<rect x="671.5" y="1766" width="206" height="72" rx="10" fill="#0d1117" stroke="#f87171" stroke-width="1.5"/>
+<text x="683.5" y="1788" fill="#f87171" font-size="14" text-anchor="start" font-weight="700">Howard y Ramdas, 2022</text>
+<text x="683.5" y="1809" fill="#e6edf3" font-size="13.5" text-anchor="start">Lo mismo para medianas</text>
+<text x="683.5" y="1826" fill="#e6edf3" font-size="13.5" text-anchor="start">y cuantiles</text>
+<rect x="671.5" y="1845" width="206" height="72" rx="10" fill="#0d1117" stroke="#f87171" stroke-width="1.5"/>
+<text x="683.5" y="1867" fill="#f87171" font-size="14" text-anchor="start" font-weight="700">Shekhar y Ramdas, 2024</text>
+<text x="683.5" y="1888" fill="#e6edf3" font-size="13.5" text-anchor="start">Probar es apostar</text>
+<text x="683.5" y="1905" fill="#e6edf3" font-size="13.5" text-anchor="start">contra H₀</text>
+<rect x="886.0" y="1687" width="206" height="72" rx="10" fill="#0d1117" stroke="#f87171" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="898" y="1709" fill="#f87171" font-size="14" text-anchor="start" font-weight="700">Hsu, 2025</text>
+<text x="898" y="1730" fill="#e6edf3" font-size="13.5" text-anchor="start">Elegir de qué fuente</text>
+<text x="898" y="1747" fill="#e6edf3" font-size="13.5" text-anchor="start">pedir más datos</text>
+</svg>

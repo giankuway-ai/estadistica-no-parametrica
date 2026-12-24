@@ -1,10 +1,231 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 2234" font-family="system-ui,sans-serif">
-<title>Del curso a los modelos y al A/B testing: dieciséis temas en tres niveles</title>
-<style>@keyframes n1{0%,4%{opacity:.22}11%,95%{opacity:1}100%{opacity:.22}}@keyframes n2{0%,21%{opacity:.22}28%,95%{opacity:1}100%{opacity:.22}}@keyframes n3{0%,38%{opacity:.22}45%,95%{opacity:1}100%{opacity:.22}}@media (prefers-reduced-motion:no-preference){.n1{animation:n1 12s ease-in-out infinite}.n2{animation:n2 12s ease-in-out infinite}.n3{animation:n3 12s ease-in-out infinite}}</style>
-<rect width="440" height="2234" rx="14" fill="#0d1117"/>
-<text x="20" y="40" fill="#e6edf3" font-size="22" font-weight="700">¿Hasta dónde se puede llegar?</text>
-<g class="n0"><circle cx="26" cy="61" r="5.5" fill="#e6edf3"/><text x="38" y="66" fill="#a3acb7" font-size="14">resuelto con código en R</text><text x="20" y="100" fill="#e6edf3" font-size="15.5" font-weight="700">El curso</text><rect x="20" y="112" width="196" height="36" rx="9" fill="#e6edf3" fill-opacity=".12" stroke="#e6edf3" stroke-width="1.5"/><text x="118" y="135.5" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="middle">1. Categóricos</text><rect x="224" y="112" width="196" height="36" rx="9" fill="#e6edf3" fill-opacity=".12" stroke="#e6edf3" stroke-width="1.5"/><text x="322" y="135.5" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="middle">2. Una muestra</text><rect x="20" y="156" width="196" height="36" rx="9" fill="#e6edf3" fill-opacity=".12" stroke="#e6edf3" stroke-width="1.5"/><text x="118" y="179.5" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="middle">3. Dos muestras</text><rect x="224" y="156" width="196" height="36" rx="9" fill="#e6edf3" fill-opacity=".12" stroke="#e6edf3" stroke-width="1.5"/><text x="322" y="179.5" fill="#e6edf3" font-size="15" font-weight="600" text-anchor="middle">4. Tres o más grupos</text></g>
-<g class="n1"><path d="M220.0,206V230M215.0,224L220.0,230L225.0,224" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/><text x="20" y="256" fill="#22d3ee" font-size="15.5" font-weight="700">Nivel 1 · Se abre desde el curso</text><rect x="20" y="270" width="400" height="102" rx="11" fill="#161b22" stroke="#22d3ee" stroke-opacity=".55" stroke-width="1.5"/><text x="33" y="296" fill="#e6edf3" font-size="18" font-weight="700">AUC y KS de un modelo</text><circle cx="404" cy="355" r="5.5" fill="#e6edf3"/><text x="33" y="317" fill="#a3acb7" font-size="14.5">¿Ordena bien los casos? El AUC es Mann-Whitney</text><text x="33" y="338" fill="#22d3ee" font-size="15" font-weight="600">Ejemplo M1</text><text x="33" y="359" fill="#a3acb7" font-size="14">Viene de: clase 3</text><rect x="20" y="384" width="400" height="102" rx="11" fill="#161b22" stroke="#22d3ee" stroke-opacity=".55" stroke-width="1.5"/><text x="33" y="410" fill="#e6edf3" font-size="18" font-weight="700">Permutar y remuestrear</text><circle cx="404" cy="469" r="5.5" fill="#e6edf3"/><text x="33" y="431" fill="#a3acb7" font-size="14.5">Prueba e intervalo para casi cualquier métrica</text><text x="33" y="452" fill="#22d3ee" font-size="15" font-weight="600">Ejemplos A2 y A3</text><text x="33" y="473" fill="#a3acb7" font-size="14">Viene de: clase 3</text><rect x="20" y="498" width="400" height="102" rx="11" fill="#161b22" stroke="#22d3ee" stroke-opacity=".55" stroke-width="1.5"/><text x="33" y="524" fill="#e6edf3" font-size="18" font-weight="700">Mann-Whitney en A/B</text><circle cx="404" cy="583" r="5.5" fill="#e6edf3"/><text x="33" y="545" fill="#a3acb7" font-size="14.5">No compara promedios: ¿cuándo usarla?</text><text x="33" y="566" fill="#22d3ee" font-size="15" font-weight="600">Ejemplo A1</text><text x="33" y="587" fill="#a3acb7" font-size="14">Viene de: clase 3</text><rect x="20" y="612" width="400" height="102" rx="11" fill="#161b22" stroke="#22d3ee" stroke-opacity=".55" stroke-width="1.5"/><text x="33" y="638" fill="#e6edf3" font-size="18" font-weight="700">Comparar modelos</text><circle cx="404" cy="697" r="5.5" fill="#e6edf3"/><text x="33" y="659" fill="#a3acb7" font-size="14.5">¿Cuál acierta más? McNemar, Wilcoxon y Friedman</text><text x="33" y="680" fill="#22d3ee" font-size="15" font-weight="600">Ejemplos M2, M3 y M4</text><text x="33" y="701" fill="#a3acb7" font-size="14">Viene de: clases 1, 3 y 4</text></g>
-<g class="n2"><path d="M220.0,726V750M215.0,744L220.0,750L225.0,744" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round"/><text x="20" y="776" fill="#4ade80" font-size="15.5" font-weight="700">Nivel 2 · En la práctica</text><rect x="20" y="790" width="400" height="102" rx="11" fill="#161b22" stroke="#4ade80" stroke-opacity=".55" stroke-width="1.5"/><text x="33" y="816" fill="#e6edf3" font-size="18" font-weight="700">Vigilar los datos</text><circle cx="404" cy="875" r="5.5" fill="#e6edf3"/><text x="33" y="837" fill="#a3acb7" font-size="14.5">¿Los datos de hoy son como los de entrenamiento?</text><text x="33" y="858" fill="#4ade80" font-size="15" font-weight="600">Ejemplo M6</text><text x="33" y="879" fill="#a3acb7" font-size="14">Viene de: AUC y KS</text><rect x="20" y="904" width="400" height="102" rx="11" fill="#161b22" stroke="#4ade80" stroke-opacity=".55" stroke-width="1.5"/><text x="33" y="930" fill="#e6edf3" font-size="18" font-weight="700">Qué variables pesan</text><circle cx="404" cy="989" r="5.5" fill="#e6edf3"/><text x="33" y="951" fill="#a3acb7" font-size="14.5">¿Cuánto empeora el modelo si desordeno un dato?</text><text x="33" y="972" fill="#4ade80" font-size="15" font-weight="600">Ejemplo M5</text><text x="33" y="993" fill="#a3acb7" font-size="14">Viene de: AUC y permutar</text><rect x="20" y="1018" width="400" height="102" rx="11" fill="#161b22" stroke="#4ade80" stroke-opacity=".55" stroke-width="1.5"/><text x="33" y="1044" fill="#e6edf3" font-size="18" font-weight="700">Intervalos conformales</text><circle cx="404" cy="1103" r="5.5" fill="#e6edf3"/><text x="33" y="1065" fill="#a3acb7" font-size="14.5">Predecir con margen, sin suponer normalidad</text><text x="33" y="1086" fill="#4ade80" font-size="15" font-weight="600">Ejemplo M7</text><text x="33" y="1107" fill="#a3acb7" font-size="14">Viene de: rangos y permutar</text><rect x="20" y="1132" width="400" height="102" rx="11" fill="#161b22" stroke="#4ade80" stroke-opacity=".55" stroke-width="1.5"/><text x="33" y="1158" fill="#e6edf3" font-size="18" font-weight="700">Errores típicos en A/B</text><circle cx="404" cy="1217" r="5.5" fill="#e6edf3"/><text x="33" y="1179" fill="#a3acb7" font-size="14.5">Mirar antes de tiempo y contar sesiones de más</text><text x="33" y="1200" fill="#4ade80" font-size="15" font-weight="600">Ejemplos A4 y A5</text><text x="33" y="1221" fill="#a3acb7" font-size="14">Viene de: permutar y A1</text></g>
-<g class="n3"><path d="M220.0,1246V1270M215.0,1264L220.0,1270L225.0,1264" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round"/><text x="20" y="1296" fill="#c084fc" font-size="15.5" font-weight="700">Nivel 3 · Ramas: elige según tu interés</text><rect x="20" y="1310" width="400" height="102" rx="11" fill="#161b22" stroke="#c084fc" stroke-opacity=".55" stroke-width="1.5"/><text x="33" y="1336" fill="#e6edf3" font-size="18" font-weight="700">Muchas variables</text><text x="33" y="1357" fill="#a3acb7" font-size="14.5">¿Cambió todo el conjunto, no cada columna? (MMD)</text><text x="33" y="1378" fill="#c084fc" font-size="15" font-weight="600">Gretton (2012), p. 723</text><text x="33" y="1399" fill="#a3acb7" font-size="14">Viene de: vigilar los datos</text><rect x="20" y="1424" width="400" height="102" rx="11" fill="#161b22" stroke="#c084fc" stroke-opacity=".55" stroke-width="1.5"/><text x="33" y="1450" fill="#e6edf3" font-size="18" font-weight="700">Curvas sin fórmula</text><text x="33" y="1471" fill="#a3acb7" font-size="14.5">La relación no es recta: ¿qué forma tiene?</text><text x="33" y="1492" fill="#c084fc" font-size="15" font-weight="600">Guía del paquete np</text><text x="33" y="1513" fill="#a3acb7" font-size="14">Viene de: Spearman</text><rect x="20" y="1538" width="400" height="102" rx="11" fill="#161b22" stroke="#c084fc" stroke-opacity=".55" stroke-width="1.5"/><text x="33" y="1564" fill="#e6edf3" font-size="18" font-weight="700">Supervivencia</text><text x="33" y="1585" fill="#a3acb7" font-size="14.5">¿Cuánto tarda en ocurrir algo? Datos censurados</text><text x="33" y="1606" fill="#c084fc" font-size="15" font-weight="600">Therneau, cap. 2, p. 10</text><text x="33" y="1627" fill="#a3acb7" font-size="14">Viene de: Mantel-Haenszel</text><rect x="20" y="1652" width="400" height="102" rx="11" fill="#161b22" stroke="#c084fc" stroke-opacity=".55" stroke-width="1.5"/><text x="33" y="1678" fill="#e6edf3" font-size="18" font-weight="700">Pruebas secuenciales</text><text x="33" y="1699" fill="#a3acb7" font-size="14.5">Mirar cuando quieras sin inflar el error</text><text x="33" y="1720" fill="#c084fc" font-size="15" font-weight="600">Johari (2015), p. 1</text><text x="33" y="1741" fill="#a3acb7" font-size="14">Viene de: errores típicos en A/B</text><rect x="20" y="1766" width="400" height="102" rx="11" fill="#161b22" stroke="#c084fc" stroke-opacity=".55" stroke-width="1.5"/><text x="33" y="1792" fill="#e6edf3" font-size="18" font-weight="700">Muchas pruebas a la vez</text><text x="33" y="1813" fill="#a3acb7" font-size="14.5">Controlar los falsos descubrimientos</text><text x="33" y="1834" fill="#c084fc" font-size="15" font-weight="600">Benjamini (1995), p. 293</text><text x="33" y="1855" fill="#a3acb7" font-size="14">Viene de: Holm y Bonferroni</text><rect x="20" y="1880" width="400" height="102" rx="11" fill="#161b22" stroke="#c084fc" stroke-opacity=".55" stroke-width="1.5"/><text x="33" y="1906" fill="#e6edf3" font-size="18" font-weight="700">Efecto en cuantiles</text><text x="33" y="1927" fill="#a3acb7" font-size="14.5">¿Mejoró el usuario típico o solo los de arriba?</text><text x="33" y="1948" fill="#c084fc" font-size="15" font-weight="600">Deng (2018), p. 5</text><text x="33" y="1969" fill="#a3acb7" font-size="14">Viene de: prueba de la mediana</text><rect x="20" y="1994" width="400" height="102" rx="11" fill="#161b22" stroke="#c084fc" stroke-opacity=".55" stroke-width="1.5"/><text x="33" y="2020" fill="#e6edf3" font-size="18" font-weight="700">A/B por estratos</text><text x="33" y="2041" fill="#a3acb7" font-size="14.5">Comparar dentro de cada segmento y combinar</text><text x="33" y="2062" fill="#c084fc" font-size="15" font-weight="600">Guía de coin, p. 6</text><text x="33" y="2083" fill="#a3acb7" font-size="14">Viene de: Mantel-Haenszel</text><rect x="20" y="2108" width="400" height="102" rx="11" fill="#161b22" stroke="#c084fc" stroke-opacity=".55" stroke-width="1.5"/><text x="33" y="2134" fill="#e6edf3" font-size="18" font-weight="700">CUPED</text><text x="33" y="2155" fill="#a3acb7" font-size="14.5">Usar datos previos para ganar precisión</text><text x="33" y="2176" fill="#c084fc" font-size="15" font-weight="600">Deng (2013), p. 3</text><text x="33" y="2197" fill="#a3acb7" font-size="14">Viene de: correlación</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 2896" font-family="system-ui,sans-serif">
+<title>38 temas vistos en el curso y 29 para seguir: Datos categóricos, Contar los casos posibles, En el sílabo, sin script; Una muestra, Distribuciones exactas, Cuántos datos y cuánto, En el sílabo, sin script; Pareadas y dos independientes, Exacta y tamaño del cambio, En el sílabo, sin script; Varias muestras, ¿Cuáles difieren?; Evaluar modelos, Evaluar y comparar, ¿Cambiaron los datos?, Predecir sin fórmula, Tiempo hasta que pasa algo; Pruebas A/B, Comparar dos versiones, Que el experimento no falle, Más precisión, mismos datos</title>
+<rect width="440" height="2896" rx="14" fill="#0d1117"/>
+<text x="20" y="38" fill="#e6edf3" font-size="21" text-anchor="start" font-weight="700">Del curso a todo lo que sigue</text>
+<text x="20" y="62" fill="#a3acb7" font-size="15" text-anchor="start">38 temas del profesor y 29 para seguir</text>
+<rect x="17" y="77" width="36" height="24" rx="6" fill="#e6edf3"/><text x="35" y="94" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">2a</text><text x="58" y="94" fill="#a3acb7" font-size="14" text-anchor="start">lo enseña el profesor</text><circle cx="29" cy="117" r="8" fill="#a3acb7"/><text x="45" y="122" fill="#a3acb7" font-size="14" text-anchor="start">extra, para leer aquí</text><circle cx="29" cy="145" r="8" fill="#0d1117" stroke="#a3acb7" stroke-width="2"/><text x="45" y="150" fill="#a3acb7" font-size="14" text-anchor="start">extra, con enlace a su fuente</text><text x="20" y="178" fill="#a3acb7" font-size="14" text-anchor="start"><tspan fill="#e6edf3" font-weight="700">← 2a</tspan>  sale de ese tema</text>
+<rect x="8" y="200" width="424" height="456" rx="14" fill="#161b22" stroke="#22d3ee" stroke-opacity=".45"/>
+<text x="22" y="226" fill="#22d3ee" font-size="18" text-anchor="start" font-weight="700">1. Datos categóricos</text>
+<text x="22" y="254" fill="#22d3ee" font-size="14" text-anchor="start" font-weight="700">Del profesor</text>
+<path d="M36,284V468" stroke="#22d3ee" stroke-width="4" opacity="1"/>
+<path d="M236,284V422" stroke="#22d3ee" stroke-width="4" opacity="1"/>
+<rect x="18" y="272" width="36" height="24" rx="6" fill="#22d3ee"/><text x="36" y="289" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">1a</text>
+<text x="63" y="289" fill="#e6edf3" font-size="14.5" text-anchor="start">Binomial</text>
+<rect x="18" y="318" width="36" height="24" rx="6" fill="#22d3ee"/><text x="36" y="335" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">1b</text>
+<text x="63" y="326.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Bondad de</text>
+<text x="63" y="343.5" fill="#e6edf3" font-size="14.5" text-anchor="start">ajuste (χ²)</text>
+<rect x="18" y="364" width="36" height="24" rx="6" fill="#22d3ee"/><text x="36" y="381" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">1c</text>
+<text x="63" y="381" fill="#e6edf3" font-size="14.5" text-anchor="start">McNemar</text>
+<rect x="18" y="410" width="36" height="24" rx="6" fill="#22d3ee"/><text x="36" y="427" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">1d</text>
+<text x="63" y="418.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Stuart-</text>
+<text x="63" y="435.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Maxwell</text>
+<rect x="18" y="456" width="36" height="24" rx="6" fill="#22d3ee"/><text x="36" y="473" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">1e</text>
+<text x="63" y="464.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Homogeneidad,</text>
+<text x="63" y="481.5" fill="#e6edf3" font-size="14.5" text-anchor="start">independencia</text>
+<rect x="218" y="272" width="36" height="24" rx="6" fill="#22d3ee"/><text x="236" y="289" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">1f</text>
+<text x="263" y="289" fill="#e6edf3" font-size="14.5" text-anchor="start">Fisher</text>
+<rect x="218" y="318" width="36" height="24" rx="6" fill="#22d3ee"/><text x="236" y="335" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">1g</text>
+<text x="263" y="326.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Mantel-</text>
+<text x="263" y="343.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Haenszel</text>
+<rect x="218" y="364" width="36" height="24" rx="6" fill="#22d3ee"/><text x="236" y="381" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">1h</text>
+<text x="263" y="372.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Medidas de</text>
+<text x="263" y="389.5" fill="#e6edf3" font-size="14.5" text-anchor="start">asociación</text>
+<rect x="218" y="410" width="36" height="24" rx="6" fill="#22d3ee"/><text x="236" y="427" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">1i</text>
+<text x="263" y="418.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Spearman</text>
+<text x="263" y="435.5" fill="#e6edf3" font-size="14.5" text-anchor="start">y Kendall</text>
+<text x="22" y="516" fill="#a3acb7" font-size="14" text-anchor="start" font-weight="700">Contar los casos posibles <tspan fill="#e6edf3">←</tspan> <tspan fill="#22d3ee">1i</tspan></text>
+<circle cx="36" cy="546" r="12" fill="#22d3ee" stroke="#22d3ee" stroke-width="2.5"/><text x="36" y="550.5" fill="#0d1117" font-size="12.5" text-anchor="middle" font-weight="700">1</text>
+<text x="63" y="542.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Spearman</text>
+<text x="63" y="559.5" fill="#e6edf3" font-size="14.5" text-anchor="start">exacto</text>
+<text x="22" y="594" fill="#a3acb7" font-size="14" text-anchor="start" font-weight="700">En el sílabo, sin script <tspan fill="#e6edf3">←</tspan> <tspan fill="#22d3ee">1h</tspan> <tspan fill="#22d3ee">1i</tspan></text>
+<circle cx="36" cy="624" r="12" fill="#22d3ee" stroke="#22d3ee" stroke-width="2.5"/><text x="36" y="628.5" fill="#0d1117" font-size="12.5" text-anchor="middle" font-weight="700">2</text>
+<text x="63" y="620.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Gamma, tau</text>
+<text x="63" y="637.5" fill="#e6edf3" font-size="14.5" text-anchor="start">y Tschuprow</text>
+<circle cx="236" cy="624" r="12" fill="#22d3ee" stroke="#22d3ee" stroke-width="2.5"/><text x="236" y="628.5" fill="#0d1117" font-size="12.5" text-anchor="middle" font-weight="700">3</text>
+<text x="263" y="620.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Correlación</text>
+<text x="263" y="637.5" fill="#e6edf3" font-size="14.5" text-anchor="start">parcial</text>
+<rect x="8" y="670" width="424" height="534" rx="14" fill="#161b22" stroke="#facc15" stroke-opacity=".45"/>
+<text x="22" y="696" fill="#facc15" font-size="18" text-anchor="start" font-weight="700">2. Una muestra</text>
+<text x="22" y="724" fill="#facc15" font-size="14" text-anchor="start" font-weight="700">Del profesor</text>
+<path d="M36,754V938" stroke="#facc15" stroke-width="4" opacity="1"/>
+<path d="M236,754V892" stroke="#facc15" stroke-width="4" opacity="1"/>
+<rect x="18" y="742" width="36" height="24" rx="6" fill="#facc15"/><text x="36" y="759" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">2a</text>
+<text x="63" y="750.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Rachas y</text>
+<text x="63" y="767.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Bartels</text>
+<rect x="18" y="788" width="36" height="24" rx="6" fill="#facc15"/><text x="36" y="805" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">2b</text>
+<text x="63" y="796.5" fill="#e6edf3" font-size="14.5" text-anchor="start">KS y</text>
+<text x="63" y="813.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Lilliefors</text>
+<rect x="18" y="834" width="36" height="24" rx="6" fill="#facc15"/><text x="36" y="851" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">2c</text>
+<text x="63" y="842.5" fill="#e6edf3" font-size="14.5" text-anchor="start">AD y Cramér-</text>
+<text x="63" y="859.5" fill="#e6edf3" font-size="14.5" text-anchor="start">von Mises</text>
+<rect x="18" y="880" width="36" height="24" rx="6" fill="#facc15"/><text x="36" y="897" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">2d</text>
+<text x="63" y="888.5" fill="#e6edf3" font-size="14.5" text-anchor="start">χ² para</text>
+<text x="63" y="905.5" fill="#e6edf3" font-size="14.5" text-anchor="start">un modelo</text>
+<rect x="18" y="926" width="36" height="24" rx="6" fill="#facc15"/><text x="36" y="943" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">2e</text>
+<text x="63" y="943" fill="#e6edf3" font-size="14.5" text-anchor="start">Normalidad</text>
+<rect x="218" y="742" width="36" height="24" rx="6" fill="#facc15"/><text x="236" y="759" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">2f</text>
+<text x="263" y="759" fill="#e6edf3" font-size="14.5" text-anchor="start">Simetría</text>
+<rect x="218" y="788" width="36" height="24" rx="6" fill="#facc15"/><text x="236" y="805" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">2g</text>
+<text x="263" y="805" fill="#e6edf3" font-size="14.5" text-anchor="start">Signos</text>
+<rect x="218" y="834" width="36" height="24" rx="6" fill="#facc15"/><text x="236" y="851" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">2h</text>
+<text x="263" y="851" fill="#e6edf3" font-size="14.5" text-anchor="start">Wilcoxon</text>
+<rect x="218" y="880" width="36" height="24" rx="6" fill="#facc15"/><text x="236" y="897" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">2i</text>
+<text x="263" y="888.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Datos</text>
+<text x="263" y="905.5" fill="#e6edf3" font-size="14.5" text-anchor="start">atípicos</text>
+<text x="22" y="986" fill="#a3acb7" font-size="14" text-anchor="start" font-weight="700">Distribuciones exactas <tspan fill="#e6edf3">←</tspan> <tspan fill="#facc15">2a</tspan> <tspan fill="#facc15">2h</tspan></text>
+<circle cx="36" cy="1016" r="12" fill="#facc15" stroke="#facc15" stroke-width="2.5"/><text x="36" y="1020.5" fill="#0d1117" font-size="12.5" text-anchor="middle" font-weight="700">1</text>
+<text x="63" y="1012.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Rachas</text>
+<text x="63" y="1029.5" fill="#e6edf3" font-size="14.5" text-anchor="start">exactas</text>
+<circle cx="236" cy="1016" r="12" fill="#facc15" stroke="#facc15" stroke-width="2.5"/><text x="236" y="1020.5" fill="#0d1117" font-size="12.5" text-anchor="middle" font-weight="700">2</text>
+<text x="263" y="1012.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Wilcoxon</text>
+<text x="263" y="1029.5" fill="#e6edf3" font-size="14.5" text-anchor="start">exacta</text>
+<text x="22" y="1064" fill="#a3acb7" font-size="14" text-anchor="start" font-weight="700">Cuántos datos y cuánto <tspan fill="#e6edf3">←</tspan> <tspan fill="#facc15">2g</tspan> <tspan fill="#facc15">2h</tspan></text>
+<circle cx="36" cy="1094" r="12" fill="#facc15" stroke="#facc15" stroke-width="2.5"/><text x="36" y="1098.5" fill="#0d1117" font-size="12.5" text-anchor="middle" font-weight="700">3</text>
+<text x="63" y="1099" fill="#e6edf3" font-size="14.5" text-anchor="start">Potencia</text>
+<circle cx="236" cy="1094" r="12" fill="#facc15" stroke="#facc15" stroke-width="2.5"/><text x="236" y="1098.5" fill="#0d1117" font-size="12.5" text-anchor="middle" font-weight="700">4</text>
+<text x="263" y="1090.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Hodges-</text>
+<text x="263" y="1107.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Lehmann</text>
+<text x="22" y="1142" fill="#a3acb7" font-size="14" text-anchor="start" font-weight="700">En el sílabo, sin script <tspan fill="#e6edf3">←</tspan> <tspan fill="#facc15">2g</tspan> <tspan fill="#facc15">2h</tspan></text>
+<circle cx="36" cy="1172" r="12" fill="#facc15" stroke="#facc15" stroke-width="2.5"/><text x="36" y="1176.5" fill="#0d1117" font-size="12.5" text-anchor="middle" font-weight="700">5</text>
+<text x="63" y="1168.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Eficiencia</text>
+<text x="63" y="1185.5" fill="#e6edf3" font-size="14.5" text-anchor="start">de Pitman</text>
+<rect x="8" y="1218" width="424" height="410" rx="14" fill="#161b22" stroke="#4ade80" stroke-opacity=".45"/>
+<text x="22" y="1244" fill="#4ade80" font-size="18" text-anchor="start" font-weight="700">3. Pareadas y dos independientes</text>
+<text x="22" y="1272" fill="#4ade80" font-size="14" text-anchor="start" font-weight="700">Del profesor</text>
+<path d="M36,1302V1440" stroke="#4ade80" stroke-width="4" opacity="1"/>
+<path d="M236,1302V1440" stroke="#4ade80" stroke-width="4" opacity="1"/>
+<rect x="18" y="1290" width="36" height="24" rx="6" fill="#4ade80"/><text x="36" y="1307" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">3a</text>
+<text x="63" y="1298.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Signos</text>
+<text x="63" y="1315.5" fill="#e6edf3" font-size="14.5" text-anchor="start">para pares</text>
+<rect x="18" y="1336" width="36" height="24" rx="6" fill="#4ade80"/><text x="36" y="1353" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">3b</text>
+<text x="63" y="1344.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Wilcoxon</text>
+<text x="63" y="1361.5" fill="#e6edf3" font-size="14.5" text-anchor="start">para pares</text>
+<rect x="18" y="1382" width="36" height="24" rx="6" fill="#4ade80"/><text x="36" y="1399" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">3c</text>
+<text x="63" y="1390.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Dispersión</text>
+<text x="63" y="1407.5" fill="#e6edf3" font-size="14.5" text-anchor="start">en pares</text>
+<rect x="18" y="1428" width="36" height="24" rx="6" fill="#4ade80"/><text x="36" y="1445" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">3d</text>
+<text x="63" y="1436.5" fill="#e6edf3" font-size="14.5" text-anchor="start">KS y rachas</text>
+<text x="63" y="1453.5" fill="#e6edf3" font-size="14.5" text-anchor="start">de dos</text>
+<rect x="218" y="1290" width="36" height="24" rx="6" fill="#4ade80"/><text x="236" y="1307" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">3e</text>
+<text x="263" y="1298.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Mann-</text>
+<text x="263" y="1315.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Whitney</text>
+<rect x="218" y="1336" width="36" height="24" rx="6" fill="#4ade80"/><text x="236" y="1353" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">3f</text>
+<text x="263" y="1344.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Fligner-</text>
+<text x="263" y="1361.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Policello</text>
+<rect x="218" y="1382" width="36" height="24" rx="6" fill="#4ade80"/><text x="236" y="1399" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">3g</text>
+<text x="263" y="1390.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Dispersión</text>
+<text x="263" y="1407.5" fill="#e6edf3" font-size="14.5" text-anchor="start">de dos</text>
+<rect x="218" y="1428" width="36" height="24" rx="6" fill="#4ade80"/><text x="236" y="1445" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">3h</text>
+<text x="263" y="1445" fill="#e6edf3" font-size="14.5" text-anchor="start">Moses</text>
+<text x="22" y="1488" fill="#a3acb7" font-size="14" text-anchor="start" font-weight="700">Exacta y tamaño del cambio <tspan fill="#e6edf3">←</tspan> <tspan fill="#4ade80">3e</tspan></text>
+<circle cx="36" cy="1518" r="12" fill="#4ade80" stroke="#4ade80" stroke-width="2.5"/><text x="36" y="1522.5" fill="#0d1117" font-size="12.5" text-anchor="middle" font-weight="700">1</text>
+<text x="63" y="1523" fill="#e6edf3" font-size="14.5" text-anchor="start">U exacta</text>
+<circle cx="236" cy="1518" r="12" fill="#4ade80" stroke="#4ade80" stroke-width="2.5"/><text x="236" y="1522.5" fill="#0d1117" font-size="12.5" text-anchor="middle" font-weight="700">2</text>
+<text x="263" y="1514.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Hodges-</text>
+<text x="263" y="1531.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Lehmann</text>
+<text x="22" y="1566" fill="#a3acb7" font-size="14" text-anchor="start" font-weight="700">En el sílabo, sin script <tspan fill="#e6edf3">←</tspan> <tspan fill="#4ade80">3e</tspan> <tspan fill="#4ade80">3g</tspan></text>
+<circle cx="36" cy="1596" r="12" fill="#4ade80" stroke="#4ade80" stroke-width="2.5"/><text x="36" y="1600.5" fill="#0d1117" font-size="12.5" text-anchor="middle" font-weight="700">3</text>
+<text x="63" y="1601" fill="#e6edf3" font-size="14.5" text-anchor="start">Lepage</text>
+<rect x="8" y="1642" width="424" height="424" rx="14" fill="#161b22" stroke="#c084fc" stroke-opacity=".45"/>
+<text x="22" y="1668" fill="#c084fc" font-size="18" text-anchor="start" font-weight="700">4. Varias muestras</text>
+<text x="22" y="1696" fill="#c084fc" font-size="14" text-anchor="start" font-weight="700">Del profesor</text>
+<path d="M36,1726V1956" stroke="#c084fc" stroke-width="4" opacity="1"/>
+<path d="M236,1726V1956" stroke="#c084fc" stroke-width="4" opacity="1"/>
+<rect x="18" y="1714" width="36" height="24" rx="6" fill="#c084fc"/><text x="36" y="1731" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">4a</text>
+<text x="63" y="1722.5" fill="#e6edf3" font-size="14.5" text-anchor="start">AD para k</text>
+<text x="63" y="1739.5" fill="#e6edf3" font-size="14.5" text-anchor="start">muestras</text>
+<rect x="18" y="1760" width="36" height="24" rx="6" fill="#c084fc"/><text x="36" y="1777" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">4b</text>
+<text x="63" y="1777" fill="#e6edf3" font-size="14.5" text-anchor="start">Mediana</text>
+<rect x="18" y="1806" width="36" height="24" rx="6" fill="#c084fc"/><text x="36" y="1823" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">4c</text>
+<text x="63" y="1814.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Kruskal-</text>
+<text x="63" y="1831.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Wallis</text>
+<rect x="18" y="1852" width="36" height="24" rx="6" fill="#c084fc"/><text x="36" y="1869" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">4d</text>
+<text x="63" y="1860.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Van der</text>
+<text x="63" y="1877.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Waerden</text>
+<rect x="18" y="1898" width="36" height="24" rx="6" fill="#c084fc"/><text x="36" y="1915" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">4e</text>
+<text x="63" y="1906.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Jonckheere-</text>
+<text x="63" y="1923.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Terpstra</text>
+<rect x="18" y="1944" width="36" height="24" rx="6" fill="#c084fc"/><text x="36" y="1961" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">4f</text>
+<text x="63" y="1952.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Dispersión</text>
+<text x="63" y="1969.5" fill="#e6edf3" font-size="14.5" text-anchor="start">k grupos</text>
+<rect x="218" y="1714" width="36" height="24" rx="6" fill="#c084fc"/><text x="236" y="1731" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">4g</text>
+<text x="263" y="1731" fill="#e6edf3" font-size="14.5" text-anchor="start">Cochran</text>
+<rect x="218" y="1760" width="36" height="24" rx="6" fill="#c084fc"/><text x="236" y="1777" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">4h</text>
+<text x="263" y="1777" fill="#e6edf3" font-size="14.5" text-anchor="start">Friedman</text>
+<rect x="218" y="1806" width="36" height="24" rx="6" fill="#c084fc"/><text x="236" y="1823" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">4i</text>
+<text x="263" y="1823" fill="#e6edf3" font-size="14.5" text-anchor="start">Quade</text>
+<rect x="218" y="1852" width="36" height="24" rx="6" fill="#c084fc"/><text x="236" y="1869" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">4j</text>
+<text x="263" y="1869" fill="#e6edf3" font-size="14.5" text-anchor="start">Page</text>
+<rect x="218" y="1898" width="36" height="24" rx="6" fill="#c084fc"/><text x="236" y="1915" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">4k</text>
+<text x="263" y="1915" fill="#e6edf3" font-size="14.5" text-anchor="start">Durbin</text>
+<rect x="218" y="1944" width="36" height="24" rx="6" fill="#c084fc"/><text x="236" y="1961" fill="#0d1117" font-size="13.5" text-anchor="middle" font-weight="700">4l</text>
+<text x="263" y="1952.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Skillings-</text>
+<text x="263" y="1969.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Mack</text>
+<text x="22" y="2004" fill="#a3acb7" font-size="14" text-anchor="start" font-weight="700">¿Cuáles difieren? <tspan fill="#e6edf3">←</tspan> <tspan fill="#c084fc">4c</tspan> <tspan fill="#c084fc">4h</tspan></text>
+<circle cx="36" cy="2034" r="12" fill="#c084fc" stroke="#c084fc" stroke-width="2.5"/><text x="36" y="2038.5" fill="#0d1117" font-size="12.5" text-anchor="middle" font-weight="700">1</text>
+<text x="63" y="2039" fill="#e6edf3" font-size="14.5" text-anchor="start">Dunn</text>
+<circle cx="236" cy="2034" r="12" fill="#c084fc" stroke="#c084fc" stroke-width="2.5"/><text x="236" y="2038.5" fill="#0d1117" font-size="12.5" text-anchor="middle" font-weight="700">2</text>
+<text x="263" y="2039" fill="#e6edf3" font-size="14.5" text-anchor="start">Nemenyi</text>
+<rect x="8" y="2080" width="424" height="410" rx="14" fill="#161b22" stroke="#f472b6" stroke-opacity=".45"/>
+<text x="22" y="2106" fill="#f472b6" font-size="18" text-anchor="start" font-weight="700">5. Evaluar modelos</text>
+<text x="22" y="2126" fill="#a3acb7" font-size="14" text-anchor="start">no está en el curso</text>
+<text x="22" y="2148" fill="#a3acb7" font-size="14" text-anchor="start" font-weight="700">Evaluar y comparar <tspan fill="#e6edf3">←</tspan> <tspan fill="#22d3ee">1c</tspan> <tspan fill="#22d3ee">1i</tspan> <tspan fill="#4ade80">3b</tspan> <tspan fill="#4ade80">3e</tspan> <tspan fill="#c084fc">4h</tspan></text>
+<path d="M36,2178V2224" stroke="#f472b6" stroke-width="4" opacity="0.7"/>
+<circle cx="36" cy="2178" r="12" fill="#f472b6" stroke="#f472b6" stroke-width="2.5"/><text x="36" y="2182.5" fill="#0d1117" font-size="12.5" text-anchor="middle" font-weight="700">1</text>
+<text x="63" y="2183" fill="#e6edf3" font-size="14.5" text-anchor="start">AUC y KS</text>
+<circle cx="36" cy="2224" r="12" fill="#f472b6" stroke="#f472b6" stroke-width="2.5"/><text x="36" y="2228.5" fill="#0d1117" font-size="12.5" text-anchor="middle" font-weight="700">2</text>
+<text x="63" y="2220.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Comparar</text>
+<text x="63" y="2237.5" fill="#e6edf3" font-size="14.5" text-anchor="start">modelos</text>
+<circle cx="236" cy="2178" r="12" fill="#f472b6" stroke="#f472b6" stroke-width="2.5"/><text x="236" y="2182.5" fill="#0d1117" font-size="12.5" text-anchor="middle" font-weight="700">3</text>
+<text x="263" y="2174.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Qué variables</text>
+<text x="263" y="2191.5" fill="#e6edf3" font-size="14.5" text-anchor="start">pesan</text>
+<text x="22" y="2272" fill="#a3acb7" font-size="14" text-anchor="start" font-weight="700">¿Cambiaron los datos? <tspan fill="#e6edf3">←</tspan> <tspan fill="#4ade80">3d</tspan></text>
+<circle cx="36" cy="2302" r="12" fill="#f472b6" stroke="#f472b6" stroke-width="2.5"/><text x="36" y="2306.5" fill="#0d1117" font-size="12.5" text-anchor="middle" font-weight="700">4</text>
+<text x="63" y="2298.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Vigilar</text>
+<text x="63" y="2315.5" fill="#e6edf3" font-size="14.5" text-anchor="start">los datos</text>
+<circle cx="236" cy="2302" r="12" fill="#0d1117" stroke="#f472b6" stroke-width="2.5"/><text x="236" y="2306.5" fill="#e6edf3" font-size="12.5" text-anchor="middle" font-weight="700">5</text>
+<text x="263" y="2298.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Muchas</text>
+<text x="263" y="2315.5" fill="#e6edf3" font-size="14.5" text-anchor="start">variables</text>
+<text x="22" y="2350" fill="#a3acb7" font-size="14" text-anchor="start" font-weight="700">Predecir sin fórmula <tspan fill="#e6edf3">←</tspan> <tspan fill="#22d3ee">1i</tspan> <tspan fill="#facc15">2h</tspan></text>
+<circle cx="36" cy="2380" r="12" fill="#f472b6" stroke="#f472b6" stroke-width="2.5"/><text x="36" y="2384.5" fill="#0d1117" font-size="12.5" text-anchor="middle" font-weight="700">6</text>
+<text x="63" y="2376.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Intervalos</text>
+<text x="63" y="2393.5" fill="#e6edf3" font-size="14.5" text-anchor="start">conformales</text>
+<circle cx="236" cy="2380" r="12" fill="#0d1117" stroke="#f472b6" stroke-width="2.5"/><text x="236" y="2384.5" fill="#e6edf3" font-size="12.5" text-anchor="middle" font-weight="700">7</text>
+<text x="263" y="2376.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Curvas sin</text>
+<text x="263" y="2393.5" fill="#e6edf3" font-size="14.5" text-anchor="start">fórmula</text>
+<text x="22" y="2428" fill="#a3acb7" font-size="14" text-anchor="start" font-weight="700">Tiempo hasta que pasa algo <tspan fill="#e6edf3">←</tspan> <tspan fill="#22d3ee">1g</tspan></text>
+<circle cx="36" cy="2458" r="12" fill="#0d1117" stroke="#f472b6" stroke-width="2.5"/><text x="36" y="2462.5" fill="#e6edf3" font-size="12.5" text-anchor="middle" font-weight="700">8</text>
+<text x="63" y="2463" fill="#e6edf3" font-size="14.5" text-anchor="start">Supervivencia</text>
+<rect x="8" y="2504" width="424" height="378" rx="14" fill="#161b22" stroke="#a3e635" stroke-opacity=".45"/>
+<text x="22" y="2530" fill="#a3e635" font-size="18" text-anchor="start" font-weight="700">6. Pruebas A/B</text>
+<text x="22" y="2550" fill="#a3acb7" font-size="14" text-anchor="start">no está en el curso</text>
+<text x="22" y="2572" fill="#a3acb7" font-size="14" text-anchor="start" font-weight="700">Comparar dos versiones <tspan fill="#e6edf3">←</tspan> <tspan fill="#22d3ee">1g</tspan> <tspan fill="#4ade80">3e</tspan> <tspan fill="#c084fc">4b</tspan></text>
+<path d="M36,2602V2648" stroke="#a3e635" stroke-width="4" opacity="0.7"/>
+<path d="M236,2602V2648" stroke="#a3e635" stroke-width="4" opacity="0.7"/>
+<circle cx="36" cy="2602" r="12" fill="#a3e635" stroke="#a3e635" stroke-width="2.5"/><text x="36" y="2606.5" fill="#0d1117" font-size="12.5" text-anchor="middle" font-weight="700">1</text>
+<text x="63" y="2598.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Mann-</text>
+<text x="63" y="2615.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Whitney</text>
+<circle cx="36" cy="2648" r="12" fill="#a3e635" stroke="#a3e635" stroke-width="2.5"/><text x="36" y="2652.5" fill="#0d1117" font-size="12.5" text-anchor="middle" font-weight="700">2</text>
+<text x="63" y="2644.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Permutar y</text>
+<text x="63" y="2661.5" fill="#e6edf3" font-size="14.5" text-anchor="start">remuestrear</text>
+<circle cx="236" cy="2602" r="12" fill="#0d1117" stroke="#a3e635" stroke-width="2.5"/><text x="236" y="2606.5" fill="#e6edf3" font-size="12.5" text-anchor="middle" font-weight="700">3</text>
+<text x="263" y="2598.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Efecto en</text>
+<text x="263" y="2615.5" fill="#e6edf3" font-size="14.5" text-anchor="start">cuantiles</text>
+<circle cx="236" cy="2648" r="12" fill="#0d1117" stroke="#a3e635" stroke-width="2.5"/><text x="236" y="2652.5" fill="#e6edf3" font-size="12.5" text-anchor="middle" font-weight="700">4</text>
+<text x="263" y="2644.5" fill="#e6edf3" font-size="14.5" text-anchor="start">A/B por</text>
+<text x="263" y="2661.5" fill="#e6edf3" font-size="14.5" text-anchor="start">estratos</text>
+<text x="22" y="2696" fill="#a3acb7" font-size="14" text-anchor="start" font-weight="700">Que el experimento no falle <tspan fill="#e6edf3">←</tspan> <tspan fill="#22d3ee">1e</tspan> <tspan fill="#c084fc">4c</tspan></text>
+<path d="M36,2726V2772" stroke="#a3e635" stroke-width="4" opacity="0.7"/>
+<circle cx="36" cy="2726" r="12" fill="#a3e635" stroke="#a3e635" stroke-width="2.5"/><text x="36" y="2730.5" fill="#0d1117" font-size="12.5" text-anchor="middle" font-weight="700">5</text>
+<text x="63" y="2722.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Errores</text>
+<text x="63" y="2739.5" fill="#e6edf3" font-size="14.5" text-anchor="start">típicos</text>
+<circle cx="36" cy="2772" r="12" fill="#0d1117" stroke="#a3e635" stroke-width="2.5"/><text x="36" y="2776.5" fill="#e6edf3" font-size="12.5" text-anchor="middle" font-weight="700">6</text>
+<text x="63" y="2768.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Pruebas</text>
+<text x="63" y="2785.5" fill="#e6edf3" font-size="14.5" text-anchor="start">secuenciales</text>
+<circle cx="236" cy="2726" r="12" fill="#0d1117" stroke="#a3e635" stroke-width="2.5"/><text x="236" y="2730.5" fill="#e6edf3" font-size="12.5" text-anchor="middle" font-weight="700">7</text>
+<text x="263" y="2722.5" fill="#e6edf3" font-size="14.5" text-anchor="start">Muchas</text>
+<text x="263" y="2739.5" fill="#e6edf3" font-size="14.5" text-anchor="start">pruebas</text>
+<text x="22" y="2820" fill="#a3acb7" font-size="14" text-anchor="start" font-weight="700">Más precisión, mismos datos <tspan fill="#e6edf3">←</tspan> <tspan fill="#22d3ee">1i</tspan></text>
+<circle cx="36" cy="2850" r="12" fill="#0d1117" stroke="#a3e635" stroke-width="2.5"/><text x="36" y="2854.5" fill="#e6edf3" font-size="12.5" text-anchor="middle" font-weight="700">8</text>
+<text x="63" y="2855" fill="#e6edf3" font-size="14.5" text-anchor="start">CUPED</text>
 </svg>

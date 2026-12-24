@@ -38,8 +38,8 @@ Qué enseña el curso, qué hay extra y por dónde empezar cada tema.
 <p align="center">
 <a href="#la-lista">
 <picture>
-<source media="(max-width: 600px)" srcset="../assets/mapa-temas-celular.svg">
-<img src="../assets/mapa-temas.svg" width="100%" alt="Los temas del curso en cuatro clases, con los extra que salen de cada una, y dos bloques nuevos: evaluar modelos y pruebas A/B">
+<source media="(max-width: 600px)" srcset="../assets/mapa-celular.svg">
+<img src="../assets/mapa.svg" width="100%" alt="Los temas del curso en cuatro clases, con los extra que salen de cada una, y dos bloques nuevos: evaluar modelos y pruebas A/B">
 </picture>
 </a>
 </p>

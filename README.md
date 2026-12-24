@@ -96,18 +96,37 @@ No es del profesor: úsalo como complemento. Junta cada clase con dos libros gra
 
 [1. Datos categóricos](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html) · [2. Una muestra](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html) · [3. Pareadas y dos independientes](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html) · [4. Varias muestras](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-4.html)
 
-## Más allá del curso
+### Papers
 
 <p align="center">
-<a href="https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html">
+<a href="guia/papers.md">
 <picture>
-<source media="(max-width: 600px)" srcset="assets/mapa-celular.svg">
-<img src="assets/mapa.svg" width="100%" alt="Mapa: del curso salen AUC, permutación, Mann-Whitney en A/B y comparar modelos; luego vigilar datos, variables, conformal y errores en A/B; al final, ocho ramas">
+<source media="(max-width: 600px)" srcset="assets/papers-celular.svg">
+<img src="assets/papers.svg" width="100%" alt="Línea de tiempo de papers de no paramétrica, de 1904 a 2026, en tres grupos: las pruebas del curso, sin fórmula con la computadora, y datos de hoy">
 </picture>
 </a>
 </p>
 
-16 temas que siguen al curso, con foco en evaluar modelos y en A/B testing. Los 8 con punto blanco están resueltos en R, en 12 ejemplos; los otros 8 dicen por dónde empezar a leer. **[Abrir la página completa](https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html)** · [descargar](https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/mas-alla.html) · [todos los temas, clase por clase](guia/temas.md).
+**[Cada paper, con su enlace y qué aportó](guia/papers.md).** Están los que crearon las pruebas del curso y los que hoy las critican o las mejoran.
+
+## Más allá del curso
+
+<p align="center">
+<a href="guia/temas.md">
+<picture>
+<source media="(max-width: 600px)" srcset="assets/mapa-celular.svg">
+<img src="assets/mapa.svg" width="100%" alt="Mapa con los temas del curso en cuatro clases, los extra que salen de cada una, y dos bloques nuevos: evaluar modelos y pruebas A/B">
+</picture>
+</a>
+</p>
+
+**Cómo leerlo:**
+
+- **Placa cuadrada (3e):** lo enseña el profesor. **Círculo:** tema extra.
+- **← 3e:** esa rama continúa el tema 3e del curso.
+- **Círculo relleno:** ya se puede leer aquí. **Vacío:** por ahora, solo su libro o paper.
+
+**[Ver todos los temas, con lo que responde cada uno](guia/temas.md)**. Los de modelos y pruebas A/B, con 12 ejemplos en R, están en una página aparte: [abrir](https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html) · [descargar](https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/mas-alla.html).
 
 ## Cómo se construyó
 
@@ -115,7 +134,7 @@ No es del profesor: úsalo como complemento. Junta cada clase con dos libros gra
 <a href="guia/como-se-construyo.md">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/proceso-celular.svg">
-<img src="assets/proceso.svg" width="100%" alt="Once pasos: reunir, ordenar, corregir el código, explicar, resolver, ejecutar en R, conectar, ampliar con libros, ir más allá, llevar al celular y publicar. Al final, lo que falta">
+<img src="assets/proceso.svg" width="100%" alt="Árbol de entradas, proceso y salidas en siete etapas, del 21 al 24 de diciembre de 2026: corregir, explicar y resolver, conectar y animar, armar y comprobar, ampliar, ir más allá y mapear. Al final, lo que falta">
 </picture>
 </a>
 </p>
@@ -129,7 +148,7 @@ No es del profesor: úsalo como complemento. Junta cada clase con dos libros gra
 | [`clases/`](clases/README.md) | las cuatro clases: script del profesor, sus datos y a dónde ir desde cada una |
 | [`practicas-dirigidas/`](practicas-dirigidas/README.md) | PD1 a PD4, con sus datos |
 | [`practicas-calificadas/`](practicas-calificadas/README.md) | PC1 a PC4, con enunciado, script y datos |
-| [`guia/`](guia/temas.md) | [todos los temas](guia/temas.md), [cómo leer](guia/como-leer.md) y [cómo se construyó](guia/como-se-construyo.md) |
+| [`guia/`](guia/temas.md) | [todos los temas](guia/temas.md), [papers](guia/papers.md), [cómo leer](guia/como-leer.md) y [cómo se construyó](guia/como-se-construyo.md) |
 | [`assets/`](assets) | los gráficos y las animaciones |
 | [`scripts/`](scripts/README.md) | los programas que dibujan esos gráficos |
 | [`html/`](html) | los programas y textos de los que salen las páginas |

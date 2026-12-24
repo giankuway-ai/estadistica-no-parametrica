@@ -11,6 +11,7 @@ Qué significa cada nombre, código, símbolo y color. Cada uno quiere decir **u
 | **Material extra** | todo lo que va más allá del curso | no |
 | · Por clase | [qué agregan dos libros](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra.html), con problemas resueltos y temas nuevos | no |
 | · [Más allá del curso](https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html) | evaluar modelos y pruebas A/B, con ejemplos en R | no |
+| · [Papers](papers.md) | de dónde salen las pruebas y qué se investiga hoy. En punteado, *preprint*: sin revisión por pares conocida | no |
 
 ## Códigos
 
@@ -34,8 +35,6 @@ Los bloques 1 a 4 son las clases. El 5 (evaluar modelos) y el 6 (pruebas A/B) no
 | 📗 | círculo relleno; azul en las barras | extra, para leer aquí |
 | sin símbolo | círculo vacío; punteado en las barras | extra, con enlace a su libro o artículo |
 
-En el mapa «¿Hasta dónde se puede llegar?», el punto blanco marca lo que está resuelto en R.
-
 ## Colores
 
 En las animaciones de la portada y de las clases, el color es la etapa:
@@ -46,7 +45,7 @@ En las animaciones de la portada y de las clases, el color es la etapa:
 | 🟠 naranja | lo esperado si H₀ es cierta |
 | 🟣 morado | el resultado |
 
-En los mapas, las barras y «Cómo se construyó», los colores solo separan bloques: no son etapas.
+En el mapa, las barras, los papers y «Cómo se construyó», los colores solo separan bloques: no son etapas.
 
 ## En las páginas
 

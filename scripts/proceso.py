@@ -1,121 +1,170 @@
-"""Genera proceso.svg (zigzag) y proceso-celular.svg (vertical): cómo se construyó el repositorio.
-Uso: python3 scripts/proceso.py. Las cifras se cuentan de los archivos del repositorio."""
+"""Genera proceso.svg y proceso-celular.svg: entradas, proceso y salidas, en siete etapas. Uso: python3 scripts/proceso.py
+
+Las cifras se cuentan de los archivos; las fechas salen del historial de git. La forma es la del repositorio de Bayesiana.
+"""
 import json, re
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-MAT, CON, EXT, PUB, FALTA = '#facc15', '#58a6ff', '#4ade80', '#c084fc', '#8b949e'   # material · contenido · extra · publicación · por hacer
 TXT, GRIS, EJE, FONDO, CAJA = '#e6edf3', '#a3acb7', '#30363d', '#0d1117', '#161b22'
-DUR = 14
+FUTURO = '#f472b6'
+CICLO, PASO = 18, 2.1       # segundos: la luz recorre una etapa tras otra
 
 cuenta = lambda patron: len(list(RAIZ.glob(patron)))
 leer = lambda patron: ''.join(p.read_text(encoding='utf-8') for p in sorted(RAIZ.glob(patron)))
 scripts = cuenta('clases/*/*.R') + cuenta('practicas-*/*/*.R')
 excel, enunciados = cuenta('clases/*/*.xlsx') + cuenta('practicas-*/*/*.xlsx'), cuenta('practicas-*/*/*.pdf')
-tpl = leer('html/clase?.tpl.html')
-problemas, de_pc = tpl.count('<div class="prob"'), len(re.findall(r'<div class="prob" id="pc', tpl))
-bloques, cifras = len(re.findall(r'^#@ fin$', leer('html/clase?.R'), re.M)), tpl.count('{{check:')
-extra, ejemplos = leer('html/extra.tpl.html').count('<div class="prob"'), leer('html/masalla.tpl.html').count('<div class="prob"')
-estados = [x['estado'] for u in json.loads((RAIZ / 'scripts/temas.json').read_text(encoding='utf-8'))['unidades'] for x in u['temas']]
-faltan = estados.count('enlace')
-print(dict(extra=extra, ejemplos=ejemplos, faltan=faltan, scripts=scripts, excel=excel, enunciados=enunciados, problemas=problemas, de_pc=de_pc, bloques=bloques, cifras=cifras))
+prob = lambda patron: leer(patron).count('<div class="prob"')
+clases, extra, ejemplos = prob('html/clase?.tpl.html'), prob('html/extra.tpl.html'), prob('html/masalla.tpl.html')
+de_pc = len(re.findall(r'<div class="prob" id="pc', leer('html/clase?.tpl.html')))
+estados = [x['estado'] for u in json.loads(leer('scripts/temas.json'))['unidades'] for x in u['temas']]
+temas, faltan = len(estados), estados.count('enlace')
+papers = len(re.findall(r'(?m)^\| \d{4} \|', leer('guia/papers.md')))
+print(dict(scripts=scripts, excel=excel, enunciados=enunciados, clases=clases, de_pc=de_pc, extra=extra, ejemplos=ejemplos, temas=temas, faltan=faltan, papers=papers))
 
-# (color, título, línea 1, línea 2, icono en 36 x 30); {c} es el color
-PASOS = [
-    (MAT, 'Reunir', f'{scripts} scripts del profesor,', f'{excel} Excel y {enunciados} enunciados',
-     '<rect class="cae a" x="1" y="10" width="17" height="19" rx="2"/><rect class="cae b" x="8" y="5" width="17" height="19" rx="2"/>'
-     '<g class="cae d"><rect x="15" y="0" width="19" height="20" rx="2"/><path d="M19,6H30M19,10H30M19,14H26"/></g>'),
-    (MAT, 'Ordenar', 'Cuatro clases, cada una con', 'su práctica y su calificada',
-     '<path d="M2,12V28H34V12H19L16,8H2Z"/>' + ''.join(
-         f'<rect class="entra {r}" x="{x}" y="16" width="5" height="8" fill="{{c}}"/>' for x, r in ((6, 'a'), (15.5, 'b'), (25, 'd')))),
-    (MAT, 'Corregir código', 'Una versión que corre', 'completa en cada clase',
-     '<path d="M9,5L2,14L9,23M27,5L34,14L27,23"/><path class="raya a" pathLength="1" stroke-width="2.6" d="M12,15l4,5l8,-12"/>'),
-    (CON, 'Explicar', 'Teoría y ejemplos chicos', 'que se siguen a mano',
-     '<path d="M2,28H34"/>' + ''.join(f'<rect class="sube {r}" x="{x}" y="{28-h}" width="6" height="{h}" fill="{{c}}"/>'
-                                      for x, h, r in ((4, 8, 'a'), (12, 18, 'b'), (20, 25, 'b'), (28, 12, 'd')))),
-    (CON, 'Resolver', f'{problemas} problemas en 5 pasos;', f'{de_pc} son de las calificadas',
-     ''.join(f'<circle cx="5" cy="{y}" r="2.6" fill="{{c}}"/><path class="raya {r}" pathLength="1" d="M13,{y}H{x}"/>'
-             for y, x, r in ((4, 33, 'a'), (14, 27, 'b'), (24, 31, 'd')))),
-    (CON, 'Ejecutar en R', f'{bloques} bloques de código y', f'{cifras} cifras comprobadas',
-     '<rect x="1" y="1" width="34" height="27" rx="3"/><path d="M1,8H35M6,13l4,4l-4,4"/><path class="cursor" stroke-width="2.6" d="M14,22H24"/>'),
-    (CON, 'Conectar', 'Un árbol de decisión por', 'clase y un mapa del curso',
-     '<circle cx="5" cy="15" r="4" fill="{c}"/>' + ''.join(
-         f'<path class="raya {r}" pathLength="1" d="M9,15C18,15 16,{y} 26,{y}"/><circle class="brota {r}" cx="30" cy="{y}" r="4"/>'
-         for y, r in ((4, 'a'), (15, 'b'), (26, 'd')))),
-    (EXT, 'Ampliar', 'Dos libros gratuitos junto a', f'cada clase: {extra} problemas',
-     '<path d="M18,6C13,2 7,2 2,4V26C7,24 13,24 18,28C23,24 29,24 34,26V4C29,2 23,2 18,6V28"/>'
-     '<path class="raya a" pathLength="1" d="M23,11L30,9.5"/><path class="raya d" pathLength="1" d="M23,18L30,16.5"/>'),
-    (EXT, 'Ir más allá', 'Modelos y pruebas A/B:', f'{ejemplos} ejemplos en R',
-     '<circle cx="5" cy="25" r="3.5" fill="{c}"/><path class="raya a" pathLength="1" d="M8,23C16,20 12,10 24,8"/><path class="vuela" d="M25,1V15M25,2L34,5L25,9"/>'),
-    (PUB, 'Llevar al celular', 'Fórmulas ya dibujadas y', 'tablas como tarjetas',
-     '<rect x="8" y="0" width="20" height="29" rx="3"/>' + ''.join(
-         f'<rect class="entra {r}" x="12" y="{y}" width="12" height="5" rx="1" fill="{{c}}"/>' for y, r in ((5, 'a'), (12, 'b'), (19, 'd')))),
-    (PUB, 'Publicar', 'Página web y un archivo', 'por clase para descargar',
-     '<path d="M4,20V28H32V20"/><path class="vuela" d="M18,22V4M11,11L18,4L25,11"/>'),
-    (FALTA, 'Por hacer', f'{faltan} temas que hoy solo', 'enlazan a su fuente',
-     '<circle cx="18" cy="15" r="13" stroke-dasharray="4 4"/><path d="M18,8V15L23,18"/>'),
-]
-MINI = {
-    'cae': '0%,8%{opacity:0;transform:translateY(-8px)}22%,92%{opacity:1;transform:none}100%{opacity:0}',
-    'entra': '0%,8%{opacity:0;transform:translateY(-10px)}28%,92%{opacity:1;transform:none}100%{opacity:0}',
-    'raya': '0%,8%{stroke-dashoffset:1}35%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:1}',
-    'sube': '0%,8%{transform:scaleY(0)}28%,92%{transform:none}100%{transform:scaleY(0)}',
-    'brota': '0%,22%{transform:scale(0)}40%,92%{transform:none}100%{transform:scale(0)}',
-    'cursor': '0%,45%{opacity:1}50%,95%{opacity:0}100%{opacity:1}',
-    'vuela': '0%,100%{transform:translateY(3px)}50%{transform:translateY(-3px)}',
-}
-TIEMPO = {'vuela': 2.4, 'cursor': 1.2}
+# lo que vino de fuera: color, nombre, dos líneas
+FUENTES = {'cod': ('#fb923c', 'Scripts en R', f'{scripts} del profesor,', 'clases y prácticas'), 'dat': ('#facc15', 'Datos', f'{excel} archivos', 'de Excel'),
+           'enu': ('#4ade80', 'Enunciados', f'{enunciados} prácticas', 'calificadas'), 'lib': ('#c084fc', 'Corzo y Rincón', '2 libros', 'gratuitos'),
+           'sil': ('#a3acb7', 'Sílabo', 'qué entra en', 'el curso'), 'pap': ('#a3e635', 'Papers y guías', f'{papers} papers, y', 'guías de R')}
+# número, color, fecha, proceso, dos líneas, con qué, salida, dos líneas, entradas
+E = {'cor': (1, '#fb923c', '21 dic', 'Corregir', 'Que cada script corra', 'completo, anotando cambios', 'R', 'Código que corre', 'Una versión por clase;', 'el original se conserva', ['cod', 'dat']),
+     'res': (2, '#22d3ee', '21 al 23 dic', 'Explicar y resolver', 'Teoría, ejemplos a mano', 'y problemas en 5 pasos', 'Claude y R', '4 clases completas', f'{clases} problemas; {de_pc} son', 'de las calificadas', ['cor', 'enu']),
+     'con': (3, '#60a5fa', '21 al 23 dic', 'Conectar y animar', 'Un árbol por clase, el mapa', 'general y los dibujos', 'Python', 'Mapa y animaciones', 'Qué prueba usar, y una', 'animación por clase', ['res']),
+     'arm': (4, '#facc15', '21 al 24 dic', 'Armar y comprobar', 'Pegar la salida real de R', 'y probar en PC y celular', 'R, Python y node', 'Web y descargas', 'Páginas que funcionan', 'sin internet', ['res', 'amp']),
+     'amp': (5, '#c084fc', '23 y 24 dic', 'Ampliar', 'Citar la página, recalcular', 'y anotar las erratas', 'Claude y R', 'Material extra', f'{extra} problemas y temas', 'del sílabo sin script', ['lib', 'sil', 'pap']),
+     'mas': (6, '#f87171', '23 y 24 dic', 'Ir más allá', 'Llevar las pruebas a', 'modelos y pruebas A/B', 'Claude y R', 'Modelos y A/B', f'{ejemplos} ejemplos', 'resueltos en R', ['pap']),
+     'map': (7, '#2dd4bf', '23 y 24 dic', 'Mapear', 'Ubicar cada tema y paper', 'y decir de dónde sale', 'Python', 'Temas y papers', f'{temas} temas y {papers} papers,', 'con su enlace', ['amp', 'mas'])}
+HOY = [('#60a5fa', 'Para ver', '5', 'animaciones', 'La portada y una', 'por clase'), ('#60a5fa', 'Para elegir', '1', 'mapa general', 'Qué prueba usar', 'según tus datos'),
+       ('#facc15', 'Para estudiar', '4', 'clases', f'{clases} problemas,', 'paso a paso'), ('#facc15', 'Para ampliar', '4', 'HTML extra', f'{extra} problemas, con', 'libro y página'),
+       ('#2dd4bf', 'Para explorar', str(temas), 'temas', 'De dónde sale', 'cada uno'), ('#2dd4bf', 'Para explorar', str(papers), 'papers', 'De 1904 a 2026,', 'con su enlace'),
+       ('#f87171', 'Para aplicar', str(ejemplos), 'ejemplos en R', 'Evaluar modelos', 'y pruebas A/B')]
+FALTA = (f'{faltan} temas por explicar', 'Hoy solo tienen el enlace', 'a su libro o paper')
 
 
-def genera(archivo, w, cols, cw, ch, gx, gy, x0, y0):
-    filas = -(-len(PASOS) // cols)
-    h = y0 + filas * ch + (filas - 1) * gy + 24
-    css, cajas, flechas, xy = [], [], [], []
-    for i in range(len(PASOS)):
-        f, c = divmod(i, cols)
-        xy.append((x0 + (c if f % 2 == 0 else cols - 1 - c) * (cw + gx), y0 + f * (ch + gy)))   # zigzag
-    for i, (col, titulo, a, b, icono) in enumerate(PASOS):
-        x, y = xy[i]
-        t = 2 + 7.5 * i
-        css.append(f'@keyframes p{i}{{0%,{t}%{{opacity:0}}{t+3}%,96%{{opacity:1}}99%,100%{{opacity:0}}}}')
-        cajas.append(
-            f'<g class="tarjeta"><rect class="marco" x="{x}" y="{y}" width="{cw}" height="{ch}" rx="12" fill="{CAJA}" stroke="{EJE}"/>'
-            f'<circle cx="{x+30}" cy="{y+31}" r="15" fill="{EJE}"/>'
-            f'<g class="p{i}"><rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="12" fill="{col}" fill-opacity=".08" stroke="{col}" stroke-width="2"{" stroke-dasharray=" + chr(34) + "6 5" + chr(34) if col == FALTA else ""}/>'
-            f'<circle cx="{x+30}" cy="{y+31}" r="15" fill="{col}" fill-opacity=".3" stroke="{col}" stroke-width="1.5"/></g>'
-            f'<text x="{x+30}" y="{y+36.5}" fill="{TXT}" font-size="15" font-weight="700" text-anchor="middle">{i+1}</text>'
-            f'<text x="{x+54}" y="{y+37}" fill="{TXT}" font-size="17" font-weight="700">{titulo}</text>'
-            f'<text x="{x+18}" y="{y+68}" fill="{GRIS}" font-size="15">{a}</text>'
-            f'<text x="{x+18}" y="{y+88}" fill="{GRIS}" font-size="15">{b}</text>'
-            f'<g class="ico" transform="translate({x+cw-46},{y+15}) scale(.95)" fill="none" stroke="{col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
-            f'{icono.replace("{c}", col)}</g></g>')
-        if i:
-            px, py = xy[i - 1]
-            if py == y:
-                s = 1 if x > px else -1
-                ini, fin = (px + cw + 5, x - 5) if s > 0 else (px - 5, x + cw + 5)
-                cy = y + ch / 2
-                d = f'M{ini},{cy}H{fin}M{fin-6*s},{cy-5}L{fin},{cy}L{fin-6*s},{cy+5}'
-            else:
-                cx, fin = x + cw / 2, y - 5
-                d = f'M{cx},{py+ch+5}V{fin}M{cx-5},{fin-6}L{cx},{fin}L{cx+5},{fin-6}'
-            linea = f'<path d="{d}" fill="none" stroke-width="2.2" stroke-linecap="round" stroke="'
-            flechas.append(f'{linea}{EJE}"/><g class="p{i}">{linea}{col}"/></g>')
-    # arranca con todo encendido y luego recorre los pasos
-    usos = ''.join(f'.p{i}{{animation:p{i} {DUR}s linear -{DUR*.84:.1f}s infinite}}' for i in range(len(PASOS)))
-    css += [f'@keyframes {n}{{{k}}}' for n, k in MINI.items()]
-    usos += ''.join(f'.{n}{{animation:{n} {TIEMPO.get(n, 4.2)}s ease-in-out infinite}}' for n in MINI)
-    usos += '.b{animation-delay:.35s}.d{animation-delay:.7s}'
-    fijo = ('.raya{stroke-dasharray:1}.sube,.brota{transform-box:fill-box}.sube{transform-origin:bottom}.brota{transform-origin:center}'
-            '.sube,.entra{fill-opacity:.45}.cae{fill:#161b22}')
+def t(x, y, s, c=TXT, f=14, b=False, medio=True):
+    return f'<text x="{x:.1f}" y="{y}" fill="{c}" font-size="{f}"{" font-weight=\"700\"" if b else ""}{" text-anchor=\"middle\"" if medio else ""}>{s}</text>'
+
+
+def linea(d, col, s, fuerte=.65):
+    return (f'<path class="une" d="{d}" fill="none" stroke="{col}" stroke-width="2.4" opacity="{fuerte}"/>'
+            f'<path class="sav" style="animation-delay:{s:.2f}s" pathLength="100" d="{d}" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>')
+
+
+def numero(x, y, n, col, s, r=17):
+    return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="{col}"/><circle class="aro" style="animation-delay:{s:.2f}s" cx="{x}" cy="{y}" r="{r+5}" fill="none" stroke="{col}" stroke-width="2.5"/>'
+            + t(x, y + 6, n, FONDO, 18, True))
+
+
+def guarda(archivo, w, h, cuerpo):
+    a = 100 * 1.5 / CICLO
+    css = (f'.sav{{stroke-dasharray:6 200;stroke-dashoffset:7;opacity:0}}.aro{{opacity:0}}'
+           f'@keyframes sav{{0%{{stroke-dashoffset:7;opacity:0}}1%{{opacity:1}}{a-1:.1f}%{{opacity:1}}{a:.1f}%,100%{{stroke-dashoffset:-100;opacity:0}}}}'
+           f'@keyframes aro{{0%,{a+6:.1f}%,100%{{opacity:0}}2%,{a+2:.1f}%{{opacity:1}}}}'
+           f'@media (prefers-reduced-motion:no-preference){{.sav{{animation:sav {CICLO}s linear infinite}}.aro{{animation:aro {CICLO}s linear infinite}}}}')
     (RAIZ / 'assets' / archivo).write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" font-family="system-ui,sans-serif">\n'
-        f'<title>Cómo se construyó este repositorio, en once pasos y lo que falta</title>\n'
-        f'<style>{fijo}{"".join(css)}@media (prefers-reduced-motion:no-preference){{{usos}}}</style>\n'
-        f'<rect width="{w}" height="{h}" rx="14" fill="{FONDO}"/>\n'
-        f'<text x="{x0}" y="42" fill="{TXT}" font-size="22" font-weight="700">De los scripts de clase a esta página</text>\n'
-        + '\n'.join(flechas + cajas) + '\n</svg>\n', encoding='utf-8')
+        f'<title>Siete etapas, del 21 al 24 de diciembre de 2026: qué entró, cómo se procesó y qué salió en cada una, y lo que falta</title>\n<style>{css}</style>\n'
+        f'<rect width="{w}" height="{h}" rx="14" fill="{FONDO}"/>\n' + '\n'.join(cuerpo) + '\n</svg>\n', encoding='utf-8')
 
 
-genera('proceso.svg', 900, 3, 256, 108, 30, 34, 36, 66)
-genera('proceso-celular.svg', 440, 1, 392, 104, 0, 26, 24, 66)
+def escritorio():
+    w, x0, P = 1120, 58, 120
+    fin = w - 20
+    caj, lin, num = [], [], []
+    Y = dict(ent=92, cor=214, cod=372, pro=500, sal=660, arm=790, repo=966, falta=1232)
+    seg = lambda n, mas=0: (n - 1) * PASO + mas
+    fw = (fin - x0 - 50) / 6
+    cx = {f: x0 + k * (fw + 10) + fw / 2 for k, f in enumerate(FUENTES)}
+
+    def franja(y1, y2, txt, col):
+        caj.append(f'<rect x="12" y="{y1}" width="32" height="{y2-y1}" rx="8" fill="{col}" fill-opacity=".16" stroke="{col}" stroke-opacity=".6"/>'
+                   f'<text transform="translate(33,{(y1+y2)/2}) rotate(-90)" text-anchor="middle" fill="{col}" font-size="15" font-weight="700">{txt}</text>')
+
+    def une(x1, y1, x2, y2, col, s, recto=0):
+        a = y1 + recto          # baja recto un tramo, para no pasar por detrás de otra caja
+        lin.append(linea(f'M{x1:.1f},{y1}V{a}C{x1:.1f},{a+(y2-a)*.55:.0f} {x2:.1f},{y2-(y2-a)*.55:.0f} {x2:.1f},{y2}', col, s))
+
+    def proceso(c, m, y, a):
+        n, col, f, nom, l1, l2, con = E[c][:7]
+        x = m - a / 2
+        cx[c] = m
+        caj.extend([f'<rect class="cj" x="{x:.1f}" y="{y}" width="{a}" height="{P}" rx="26" fill="{FONDO}" stroke="{col}" stroke-width="1.8"/>', t(m, y + 27, nom, col, 16, True),
+                    t(m, y + 48, l1), t(m, y + 65, l2), t(m, y + 85, f'con {con}', GRIS, 13.5), t(m, y + 106, f, col, 14, True)])
+        num.append(numero(round(x + 8, 1), y + 8, n, col, seg(n)))
+
+    def salida(c, y, a, alto=78):
+        n, col = E[c][:2]
+        x, m = cx[c] - a / 2, cx[c]
+        caj.extend([f'<rect class="cj" x="{x:.1f}" y="{y}" width="{a}" height="{alto}" rx="10" fill="{col}"/>', t(m, y + 25, E[c][7], FONDO, 16, True), t(m, y + 46, E[c][8], FONDO), t(m, y + 64, E[c][9], FONDO)])
+
+    for f, (col, nom, a, b) in FUENTES.items():
+        caj += [f'<rect class="cj" x="{cx[f]-fw/2:.1f}" y="{Y["ent"]}" width="{fw:.1f}" height="80" rx="12" fill="{CAJA}" stroke="{col}" stroke-width="1.8"/>',
+                t(cx[f], Y['ent'] + 26, nom, TXT, 15, True), t(cx[f], Y['ent'] + 48, a, GRIS, 13.5), t(cx[f], Y['ent'] + 66, b, GRIS, 13.5)]
+    e2, s2 = Y['ent'] + 80, Y['sal'] + 78
+    color = lambda f: FUENTES[f][0]
+    proceso('cor', (cx['cod'] + cx['dat']) / 2, Y['cor'], 220); salida('cor', Y['cod'], 206)
+    une(cx['cod'], e2, cx['cor'] - 45, Y['cor'], color('cod'), seg(1)); une(cx['dat'], e2, cx['cor'] + 45, Y['cor'], color('dat'), seg(1))
+    une(cx['cor'], Y['cor'] + P, cx['cor'], Y['cod'], E['cor'][1], seg(1, .6))
+    proceso('res', 330, Y['pro'], 230); proceso('amp', 680, Y['pro'], 230); proceso('mas', 990, Y['pro'], 200)
+    for c, a in (('res', 220), ('amp', 220), ('mas', 200)):
+        salida(c, Y['sal'], a); une(cx[c], Y['pro'] + P, cx[c], Y['sal'], E[c][1], seg(E[c][0], .6))
+    une(cx['cor'], Y['cod'] + 78, cx['res'] - 45, Y['pro'], E['cor'][1], seg(2)); une(cx['enu'], e2, cx['res'] + 50, Y['pro'], color('enu'), seg(2), 200)
+    une(cx['lib'], e2, 635, Y['pro'], color('lib'), seg(5), 60); une(cx['sil'], e2, 680, Y['pro'], color('sil'), seg(5), 60)
+    une(cx['pap'] - 22, e2, 725, Y['pro'], color('pap'), seg(5), 60); une(cx['pap'] + 18, e2, cx['mas'], Y['pro'], color('pap'), seg(6), 60)
+    proceso('con', 178, Y['arm'], 220); proceso('arm', 476, Y['arm'], 230); proceso('map', 790, Y['arm'], 220)
+    une(cx['res'] - 45, s2, cx['con'], Y['arm'], E['res'][1], seg(3)); une(cx['res'] + 45, s2, cx['arm'] - 45, Y['arm'], E['res'][1], seg(4))
+    une(cx['amp'] - 45, s2, cx['arm'] + 45, Y['arm'], E['amp'][1], seg(5, 1.2)); une(cx['amp'] + 45, s2, cx['map'] - 45, Y['arm'], E['amp'][1], seg(7)); une(cx['mas'] - 45, s2, cx['map'] + 45, Y['arm'], E['mas'][1], seg(7))
+    alto, ancho = 218, (fin - x0 - 28 - 6 * 12) / 7
+    caj.append(f'<rect class="panel" x="{x0}" y="{Y["repo"]}" width="{fin-x0}" height="{alto}" rx="16" fill="{CAJA}" stroke="{TXT}" stroke-width="2.4"/>')
+    yh = Y['repo'] + 14
+    for k, (col, para, cant, que, l1, l2) in enumerate(HOY):
+        x = x0 + 14 + k * (ancho + 12)
+        m = x + ancho / 2
+        caj += [f'<rect class="cj" x="{x:.1f}" y="{yh}" width="{ancho:.1f}" height="142" rx="10" fill="{FONDO}" stroke="{col}" stroke-width="1.8"/>', t(m, yh + 22, para, col, 13.5, True),
+                t(m, yh + 60, cant, col, 34, True), t(m, yh + 84, que, TXT, 14, True), t(m, yh + 106, l1, GRIS, 13), t(m, yh + 124, l2, GRIS, 13)]
+        c, dx = (('con', -30), ('con', 30), ('arm', -30), ('arm', 30), ('map', -30), ('map', 30), ('mas', 30))[k]
+        une(cx[c] + dx, s2 if c == 'mas' else Y['arm'] + P, m, yh, E[c][1], seg(E[c][0], .7), Y['arm'] + P - s2 if c == 'mas' else 0)
+    med = (x0 + fin) / 2
+    caj += [t(med, Y['repo'] + 181, 'Este repositorio, hoy', TXT, 19, True), t(med, Y['repo'] + 204, 'Datos categóricos · Una muestra · Pareadas y dos independientes · Varias muestras', GRIS, 14.5)]
+    lin.append(f'<path class="une" d="M{med},{Y["repo"]+alto}V{Y["falta"]}" fill="none" stroke="{FUTURO}" stroke-width="2.4" stroke-dasharray="7 6" opacity=".8"/>')
+    caj += [f'<rect class="cj" x="{med-150}" y="{Y["falta"]}" width="300" height="80" rx="12" fill="{FONDO}" stroke="{FUTURO}" stroke-width="1.8" stroke-dasharray="7 6"/>',
+            t(med, Y['falta'] + 26, FALTA[0], TXT, 16, True), t(med, Y['falta'] + 48, FALTA[1], GRIS), t(med, Y['falta'] + 66, FALTA[2], GRIS)]
+    franja(Y['ent'], e2, 'Entradas', '#fb923c'); franja(Y['cor'], Y['cor'] + P, 'Proceso', TXT); franja(Y['cod'], Y['cod'] + 78, 'Salida', '#4ade80')
+    franja(Y['pro'], Y['pro'] + P, 'Proceso', TXT); franja(Y['sal'], s2, 'Salidas', '#4ade80'); franja(Y['arm'], Y['arm'] + P, 'Proceso', TXT)
+    franja(Y['repo'], Y['repo'] + alto, 'Salidas finales', '#4ade80'); franja(Y['falta'], Y['falta'] + 80, 'Falta', FUTURO)
+    guarda('proceso.svg', w, Y['falta'] + 100, [t(x0, 38, 'Qué entró, cómo se procesó y qué salió', TXT, 23, True, False),
+           t(x0, 66, 'Los números, del 1 al 7, dan el orden. Diciembre de 2026.', GRIS, 15, False, False)] + lin + caj + num)
+
+
+def celular():
+    w, tx, x0, cw, y = 440, 26, 56, 370, 130
+    der = lambda s: s.replace('<text', '<text text-anchor="end"')
+    s, lin, ini = [t(16, 40, 'Siete etapas, de los scripts', TXT, 23, True, False), t(16, 68, 'a este repositorio', TXT, 23, True, False), t(16, 94, 'Diciembre de 2026', GRIS, 15, False, False)], [], y
+    for n, col, f, nom, a, b, con, sal, c, d, ent in E.values():
+        s += [numero(tx, y + 6, n, col, (n - 1) * PASO, 15), t(x0, y + 12, nom, TXT, 19, True, False), der(t(x0 + cw, y + 12, f, GRIS, 15, False, False))]
+        y += 30
+        yp = y + 40 + 31 * len(ent)
+        h = yp + 148 - y
+        s += [f'<rect x="{x0}" y="{y}" width="{cw}" height="{h}" rx="14" fill="{CAJA}" stroke="{col}" stroke-width="1.8"/>', t(x0 + 14, y + 23, 'ENTRA', GRIS, 13, True, False)]
+        for i, e in enumerate(ent):
+            propia, yy = e in E, y + 32 + 31 * i
+            ce, txt = (E[e][1], f'{E[e][7]} (etapa {E[e][0]})') if propia else FUENTES[e][:2]
+            s.append(f'<rect class="ent" x="{x0+12}" y="{yy}" width="250" height="26" rx="13" fill="{ce}" fill-opacity="{1 if propia else .14}" stroke="{ce}" stroke-width="1.5"/>' + t(x0 + 137, yy + 18, txt, FONDO if propia else TXT, 14.5, propia))
+        s += [t(x0 + 14, yp + 14, 'PROCESO', GRIS, 13, True, False), t(x0 + 92, yp + 14, f'con {con}', col, 15.5, True, False), t(x0 + 14, yp + 36, a, TXT, 15, False, False), t(x0 + 14, yp + 55, b, TXT, 15, False, False),
+              t(x0 + 14, yp + 78, 'SALE', GRIS, 13, True, False), f'<rect x="{x0+12}" y="{yp+86}" width="{cw-24}" height="52" rx="9" fill="{col}"/>', t(x0 + 26, yp + 108, sal, FONDO, 16.5, True, False), t(x0 + 26, yp + 128, f'{c} {d}', FONDO, 14.5, False, False)]
+        y += h + 28
+    lin.append(f'<path d="M{tx},{ini}V{y}" stroke="{EJE}" stroke-width="5"/>')
+    alto = 44 + 70 * len(HOY)
+    s += [f'<rect x="12" y="{y}" width="{w-24}" height="{alto}" rx="14" fill="{CAJA}" stroke="{TXT}" stroke-width="2.4"/>', t(w / 2, y + 28, 'Este repositorio, hoy', TXT, 19, True)]
+    for k, (col, para, cant, que, l1, l2) in enumerate(HOY):
+        yy = y + 42 + 70 * k
+        s += [f'<rect x="22" y="{yy}" width="{w-44}" height="62" rx="10" fill="{FONDO}" stroke="{col}" stroke-width="1.8"/>', t(52, yy + 41, cant, col, 28, True), t(84, yy + 25, que, TXT, 16, True, False),
+              der(t(w - 32, yy + 25, para, col, 13, True, False)), t(84, yy + 47, f'{l1} {l2}', GRIS, 13.5, False, False)]
+    y += alto
+    lin.append(f'<path d="M{w/2},{y}V{y+30}" stroke="{FUTURO}" stroke-width="2.6" stroke-dasharray="7 6"/>')
+    s += [f'<rect x="{x0-20}" y="{y+30}" width="{cw}" height="62" rx="12" fill="{FONDO}" stroke="{FUTURO}" stroke-width="1.8" stroke-dasharray="7 6"/>', t(x0 - 6, y + 56, f'Falta: {FALTA[0]}', TXT, 17, True, False), t(x0 - 6, y + 78, f'{FALTA[1]} {FALTA[2]}', GRIS, 14, False, False)]
+    guarda('proceso-celular.svg', w, y + 106, lin + s)
+
+
+escritorio()
+celular()
