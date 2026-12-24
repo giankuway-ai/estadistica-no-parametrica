@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Más allá del curso — Estadística No Paramétrica</title>
+<style>/*KATEX_CSS*/</style>
+<style>
+:root{--tx:#1f2937;--su:#6b7280;--bg:#fbfbfa;--ca:#fff;--li:#e5e7eb;--ac:#0f766e;--ac2:#e07a5f;--cod:#f4f5f7;--sal:#10231f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pagina{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1180px;margin:0 auto;gap:0 36px;padding:0 20px}
+nav.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:28px 0;font-size:14px}
+nav.toc b{display:block;margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--su)}
+nav.toc a{display:block;padding:4px 10px;border-left:2px solid var(--li);color:var(--su);text-decoration:none}
+nav.toc a:hover,nav.toc a.on{color:var(--ac);border-color:var(--ac)}
+nav.toc a.sub{padding-left:22px;font-size:13px}
+main{min-width:0;padding:34px 0 80px}
+header h1{font-size:2rem;line-height:1.2;margin:0 0 6px}
+header p{margin:4px 0;color:var(--su)}
+h2{font-size:1.5rem;margin:56px 0 6px;padding-top:18px;border-top:1px solid var(--li)}
+h2 small{display:block;font-size:.9rem;font-weight:500;color:var(--su);margin-top:2px}
+h3{font-size:1.15rem;margin:28px 0 6px}
+h4{font-size:1rem;margin:20px 0 4px;color:var(--ac)}
+p,li{max-width:76ch}
+a{color:var(--ac)}
+table{border-collapse:collapse;margin:12px 0;font-size:.95rem}
+th,td{border:1px solid var(--li);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#f3f4f6}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.caja{border-left:4px solid var(--ac);background:#f0f9f7;padding:10px 16px;margin:14px 0;border-radius:0 6px 6px 0}
+.caja.ojo{border-color:#d97706;background:#fff7ed}
+.caja b.t{display:block;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--su)}
+.caja p{margin:.4em 0}
+.formula{margin:10px 0;overflow-x:auto;overflow-y:hidden}
+.ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--li);border:1px solid var(--li);border-radius:8px;overflow:hidden;margin:12px 0 18px}
+.ficha>div{background:#fff;padding:9px 12px;font-size:.93rem;line-height:1.45}
+.ficha>div b{display:block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ac);margin-bottom:2px}
+.ficha>div.wide{grid-column:1/-1;background:#f7faf9}
+.mapa{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.rama{border:1px solid var(--li);border-radius:10px;background:#fff;padding:10px 12px}
+.rama h4{margin:0 0 2px}
+.rama small{color:var(--su);display:block;margin-bottom:8px}
+.nodo{display:block;border:1px solid #b7ddd6;background:#effaf7;border-radius:7px;padding:6px 10px;text-decoration:none;color:var(--tx);font-size:.92rem;line-height:1.35}
+.nodo:hover{background:#dff3ee}
+.nodo .sb{display:block;color:var(--su);font-size:.8rem}
+.flecha{text-align:center;color:var(--su);font-size:.8rem;line-height:1.25;margin:3px 0}
+.ejemplo{border:1px dashed #9ca3af;border-radius:8px;padding:2px 16px 8px;margin:14px 0;background:#fcfcfb}
+.ejemplo>b.t{display:inline-block;margin:10px 0 0;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--su)}
+details.res>summary,details.ejemplo>summary{cursor:pointer;color:var(--ac);font-size:.88rem;font-weight:600;padding:5px 0}
+details.ejemplo>summary{padding:9px 0 5px}
+.prob{background:var(--ca);border:1px solid var(--li);border-radius:10px;padding:6px 22px 18px;margin:22px 0}
+.prob>h3{margin:14px 0 4px}
+.enun{background:#f3f4f6;border-radius:6px;padding:8px 14px;margin:8px 0 14px}
+.enun small{color:var(--su)}
+.pasos{list-style:none;padding:0;margin:14px 0;counter-reset:p}
+.pasos>li{display:grid;grid-template-columns:34px 1fr;gap:0 10px;margin:0 0 14px;max-width:none}
+.pasos>li::before{counter-increment:p;content:counter(p);background:var(--ac);color:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-weight:700;font-size:.9rem;margin-top:2px}
+.pasos>li.cod::before{background:#475569}
+.uso{display:block;margin-top:4px;font-size:.86rem;color:var(--su);border-left:3px solid #cfe7e2;padding-left:9px}
+.concl{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:6px;padding:8px 14px}
+.concl.si{background:#fff1ee;border-color:#f6c5b9}
+pre{margin:8px 0;padding:12px 14px;border-radius:6px;overflow-x:auto;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:2}
+pre.codigo{background:var(--cod);border:1px solid var(--li);position:relative}
+pre.salida{background:var(--sal);color:#d1fae5}
+pre.salida::before{content:"salida de R";display:block;font:11px system-ui;letter-spacing:.06em;text-transform:uppercase;color:#6ee7b7;margin-bottom:6px}
+button.cp{position:absolute;right:8px;top:8px;font:12px system-ui;border:1px solid var(--li);background:#fff;border-radius:4px;padding:2px 8px;cursor:pointer;color:var(--su)}
+code.i{overflow-wrap:anywhere;background:#eef0f3;padding:1px 5px;border-radius:3px;font:.88em ui-monospace,Menlo,Consolas,monospace}
+figure{margin:14px 0}figure svg{max-width:100%;height:auto}
+figcaption{font-size:.88rem;color:var(--su)}
+.chip{display:inline-block;font-size:.78rem;background:#e6f4f1;color:var(--ac);border-radius:99px;padding:1px 9px;font-weight:600}
+@media(max-width:900px){.pagina{display:block;padding:0 14px}nav.toc{position:static;max-height:none;padding:14px 0;border-bottom:1px solid var(--li)}nav.toc a.sub{display:none}.prob{padding:2px 12px 12px}.mapa{grid-template-columns:1fr}}
+@media print{nav.toc{display:none}.pagina{display:block}.prob{break-inside:avoid-page}}
+</style>
+<style>
+.red{display:grid;gap:8px;margin:8px 0 18px}.fila{display:grid;grid-template-columns:200px 24px 1fr;align-items:center;gap:8px}
+.fila .de{background:#e6f4f1;border:1px solid #b7ddd6;border-radius:8px;padding:6px 12px;font-weight:600;text-decoration:none;color:var(--tx);line-height:1.3}
+.fila .de small{display:block;font-weight:400;color:var(--su)}.fila .fl{color:var(--su);text-align:center}
+.fila .a{display:flex;flex-wrap:wrap;gap:8px}.fila .ab{border:1px solid var(--li);background:#fff;border-radius:8px;padding:6px 12px;text-decoration:none;color:var(--tx);line-height:1.4}
+.fila .ab span{display:block;width:max-content;margin-top:2px}
+.ya,.falta{font-size:.74rem;font-weight:600;border-radius:99px;padding:0 8px;background:#dcf3e6;color:#166534}.falta{background:#fef0dc;color:#92400e}
+@media(max-width:600px){.fila{grid-template-columns:minmax(0,118px) 14px minmax(0,1fr);gap:6px}.fila .de,.fila .ab{padding:6px 9px;font-size:.92rem}.fila .a{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="pagina">
+<nav class="toc" id="toc"><b>Más allá del curso</b></nav>
+<main>
+<header>
+<p class="chip">Estadística No Paramétrica · 2026-II</p>
+<h1>Más allá del curso: mapa de lo que sigue</h1>
+<p>Qué temas se desbloquean con cada prueba que ya viste, sobre todo en dos usos que el curso no toca: <b>evaluar modelos</b> y <b>A/B testing</b>.</p>
+<div class="caja ojo"><b class="t">Cómo leerlo</b><p>Lo marcado <span class="ya">resuelto aquí</span> tiene un ejemplo con código más abajo. Lo marcado <span class="falta">por abordar</span> es el siguiente paso, con una fuente para empezar. No es material del profesor. Todos los números salen de R.</p></div>
+</header>
+
+<h2 id="mapa">El mapa</h2>
+<p>A la izquierda, lo que ya sabes; a la derecha, lo que abre.</p>
+<h3>Modelos</h3>
+<div class="red">
+<div class="fila"><a class="de" href="clase-03_pareadas-y-dos-independientes.html#mw">Mann-Whitney<small>Clase 3</small></a><span class="fl">→</span><div class="a"><a class="ab" href="#m-auc">AUC de un modelo<span class="ya">resuelto aquí</span></a></div></div>
+<div class="fila"><a class="de" href="clase-01_datos-categoricos.html#mcnemar">McNemar<small>Clase 1</small></a><span class="fl">→</span><div class="a"><a class="ab" href="#m-mcn">Comparar dos clasificadores<span class="ya">resuelto aquí</span></a></div></div>
+<div class="fila"><a class="de" href="clase-03_pareadas-y-dos-independientes.html#wil">Wilcoxon pareado<small>Clase 3</small></a><span class="fl">→</span><div class="a"><a class="ab" href="#m-wil">Dos algoritmos, muchos datos<span class="ya">resuelto aquí</span></a></div></div>
+<div class="fila"><a class="de" href="clase-04_varias-muestras-independientes.html#fri">Friedman<small>Clase 4</small></a><span class="fl">→</span><div class="a"><a class="ab" href="#m-fri">Varios algoritmos<span class="ya">resuelto aquí</span></a></div></div>
+<div class="fila"><a class="de" href="material-extra-clase-1.html#spear">Contar ordenaciones<small>Material extra 1</small></a><span class="fl">→</span><div class="a"><a class="ab" href="#m-perm">Importancia de variables<span class="ya">resuelto aquí</span></a></div></div>
+<div class="fila"><a class="de" href="clase-03_pareadas-y-dos-independientes.html#forma">KS de dos muestras<small>Clase 3</small></a><span class="fl">→</span><div class="a"><a class="ab" href="#m-drift">Vigilar cambios en los datos<span class="ya">resuelto aquí</span></a><a class="ab" href="#despues">MMD: muchas variables a la vez<span class="falta">por abordar</span></a></div></div>
+<div class="fila"><a class="de" href="clase-02_bondad-de-ajuste-y-aleatoriedad.html#wil">Rangos<small>Clase 2</small></a><span class="fl">→</span><div class="a"><a class="ab" href="#m-conf">Intervalos conformales<span class="ya">resuelto aquí</span></a></div></div>
+</div>
+<h3>A/B testing</h3>
+<div class="red">
+<div class="fila"><a class="de" href="clase-03_pareadas-y-dos-independientes.html#mw">Mann-Whitney<small>Clase 3</small></a><span class="fl">→</span><div class="a"><a class="ab" href="#a-mw">Qué compara de verdad<span class="ya">resuelto aquí</span></a><a class="ab" href="#despues">Por estratos: van Elteren<span class="falta">por abordar</span></a></div></div>
+<div class="fila"><a class="de" href="material-extra-clase-3.html#uexacta">U exacta<small>Material extra 3</small></a><span class="fl">→</span><div class="a"><a class="ab" href="#a-perm">Prueba de permutación<span class="ya">resuelto aquí</span></a></div></div>
+<div class="fila"><a class="de" href="material-extra-clase-3.html#hl2">Hodges-Lehmann<small>Material extra 3</small></a><span class="fl">→</span><div class="a"><a class="ab" href="#a-boot">Bootstrap<span class="ya">resuelto aquí</span></a><a class="ab" href="#despues">Efecto en cuantiles<span class="falta">por abordar</span></a></div></div>
+<div class="fila"><a class="de" href="clase-01_datos-categoricos.html#homog">χ² de homogeneidad<small>Clase 1</small></a><span class="fl">→</span><div class="a"><a class="ab" href="#a-razon">Usuarios contra sesiones<span class="ya">resuelto aquí</span></a></div></div>
+<div class="fila"><a class="de" href="material-extra-clase-4.html#dunn">Comparaciones múltiples<small>Material extra 4</small></a><span class="fl">→</span><div class="a"><a class="ab" href="#a-peek">Mirar antes de tiempo<span class="ya">resuelto aquí</span></a><a class="ab" href="#despues">Pruebas secuenciales<span class="falta">por abordar</span></a><a class="ab" href="#despues">Falsos descubrimientos (BH)<span class="falta">por abordar</span></a></div></div>
+<div class="fila"><a class="de" href="clase-01_datos-categoricos.html#corr">Correlación<small>Clase 1</small></a><span class="fl">→</span><div class="a"><a class="ab" href="#despues">CUPED: reducir varianza<span class="falta">por abordar</span></a></div></div>
+</div>
+<h3>Otros caminos</h3>
+<div class="red">
+<div class="fila"><a class="de" href="clase-01_datos-categoricos.html#corr">Spearman<small>Clase 1</small></a><span class="fl">→</span><div class="a"><a class="ab" href="#despues">Regresión no paramétrica<span class="falta">por abordar</span></a></div></div>
+<div class="fila"><a class="de" href="clase-01_datos-categoricos.html#mh">Mantel-Haenszel<small>Clase 1</small></a><span class="fl">→</span><div class="a"><a class="ab" href="#despues">Supervivencia: Kaplan-Meier y log-rank<span class="falta">por abordar</span></a></div></div>
+</div>
+
+<h2 id="orden">Por dónde empezar</h2>
+<ol>
+<li><b>Permutación y bootstrap</b> (<a href="#a-perm">A2</a>, <a href="#a-boot">A3</a>). Es lo que más rinde: la misma idea sirve para medias, razones, AUC o cualquier métrica.</li>
+<li><b>Qué compara de verdad Mann-Whitney</b> (<a href="#a-mw">A1</a>). Evita el error más común al llevar rangos a un A/B.</li>
+<li><b>AUC y comparación de modelos</b> (<a href="#m-auc">M1</a> a <a href="#m-fri">M4</a>). Son pruebas que ya sabes, con otro nombre.</li>
+<li><b>Mirar antes de tiempo y unidad de análisis</b> (<a href="#a-razon">A4</a>, <a href="#a-peek">A5</a>). Ninguna prueba, tampoco las no paramétricas, te salva de esto.</li>
+<li>Después, según lo que necesites: conformal, regresión no paramétrica, supervivencia.</li>
+</ol>
+<div class="caja"><b class="t">La idea que une todo</b><p>«No paramétrico» quita el supuesto sobre la <b>forma</b> de la distribución. No quita los otros: independencia, asignación al azar y haber decidido el análisis antes de ver los datos. En modelos y en A/B, casi todos los errores graves vienen de esos.</p></div>
+<details class="res"><summary><span>Paquetes que usa esta página</span></summary>
+{{code:prep}}
+</details>
+
+<h2 id="modelos">Modelos<small>Las pruebas del curso para evaluar, comparar y vigilar modelos</small></h2>
+<p>Datos reales: diabetes en mujeres de la comunidad Pima (paquete <code class="i">MASS</code>). Se entrena con 200 y se evalúa con otras 332, que ningún modelo vio.</p>
+{{code:m_modelos}}
+{{out:m_modelos}}
+
+<div class="prob" id="m-auc"><h3>M1 · El AUC es Mann-Whitney</h3>
+<div class="ficha"><div><b>Viene de</b><a href="clase-03_pareadas-y-dos-independientes.html#mw">Mann-Whitney</a> y <a href="clase-03_pareadas-y-dos-independientes.html#forma">KS de dos muestras</a></div><div><b>Pregunta</b>¿El modelo ordena bien los casos?</div></div>
+<p>Toma los puntajes de los enfermos y de los sanos como dos muestras. $U$ cuenta en cuántos pares el enfermo tiene mayor puntaje, y el AUC es esa proporción:</p>
+<div class="formula">$$\text{AUC}=\frac{U}{n_1n_0}=P(\text{puntaje}_{\text{enfermo}}>\text{puntaje}_{\text{sano}})$$</div>
+{{code:m_auc}}
+{{out:m_auc}}{{check:m_auc|0.866     0.776}}{{check:m_auc|0.8658823}}{{check:m_auc|0.5849}}
+<p class="concl"><b>Lectura.</b> En 86.6 % de los pares, la regresión logística da mayor puntaje a la persona con diabetes; el árbol, en 77.6 % (los empates cuentan medio). Y el «KS» que se reporta en modelos de crédito es el $D$ de Kolmogorov-Smirnov entre las dos muestras: 0.585.</p>
+</div>
+
+<div class="prob" id="m-mcn"><h3>M2 · Dos clasificadores, los mismos casos: McNemar</h3>
+<div class="ficha"><div><b>Viene de</b><a href="clase-01_datos-categoricos.html#mcnemar">McNemar</a></div><div><b>Pregunta</b>¿Un modelo acierta más que el otro?</div></div>
+<p>Los dos modelos se prueban en las mismas personas, así que los aciertos están <b>pareados</b>. Comparar las dos exactitudes como muestras independientes sería un error. Solo informan los casos en que uno acierta y el otro falla.</p>
+{{code:m_mcn}}
+{{out:m_mcn}}{{check:m_mcn|49   17}}{{check:m_mcn|40  226}}{{check:m_mcn|0.0032}}
+<p class="concl si"><b>Se rechaza $H_0$</b> ($p=0.003$). La logística acierta en 40 casos donde el árbol falla; al revés, solo en 17. Vale para estos dos modelos ya entrenados y el corte 0.5: no dice que la logística gane siempre.</p>
+</div>
+
+<div class="prob" id="m-wil"><h3>M3 · Dos algoritmos en muchos conjuntos de datos: Wilcoxon</h3>
+<div class="ficha"><div><b>Viene de</b><a href="clase-03_pareadas-y-dos-independientes.html#wil">Wilcoxon pareado</a></div><div><b>Fuente</b>Demšar (2006), p. 7–8, tabla 2</div></div>
+<p>¿Conviene ajustar el parámetro $m$ del árbol C4.5? Hay AUC en 14 conjuntos de datos. Un conjunto difícil baja los dos valores: por eso se comparan las diferencias. Demšar recomienda Wilcoxon en lugar de la $t$ pareada porque no exige normalidad y un conjunto extremo pesa menos.</p>
+{{code:m_wil}}
+{{out:m_wil}}{{check:m_wil|93     12}}{{check:m_wil|0.0120}}
+<p class="concl si"><b>Se rechaza $H_0$.</b> La suma menor es 12 y el valor crítico es 21: ajustar $m$ ayuda. Coincide con el artículo.</p>
+<p class="uso">Ojo: la unidad es el <b>conjunto de datos</b>, no el pliegue de validación cruzada. Los pliegues comparten datos de entrenamiento, no son independientes, y una prueba pareada sobre ellos rechaza de más (p. 2).</p>
+</div>
+
+<div class="prob" id="m-fri"><h3>M4 · Varios algoritmos: Friedman y Nemenyi</h3>
+<div class="ficha"><div><b>Viene de</b><a href="clase-04_varias-muestras-independientes.html#fri">Friedman</a> y <a href="material-extra-clase-4.html#nemenyi">sus comparaciones por pares</a></div><div><b>Fuente</b>Demšar (2006), p. 11–14, tabla 6</div></div>
+<p>Cada conjunto de datos es un <b>bloque</b> y cada algoritmo un tratamiento. Se usa la corrección $F_F$ de Iman y Davenport, menos conservadora que la $\chi^2$, y luego la <b>diferencia crítica</b>: dos algoritmos difieren si sus rangos promedio se separan más que</p>
+<div class="formula">$$CD=q_\alpha\sqrt{\frac{k(k+1)}{6N}}$$</div>
+{{code:m_fri}}
+{{out:m_fri}}{{check:m_fri|3.143 2.000 2.893 1.964}}{{check:m_fri|9.2786 3.6863 0.0198}}{{check:m_fri|1.25  1.12}}
+<p class="concl si"><b>Friedman rechaza</b> ($p=0.020$), pero al 5 % ningún par supera la $CD$ de 1.25: la mayor separación es $3.143-1.964=1.179$. Al 10 % ($CD=1.12$), el C4.5 sin ajustar queda peor que las dos versiones que ajustan $m$.</p>
+<p class="uso">Si solo te interesa comparar contra un modelo base, decídelo antes: son $k-1$ comparaciones en vez de $k(k-1)/2$ y ganas potencia (p. 12).</p>
+</div>
+
+<div class="prob" id="m-perm"><h3>M5 · ¿Qué variables usa el modelo? Permutar</h3>
+<div class="ficha"><div><b>Viene de</b><a href="material-extra-clase-1.html#spear">Spearman exacto</a> (contar ordenaciones)</div><div><b>Pregunta</b>¿Cuánto empeora si pierdo esta variable?</div></div>
+<p>Desordenar una columna rompe su relación con la respuesta sin cambiar su distribución. La caída del AUC mide cuánto dependía de ella el modelo.</p>
+{{code:m_perm}}
+{{out:m_perm}}{{check:m_perm|0.151 0.051 0.039}}
+<p class="concl"><b>Lectura.</b> La glucosa domina: sin ella, el AUC baja 0.15. No es causalidad ni una prueba de hipótesis, y si dos variables se parecen, se reparten la importancia y ambas pueden parecer poco útiles.</p>
+</div>
+
+<div class="prob" id="m-drift"><h3>M6 · ¿Cambiaron los datos? El límite de KS</h3>
+<div class="ficha"><div><b>Viene de</b><a href="clase-03_pareadas-y-dos-independientes.html#forma">KS de dos muestras</a></div><div><b>Pregunta</b>¿Los datos de hoy se parecen a los de entrenamiento?</div></div>
+<p>Es habitual vigilar un modelo con KS en cada variable. El problema es el tamaño de muestra. Aquí está la proporción de rechazos cuando no hay cambio y cuando la media se mueve apenas 0.05 desviaciones:</p>
+{{code:m_drift}}
+{{out:m_drift}}{{check:m_drift|0.05  0.15   0.99}}
+<p class="concl"><b>Lectura.</b> Con 20 000 datos, un cambio sin importancia práctica se detecta 99 % de las veces. Para vigilar, mira el <b>tamaño</b> $D$ con un umbral acordado, no el p-valor. Y con 30 variables revisadas cada semana, corrige por comparaciones múltiples.</p>
+</div>
+
+<div class="prob" id="m-conf"><h3>M7 · Intervalos de predicción sin normalidad: conformal</h3>
+<div class="ficha"><div><b>Viene de</b>Los rangos: bajo $H_0$, cada puesto es igual de probable</div><div><b>Fuente</b>Angelopoulos y Bates (2021), p. 4–5</div></div>
+<p>Se aparta una muestra de <b>calibración</b> y se ordenan sus residuos absolutos. Si un dato nuevo es intercambiable con ellos, su residuo tiene la misma probabilidad de caer en cualquiera de los $n+1$ puestos. El residuo en el puesto $\lceil(n+1)(1-\alpha)\rceil$ da un intervalo que cubre al menos $1-\alpha$, <b>aunque el modelo sea malo</b>.</p>
+{{code:m_conf}}
+{{out:m_conf}}{{check:m_conf|9.871 0.902}}
+<p class="concl"><b>Lectura.</b> Para el géiser Old Faithful, el intervalo es la predicción ± 9.9 minutos en promedio y cubre 90.2 %, lo prometido. La garantía es en promedio sobre todos los casos, no para cada subgrupo, y se pierde si los datos cambian (M6).</p>
+</div>
+
+<h2 id="ab">A/B testing<small>Qué cambia cuando los datos vienen de un experimento</small></h2>
+<p>En un A/B se asigna al azar cada usuario a A o B y se compara una métrica. Es una comparación de dos muestras independientes, como en la <a href="clase-03_pareadas-y-dos-independientes.html">clase 3</a>, con tres diferencias: hay miles de datos, el efecto suele ser pequeño y la decisión se toma sobre <b>promedios</b> (ingreso por usuario).</p>
+<p>Los ejemplos son simulados a propósito: así se conoce la verdad y se puede ver si el método acierta.</p>
+
+<div class="prob" id="a-mw"><h3>A1 · Mann-Whitney no compara medias</h3>
+<div class="ficha"><div><b>Viene de</b><a href="clase-03_pareadas-y-dos-independientes.html#mw">Mann-Whitney</a></div><div><b>Error común</b>«Como no es normal, uso Mann-Whitney»</div></div>
+<p>Dos grupos con <b>la misma media</b> pero distinta forma. ¿Con qué frecuencia rechaza cada prueba?</p>
+{{code:a_mw}}
+{{out:a_mw}}{{check:a_mw|0.054 0.280}}{{check:a_mw|0.488}}
+<p class="concl"><b>Lectura.</b> Welch rechaza 5 %, como debe. Mann-Whitney rechaza 28 %, y no se equivoca: responde otra pregunta, si $P(B>A)$ es 1/2, y aquí es 0.488. Si la decisión es sobre el ingreso promedio, un «significativo» de Mann-Whitney puede llevarte a lanzar algo que no cambia el ingreso.</p>
+<p class="uso">Úsala cuando importe quién supera a quién (satisfacción, puestos) o cuando la forma sea la misma y solo se desplace.</p>
+</div>
+
+<div class="prob" id="a-perm"><h3>A2 · Prueba de permutación para la diferencia de medias</h3>
+<div class="ficha"><div><b>Viene de</b><a href="material-extra-clase-3.html#uexacta">U exacta</a>: repartir puestos entre dos grupos</div><div><b>Gana</b>La métrica que quieras, sin normalidad</div></div>
+<p>Es la misma idea que dio la distribución exacta de $U$, sin pasar por rangos: si el cambio no hace nada, las etiquetas A y B son intercambiables. Se barajan y se mira qué tan rara es la diferencia observada. Los datos son gasto por usuario; en la simulación, el efecto verdadero es +1.08.</p>
+{{code:a_datos}}
+{{out:a_datos}}{{check:a_datos|1.095}}{{check:a_datos|0.100     0.124}}
+{{code:a_perm}}
+{{out:a_perm}}{{check:a_perm|9.998000e-04 4.576916e-04}}
+<p class="concl si"><b>Se rechaza $H_0$</b> ($p\approx0.001$). Con 8 000 por grupo, permutación y Welch cuentan la misma historia: con muestras grandes Welch basta aunque el gasto sea muy asimétrico. La permutación aporta con muestras chicas o métricas raras.</p>
+<p class="uso">Su $H_0$ es que las dos distribuciones son <b>iguales</b>, no solo sus medias. Si las varianzas y los tamaños difieren mucho, conviene permutar el estadístico $t$ de Welch.</p>
+</div>
+
+<div class="prob" id="a-boot"><h3>A3 · Bootstrap: el intervalo, no solo el p-valor</h3>
+<div class="ficha"><div><b>Viene de</b><a href="material-extra-clase-3.html#hl2">Hodges-Lehmann</a>: ¿cuánto se separan?</div><div><b>Gana</b>Un intervalo para casi cualquier métrica</div></div>
+<p>Se remuestrea <b>con reposición</b> dentro de cada grupo y se recalcula la métrica muchas veces. Permutar imita un mundo sin efecto y sirve para probar; el bootstrap imita repetir el experimento y sirve para estimar.</p>
+{{code:a_boot}}
+{{out:a_boot}}{{check:a_boot|0.471 1.730}}{{check:a_boot|0.483 1.707}}
+<p class="concl"><b>Lectura.</b> B aumenta el gasto entre 0.47 y 1.73 por usuario. Si implementar solo se paga desde 1, el resultado es significativo y la decisión sigue <b>incierta</b>.</p>
+<p class="uso">Falla con muestras muy chicas, con el máximo y con colas muy pesadas: no puede inventar valores que no vio.</p>
+</div>
+
+<div class="prob" id="a-razon"><h3>A4 · La unidad correcta: usuarios, no sesiones</h3>
+<div class="ficha"><div><b>Viene de</b><a href="clase-01_datos-categoricos.html#homog">$\chi^2$ de homogeneidad</a> y permutación</div><div><b>Fuente</b>Deng, Knoblich y Lu (2018), p. 3–5</div></div>
+<p>Se asigna por usuario pero se mide clics por sesión. Las sesiones de una misma persona se parecen, así que no son datos independientes. Simulación <b>sin efecto</b>:</p>
+{{code:a_razon}}
+{{out:a_razon}}{{check:a_razon|0.1405            0.0555}}
+<p class="concl"><b>Lectura.</b> Tratar cada sesión como un dato da 14 % de falsos positivos en vez de 5 %. Permutar <b>usuarios completos</b> lo arregla. Con muchos datos, el método delta logra lo mismo más rápido.</p>
+</div>
+
+<div class="prob" id="a-peek"><h3>A5 · Mirar todos los días también rompe a Mann-Whitney</h3>
+<div class="ficha"><div><b>Viene de</b><a href="material-extra-clase-4.html#dunn">Comparaciones múltiples</a></div><div><b>Fuente</b>Johari, Pekelis y Walsh (2015), p. 1–4</div></div>
+<p>Sin efecto real, se mira el resultado 10 veces y se para en el primer $p\lt 0.05$:</p>
+{{code:a_peek}}
+{{out:a_peek}}{{check:a_peek|0.0540        0.1915        0.0320}}
+<p class="concl"><b>Lectura.</b> Los falsos positivos pasan de 5 % a 19 %. Con Bonferroni bajan a 3 %: es válido, pero gasta potencia, porque las miradas comparten datos. Las <b>pruebas secuenciales</b> están hechas para esto y son el siguiente paso natural.</p>
+</div>
+
+<h2 id="despues">Por abordar<small>Lo que queda para después, y de dónde parte cada tema</small></h2>
+<div class="scroll"><table>
+<tr><th>Tema</th><th>Parte de</th><th>Qué resuelve</th><th>Para empezar</th></tr>
+<tr><td><b>Pruebas secuenciales</b> (mSPRT, p-valores siempre válidos)</td><td>A5</td><td>Mirar cuando quieras sin inflar el error</td><td>Johari et al. (2015)</td></tr>
+<tr><td><b>CUPED</b></td><td><a href="clase-01_datos-categoricos.html#corr">Correlación</a></td><td>Usar datos previos al experimento para reducir la varianza en un factor $1-\rho^2$</td><td>Deng et al. (2013), p. 3–5</td></tr>
+<tr><td><b>A/B por estratos</b> (van Elteren)</td><td><a href="clase-01_datos-categoricos.html#mh">Mantel-Haenszel</a> y Mann-Whitney</td><td>Comparar dentro de cada país o segmento y combinar</td><td><code class="i">coin::wilcox_test(y ~ g | estrato)</code></td></tr>
+<tr><td><b>Efecto en cuantiles</b></td><td><a href="clase-04_varias-muestras-independientes.html#med">Prueba de la mediana</a></td><td>¿Mejoró el usuario típico o solo el 5 % de arriba?</td><td>Deng et al. (2018), p. 5–7; <code class="i">quantreg::rq</code></td></tr>
+<tr><td><b>Falsos descubrimientos</b> (Benjamini-Hochberg)</td><td><a href="material-extra-clase-4.html#dunn">Holm</a></td><td>Decenas de métricas o variables a la vez</td><td><code class="i">p.adjust(p, "BH")</code></td></tr>
+<tr><td><b>Regresión no paramétrica</b> (loess, splines, GAM)</td><td><a href="clase-01_datos-categoricos.html#corr">Spearman</a></td><td>La relación no es recta: ¿qué forma tiene?</td><td><code class="i">loess</code>, <code class="i">mgcv::gam</code></td></tr>
+<tr><td><b>Supervivencia</b> (Kaplan-Meier, log-rank)</td><td><a href="clase-01_datos-categoricos.html#mh">Mantel-Haenszel</a>, en cada momento</td><td>Tiempo hasta un evento cuando algunos aún no lo tienen</td><td><code class="i">survival::survfit</code>, <code class="i">survdiff</code></td></tr>
+<tr><td><b>Dos muestras con muchas variables</b> (MMD)</td><td><a href="clase-03_pareadas-y-dos-independientes.html#forma">KS de dos muestras</a></td><td>¿Cambió el conjunto completo, no cada columna?</td><td>Gretton et al. (2012), p. 723–725</td></tr>
+</table></div>
+
+<h2 id="fuentes">Fuentes</h2>
+<p>Seis artículos, todos de lectura gratuita:</p>
+<ul>
+<li><b>Demšar, J.</b> (2006). <a href="https://www.jmlr.org/papers/volume7/demsar06a/demsar06a.pdf">Statistical Comparisons of Classifiers over Multiple Data Sets</a>. <i>JMLR</i> 7. Los datos de M3 y M4 son suyos.</li>
+<li><b>Angelopoulos, A. N. y Bates, S.</b> (2021). <a href="https://arxiv.org/abs/2107.07511">A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification</a>.</li>
+<li><b>Johari, R., Pekelis, L. y Walsh, D. J.</b> (2015). <a href="https://arxiv.org/abs/1512.04922">Always Valid Inference: Bringing Sequential Analysis to A/B Testing</a>.</li>
+<li><b>Deng, A., Knoblich, U. y Lu, J.</b> (2018). <a href="https://arxiv.org/abs/1803.06336">Applying the Delta Method in Metric Analytics</a>.</li>
+<li><b>Deng, A. et al.</b> (2013). <a href="https://exp-platform.com/Documents/2013-02-CUPED-ImprovingSensitivityOfControlledExperiments.pdf">Improving the Sensitivity of Online Controlled Experiments by Utilizing Pre-Experiment Data</a> (CUPED).</li>
+<li><b>Gretton, A. et al.</b> (2012). <a href="https://www.jmlr.org/papers/volume13/gretton12a/gretton12a.pdf">A Kernel Two-Sample Test</a>. <i>JMLR</i> 13.</li>
+</ul>
+<p>Las páginas son las del PDF enlazado. Los ejemplos sin fuente en su ficha son propios.</p>
+<p style="color:var(--su);font-size:.9rem;margin-top:40px">Generado con <code class="i">html/construir.py masalla</code> desde <code class="i">html/masalla.R</code>.</p>
+</main>
+</div>
+<script>
+(function(){var t=document.getElementById('toc');
+var links=t.querySelectorAll('a');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-10% 0px -80% 0px'});
+document.querySelectorAll('main h2, .prob').forEach(function(h){io.observe(h)});
+})();
+window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true})});
+document.querySelectorAll('pre.codigo').forEach(function(p){var b=document.createElement('button');b.className='cp';b.textContent='copiar';b.onclick=function(){navigator.clipboard.writeText(p.innerText.replace(/copiar$/,'').trim());b.textContent='copiado';setTimeout(function(){b.textContent='copiar'},1200)};p.appendChild(b)});
+</script>
+</body>
+</html>

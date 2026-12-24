@@ -61,6 +61,8 @@ En las animaciones de las clases: 🔵 datos · 🟠 lo esperado si H₀ es cier
 
 **¿Quieres ir más allá?** El [material extra](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra.html) junta cada clase con dos libros gratuitos, [Corzo (2005)](https://repositorio.unal.edu.co/handle/unal/53385) y [Rincón](https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html), en un HTML por clase: dónde leer cada prueba (con página), qué falta, problemas de los libros resueltos y temas nuevos.
 
+**¿Y después del curso?** [Más allá del curso](https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html) es un mapa de los temas que siguen: cómo usar estas pruebas para evaluar modelos y en A/B testing, con 12 ejemplos resueltos en R y 8 temas por abordar ([descargar](https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/mas-alla.html)).
+
 ## Más material
 
 <details>

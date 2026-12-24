@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Construye un HTML autocontenido por clase.
 
-Uso:  python3 html/construir.py 1        (o 2, 3, 4; "extra" arma material-extra.html y uno por clase)
+Uso:  python3 html/construir.py 1        (o 2, 3, 4; "extra" arma material-extra.html y uno por clase; "masalla" arma mas-alla.html)
 
 - Ejecuta html/claseN.R con R (dentro de la carpeta de la clase, para que lea el .xlsx).
 - Pega el código y la salida REAL de cada bloque en html/claseN.tpl.html.
@@ -99,10 +99,18 @@ def katex_css():
 
 def main(n):
     extra_ = n == "extra"                    # complemento de las cuatro clases
-    fuente = "extra" if extra_ else f"clase{n}"
-    carpeta = os.path.join(RAIZ, "clases", "" if extra_ else CLASES[n])
+    aparte = extra_ or n == "masalla"        # páginas que no son de una clase
+    fuente = n if aparte else f"clase{n}"
+    carpeta = os.path.join(RAIZ, "clases", "" if aparte else CLASES[n])
     bl = bloques(open(os.path.join(H, fuente + ".R"), encoding="utf8").read())
-    res = ejecutar(n, bl, carpeta)
+    if n == "masalla":                       # grupos que no dependen entre sí (cada uno fija su semilla): van en paralelo
+        from concurrent.futures import ThreadPoolExecutor
+        grupo = lambda k: k if k in ("m_drift", "m_conf", "a_mw", "a_razon", "a_peek") else k[:2]
+        with ThreadPoolExecutor(4) as ex:
+            partes = ex.map(lambda g: ejecutar(n + g, [b for b in bl if b[1] == "prep" or grupo(b[1]) == g], carpeta), sorted({grupo(b[1]) for b in bl} - {"pr"}))
+            res = {k: v for parte in partes for k, v in parte.items()}
+    else:
+        res = ejecutar(n, bl, carpeta)
     codigo = {c: k for t, c, k in bl if t == "code"}
     tpl = open(os.path.join(H, fuente + ".tpl.html"), encoding="utf8").read()
 
@@ -130,7 +138,7 @@ def main(n):
         sys.exit("Números que no coinciden con la salida de R:\n  " + "\n  ".join(errores))
 
     sys.path.insert(0, H); import mapas, movil
-    if not extra_:
+    if not aparte:
         tpl = tpl.replace("{{mapa}}", mapas.svg(n))
         temas = " · ".join(f'<a href="material-extra-clase-{n}.html#{a}">{t}</a>' for a, t in EXTRA[n])
         tpl = tpl.replace("</header>", f'<div class="caja"><b class="t">Para profundizar</b><p>En el <a href="material-extra-clase-{n}.html">material extra de esta clase</a>: {temas}.</p></div>\n</header>', 1)
@@ -141,7 +149,7 @@ def main(n):
     for ancla, cinta in mapas.cintas(n).items():
         tpl, k = re.subn(rf'(<h2 id="{ancla}">.*?</h2>)', lambda m: m.group(1) + cinta, tpl, count=1, flags=re.S)
         if not k: sys.exit(f"conexión sin sección: {ancla}")
-    terminar(tpl, f"clase-{CLASES[n]}.html", movil)
+    terminar(tpl, "mas-alla.html" if aparte else f"clase-{CLASES[n]}.html", movil)
 
 
 TITULOS = {1: ("Datos categóricos", "5 problemas"), 2: ("Una muestra", "8 problemas"), 3: ("Pareadas y dos muestras", "6 problemas"), 4: ("Tres o más grupos", "5 problemas")}
@@ -195,4 +203,4 @@ def terminar(tpl, nombre, movil):
 
 if __name__ == "__main__":
     a = sys.argv[1] if len(sys.argv) > 1 else "1"
-    main(a if a == "extra" else int(a))
+    main(a if a in ("extra", "masalla") else int(a))
