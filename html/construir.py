@@ -18,9 +18,9 @@ CLASES = {1: "01_datos-categoricos", 2: "02_bondad-de-ajuste-y-aleatoriedad",
 
 
 # temas del material extra que completan cada clase
-EXTRA = {1: [("c1", "dónde leerlo y problemas de los libros resueltos"), ("spear", "p-valor exacto de Spearman")],
-         2: [("c2", "dónde leerlo y problemas de los libros resueltos"), ("rachas", "rachas exactas"), ("texacta", "Wilcoxon exacta"), ("potencia", "potencia de signos"), ("walsh", "estimar la mediana")],
-         3: [("c3", "dónde leerlo y problemas de los libros resueltos"), ("uexacta", "U exacta"), ("hl2", "cuánto se separan los grupos")],
+EXTRA = {1: [("c1", "dónde leerlo y problemas de los libros resueltos"), ("spear", "p-valor exacto de Spearman"), ("coef", "gamma, tau-b, tau-c y Tschuprow"), ("parcial", "correlación parcial")],
+         2: [("c2", "dónde leerlo y problemas de los libros resueltos"), ("rachas", "rachas exactas"), ("texacta", "Wilcoxon exacta"), ("potencia", "potencia de signos"), ("walsh", "estimar la mediana"), ("pitman", "eficiencia de Pitman")],
+         3: [("c3", "dónde leerlo y problemas de los libros resueltos"), ("uexacta", "U exacta"), ("hl2", "cuánto se separan los grupos"), ("lepage", "Lepage: posición y dispersión a la vez")],
          4: [("c4", "dónde leerlo y problemas de los libros resueltos"), ("dunn", "qué grupos difieren (Dunn)"), ("nemenyi", "comparaciones después de Friedman")]}
 
 EXTRA_CSS = """<style>
@@ -153,9 +153,9 @@ def main(n):
 
 
 TITULOS = {1: ("Datos categóricos", "5 problemas"), 2: ("Una muestra", "8 problemas"), 3: ("Pareadas y dos muestras", "6 problemas"), 4: ("Tres o más grupos", "5 problemas")}
-RESUMEN = {1: "Dónde leer cada prueba, empates en Spearman y Kendall, el p-valor exacto de la χ² y de Spearman.",
-           2: "Tendencia, empates y ceros en Wilcoxon, la trampa de KS, rachas exactas, potencia y cómo estimar la mediana.",
-           3: "Empates en Mann-Whitney, rachas contra rangos, Mood, U exacta y cuánto se separan dos grupos.",
+RESUMEN = {1: "Dónde leer cada prueba, empates en Spearman y Kendall, el p-valor exacto de la χ² y de Spearman, gamma y sus parientes, y correlación parcial.",
+           2: "Tendencia, empates y ceros en Wilcoxon, la trampa de KS, rachas exactas, potencia, cómo estimar la mediana y eficiencia de Pitman.",
+           3: "Empates en Mann-Whitney, rachas contra rangos, Mood, U exacta, cuánto se separan dos grupos y Lepage.",
            4: "Empates en Kruskal-Wallis y Friedman, Jonckheere, Cochran exacta y qué grupos difieren."}
 
 

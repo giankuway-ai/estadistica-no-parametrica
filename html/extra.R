@@ -15,6 +15,7 @@ permutaciones <- function(v){            # todas las ordenaciones de v, una por 
 #@ prep1
 Caso1 <- as.data.frame(read_xlsx("01_datos-categoricos/Caso 1.xlsx"))
 tum <- subset(Caso1, Ciudad == "Tumbes")
+tru <- subset(Caso1, Ciudad == "Trujillo")
 #@ fin
 
 #@ prep2
@@ -510,3 +511,105 @@ c(forma_1 = 12/(N*(N + 1))*sum((R - n*(N + 1)/2)^2/n), forma_2 = 12/(N*(N + 1))*
 factorial(32)/factorial(8)^4                                           # repartos posibles de 32 ratas en 4 grupos de 8
 #@ fin
 ## <<< complemento 4
+
+## ---------------- temas del sílabo que no están en los scripts
+#@ e_coef
+x <- c(1, 1, 2, 2, 3)                       # deporte: 1 poco, 2 medio, 3 mucho
+y <- c(1, 2, 2, 3, 3)                       # adicción: 1 baja, 2 media, 3 alta
+s <- outer(x, x, "-") * outer(y, y, "-")
+s <- s[upper.tri(s)]                        # un valor por par de personas
+c(concordantes = sum(s > 0), discordantes = sum(s < 0), empatados = sum(s == 0))
+#@ fin
+
+#@ e_coef2
+tabla <- table(x, y); n <- length(x); m <- min(dim(tabla)); C <- sum(s > 0); D <- sum(s < 0)
+c(gamma = (C - D)/(C + D),
+  tau_b = cor(x, y, method = "kendall"),
+  tau_c = 2*m*(C - D)/(n^2*(m - 1)))
+library(DescTools)
+c(GoodmanKruskalGamma(tabla), KendallTauB(tabla), StuartTauC(tabla))
+#@ fin
+
+#@ p_coef
+dep <- factor(tru$deporte, c("poco", "medio", "mucho"))      # el orden hay que decírselo a R
+adi <- factor(tru$`Adición1`, c("baja", "media", "alta"))
+tab <- table(dep, adi); tab
+round(rbind(gamma = GoodmanKruskalGamma(tab, conf.level = 0.95),
+            tau_b = KendallTauB(tab, conf.level = 0.95),
+            tau_c = StuartTauC(tab, conf.level = 0.95)), 3)
+cor.test(as.integer(dep), as.integer(adi), method = "kendall", exact = FALSE)$p.value
+#@ fin
+
+#@ p_tschu
+tab2 <- table(tru$Género, tru$Película); dim(tab2)
+X2 <- unname(chisq.test(tab2, correct = FALSE)$statistic); n <- sum(tab2); f <- nrow(tab2); k <- ncol(tab2)
+c(V = sqrt(X2/(n*min(f - 1, k - 1))), T = sqrt(X2/(n*sqrt((f - 1)*(k - 1)))))
+TschuprowT(tab2)
+(min(f - 1, k - 1)/max(f - 1, k - 1))^(1/4)                  # lo máximo que puede valer T aquí
+#@ fin
+
+#@ p_parcial
+parcial <- function(metodo){
+  r <- cor(tum[c("Facebook", "Tlectura", "Tcaminata")], method = metodo)
+  xy <- r[1, 2]; xz <- r[1, 3]; yz <- r[2, 3]
+  c(xy = xy, xz = xz, yz = yz, parcial = (xy - xz*yz)/sqrt((1 - xz^2)*(1 - yz^2)))
+}
+rs <- parcial("spearman"); tau <- parcial("kendall")
+round(rbind(spearman = rs, kendall = tau), 4)
+N <- nrow(tum); g <- 1                                       # g: variables que se controlan
+t <- rs["parcial"]*sqrt((N - 2 - g)/(1 - rs["parcial"]^2))
+z <- tau["parcial"]/sqrt(2*(2*(N - g) + 5)/(9*(N - g)*(N - g - 1)))
+c(t = unname(t), p_spearman = unname(2*pt(-abs(t), N - 2 - g)), z = unname(z), p_kendall = unname(2*pnorm(-abs(z))))
+#@ fin
+
+#@ p_parcial2
+# lo mismo con residuos: a los rangos de X e Y se les quita lo que explica Z
+R <- as.data.frame(lapply(tum[c("Facebook", "Tlectura", "Tcaminata")], rank))
+cor(resid(lm(Facebook ~ Tcaminata, R)), resid(lm(Tlectura ~ Tcaminata, R)))
+#@ fin
+
+#@ e_pitman
+dens <- list(normal = dnorm, uniforme = function(x) dunif(x, -1, 1), logistica = dlogis,
+             t5 = function(x) dt(x, 5), laplace = function(x) exp(-abs(x))/2)
+lim  <- c(normal = 40, uniforme = 1, logistica = 100, t5 = Inf, laplace = 50)
+efic <- sapply(names(dens), function(k){
+  f <- dens[[k]]; I <- function(h) 2*integrate(h, 0, lim[[k]], rel.tol = 1e-9)$value     # son simétricas
+  s2 <- I(function(x) x^2*f(x))
+  c(signos = 4*s2*f(0)^2, wilcoxon = 12*s2*I(function(x) f(x)^2)^2)
+})
+round(t(efic), 3)
+#@ fin
+
+#@ p_pitman
+set.seed(2026)
+rechaza <- function(n, prueba, azar) mean(replicate(4000, prueba(azar(n) + 0.3)$p.value < 0.05))
+t_ <- function(x) t.test(x); w_ <- function(x) wilcox.test(x, exact = FALSE)
+laplace <- function(n) rexp(n)*sample(c(-1, 1), n, TRUE)
+round(rbind(normal  = c(t_100 = rechaza(100, t_, rnorm),   wilcoxon_100 = rechaza(100, w_, rnorm),   wilcoxon_105 = rechaza(105, w_, rnorm)),
+            laplace = c(rechaza(100, t_, laplace), rechaza(100, w_, laplace), rechaza(105, w_, laplace))), 3)
+#@ fin
+
+#@ e_lepage
+x <- c(1, 6); y <- c(3, 4, 5)                                # X en los extremos, Y al centro
+r <- rank(c(x, y)); N <- 5
+rbind(rango = r, puntaje_AB = pmin(r, N + 1 - r))
+#@ fin
+
+#@ p_lepage
+lepage <- function(x, y){
+  m <- length(x); n <- length(y); N <- m + n; r <- rank(c(x, y))
+  estandar <- function(a) (sum(a[1:m]) - m*mean(a))/sqrt(m*n/(N*(N - 1))*sum((a - mean(a))^2))
+  z <- c(W = estandar(r), AB = estandar(pmin(r, N + 1 - r)))
+  c(z, L = sum(z^2), p = pchisq(sum(z^2), 2, lower.tail = FALSE))
+}
+mas <- subset(Caso3, Género == "Masculino")$Ingresos; fem <- subset(Caso3, Género == "Femenino")$Ingresos
+c(hombres = length(mas), mujeres = length(fem))
+round(lepage(mas, fem), 4)
+#@ fin
+
+#@ p_lepage2
+set.seed(2026)
+todo <- c(mas, fem); obs <- lepage(mas, fem)["L"]
+azar <- replicate(10000, { i <- sample(length(todo), length(mas)); lepage(todo[i], todo[-i])["L"] })
+(sum(azar >= obs - 1e-9) + 1)/10001                          # p-valor por permutación
+#@ fin

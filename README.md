@@ -18,12 +18,12 @@
 <a href="guia/temas.md">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/inventario-celular.svg">
-<img src="assets/inventario.svg" width="100%" alt="63 temas en 6 bloques: 38 del profesor, 17 extra para leer aquí y 8 extra con enlace a su fuente. Datos categóricos: 9, 1 y 0; Una muestra: 9, 4 y 0; Pareadas y dos independientes: 8, 2 y 0; Varias muestras: 12, 2 y 0; Evaluar modelos: 0, 5 y 3; Pruebas A/B: 0, 3 y 5">
+<img src="assets/inventario.svg" width="100%" alt="67 temas en 6 bloques: 38 del profesor, 21 extra para leer aquí y 8 extra con enlace a su fuente. Datos categóricos: 9, 3 y 0; Una muestra: 9, 5 y 0; Pareadas y dos independientes: 8, 3 y 0; Varias muestras: 12, 2 y 0; Evaluar modelos: 0, 5 y 3; Pruebas A/B: 0, 3 y 5">
 </picture>
 </a>
 
 - **Del profesor (38):** lo que enseña el curso. Es lo primero.
-- **Extra, para leer aquí (17):** con explicación o casos resueltos.
+- **Extra, para leer aquí (21):** con explicación o casos resueltos.
 - **Extra, con enlace a su fuente (8):** aquí está la pregunta que responde y dónde estudiarla.
 
 <details>
@@ -31,9 +31,9 @@
 
 | Bloque | Material extra para leer aquí |
 |---|---|
-| 1. Datos categóricos | [5 problemas de libros](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#c1) · [Spearman exacto](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#spear) |
-| 2. Una muestra | [8 problemas de libros](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#c2) · [rachas exactas](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#rachas) · [Wilcoxon exacta](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#texacta) · [potencia](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#potencia) · [Hodges-Lehmann](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#walsh) |
-| 3. Pareadas y dos independientes | [6 problemas de libros](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#c3) · [U exacta](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#uexacta) · [Hodges-Lehmann](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#hl2) |
+| 1. Datos categóricos | [5 problemas de libros](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#c1) · [Spearman exacto](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#spear) · [gamma y tau](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#coef) · [correlación parcial](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#parcial) |
+| 2. Una muestra | [8 problemas de libros](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#c2) · [rachas exactas](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#rachas) · [Wilcoxon exacta](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#texacta) · [potencia](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#potencia) · [Hodges-Lehmann](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#walsh) · [Pitman](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#pitman) |
+| 3. Pareadas y dos independientes | [6 problemas de libros](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#c3) · [U exacta](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#uexacta) · [Hodges-Lehmann](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#hl2) · [Lepage](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#lepage) |
 | 4. Varias muestras | [5 problemas de libros](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-4.html#c4) · [Dunn](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-4.html#dunn) · [Nemenyi](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-4.html#nemenyi) |
 | 5. Evaluar modelos | [7 ejemplos en R (M1 a M7)](https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html#modelos) |
 | 6. Pruebas A/B | [5 ejemplos en R (A1 a A5)](https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html#ab) |

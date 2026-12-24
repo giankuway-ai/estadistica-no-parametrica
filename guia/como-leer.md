@@ -21,7 +21,7 @@ Qué significa cada nombre, código, símbolo y color. Cada uno quiere decir **u
 | **← 3e** | de qué tema del curso sale esa rama | |
 | **PC1-3** | pregunta 3 de la práctica calificada 1 | |
 | **L2-4** | problema de libro, clase 2 | |
-| **E1 a E8** | problema de un tema nuevo del material extra | |
+| **E1 a E11** | problema de un tema nuevo del material extra | |
 | **M1 a M7, A1 a A5** | ejemplos de «Más allá del curso»: modelos y pruebas A/B | |
 
 Los bloques 1 a 4 son las clases. El 5 (evaluar modelos) y el 6 (pruebas A/B) no están en el curso.

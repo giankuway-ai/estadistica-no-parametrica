@@ -142,7 +142,7 @@ table.fichas td[data-l]::before{content:attr(data-l);display:block;font-size:.68
 <p class="chip">Estadística No Paramétrica · 2026-II</p>
 <h1>Material extra · Clase 4. Tres o más grupos</h1>
 <p>Empates en Kruskal-Wallis y Friedman, Jonckheere, Cochran exacta y qué grupos difieren.</p>
-<div class="caja ojo"><b class="t">De dónde sale cada cosa</b><p>Los temas vienen de dos textos gratuitos: <a href="https://repositorio.unal.edu.co/handle/unal/53385">Corzo</a> (2005) y <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html">Rincón</a>. Cada tema cita la página de Corzo; el de Rincón es un libro web sin páginas, así que se cita el capítulo. Las explicaciones son mías y todos los números se recalculan en R; cuando un libro se equivoca, se avisa. No es material del profesor: úsalo como complemento.</p></div>
+<div class="caja ojo"><b class="t">De dónde sale cada cosa</b><p>Los temas vienen de dos textos gratuitos: <a href="https://repositorio.unal.edu.co/handle/unal/53385">Corzo</a> (2005) y <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html">Rincón</a>. Cada tema cita la página de Corzo; el de Rincón es un libro web sin páginas, así que se cita el capítulo. Cuatro temas que están en el sílabo y no en los scripts (gamma y sus parientes, correlación parcial, Pitman y Lepage) salen de otras fuentes, citadas en cada uno. Las explicaciones son mías y todos los números se recalculan en R; cuando un libro se equivoca, se avisa. No es material del profesor: úsalo como complemento.</p></div>
 <p>Completa a la <a href="clase-04_varias-muestras-independientes.html">clase 4</a>. Material extra: <a href="material-extra-clase-1.html">Clase 1</a> · <a href="material-extra-clase-2.html">Clase 2</a> · <a href="material-extra-clase-3.html">Clase 3</a> · <b>Clase 4</b> · <a href="material-extra.html">portada</a></p>
 </header>
 <details class="res"><summary><span>Paquetes, datos y funciones que usa esta página</span></summary>
@@ -554,6 +554,11 @@ Friedman chi-squared = 5.0189, df = 2, p-value = 0.08131
 <ul>
 <li><b>Corzo S., Jimmy A.</b> (2005). <i>Estadística no paramétrica: métodos basados en rangos</i>. Universidad Nacional de Colombia. <a href="https://repositorio.unal.edu.co/handle/unal/53385">PDF gratis en su repositorio</a>, con licencia <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es">CC BY-NC 4.0</a>. De ahí salen también los datos de los problemas E6 y E8, que Corzo toma de Hettmansperger (1984) y Lehmann (1975).</li>
 <li><b>Rincón, Carlos Javier.</b> <i>Estadística no paramétrica</i>, <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html">libro web con comandos de R</a>.</li>
+<li><b>DescTools</b>, ayuda del paquete de R: <a href="https://search.r-project.org/CRAN/refmans/DescTools/html/GoodmanKruskalGamma.html">gamma</a>, <a href="https://search.r-project.org/CRAN/refmans/DescTools/html/StuartTauC.html">tau-c</a>, <a href="https://search.r-project.org/CRAN/refmans/DescTools/html/CramerV.html">V y T</a>.</li>
+<li><b>Kim, S.</b> (2015). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4681537/">ppcor: An R Package for a Fast Calculation to Semi-partial Correlation Coefficients</a>.</li>
+<li><b>DasGupta, A.</b> <a href="https://www.stat.purdue.edu/~dasgupta/np.pdf">Classical Nonparametrics</a>, cap. 24. Páginas del PDF.</li>
+<li><b>Hallin, M., Swan, Y. y Verdebout, T.</b> (2013). <a href="https://arxiv.org/abs/1304.1390">On Hodges and Lehmann's “6/π result”</a>. arXiv.</li>
+<li><b>Hussain y Tsagris</b> (2025). <a href="https://arxiv.org/abs/2509.19126v3">Enhanced Lepage-type test statistics for location-scale shifts with right-skewed data</a>. arXiv, sin revisión por pares; de ahí solo se usa la prueba clásica.</li>
 </ul>
 <p>Lo que conviene saber si los lees:</p>
 <ul>

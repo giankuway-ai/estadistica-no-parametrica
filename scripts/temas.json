@@ -84,12 +84,43 @@
        "https://repositorio.unal.edu.co/handle/unal/53385"
       ]
      ]
+    },
+    {
+     "tema": "Gamma, tau-b, tau-c y Tschuprow",
+     "corto": "Gamma, tau|y Tschuprow",
+     "estado": "aqui",
+     "rama": "En el sílabo, sin script",
+     "pregunta": "¿Qué tan fuerte es la relación entre dos categorías?",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#coef",
+     "fuentes": [
+      [
+       "ayuda de DescTools",
+       "https://search.r-project.org/CRAN/refmans/DescTools/html/GoodmanKruskalGamma.html"
+      ]
+     ]
+    },
+    {
+     "tema": "Correlación parcial",
+     "corto": "Correlación|parcial",
+     "estado": "aqui",
+     "rama": "En el sílabo, sin script",
+     "pregunta": "¿Qué queda de la relación si descuento otra variable?",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#parcial",
+     "fuentes": [
+      [
+       "Kim (2015)",
+       "https://pmc.ncbi.nlm.nih.gov/articles/PMC4681537/"
+      ]
+     ]
     }
    ],
    "ramas": {
     "Contar los casos posibles": {
      "sale": "1i",
      "meta": "sacar el p-valor sin aproximar"
+    },
+    "En el sílabo, sin script": {
+     "sale": "1h 1i"
     }
    },
    "material": [
@@ -100,6 +131,14 @@
     [
      "Spearman exacto",
      "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#spear"
+    ],
+    [
+     "gamma y tau",
+     "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#coef"
+    ],
+    [
+     "correlación parcial",
+     "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#parcial"
     ]
    ]
   },
@@ -216,6 +255,20 @@
        "https://repositorio.unal.edu.co/handle/unal/53385"
       ]
      ]
+    },
+    {
+     "tema": "Eficiencia de Pitman",
+     "corto": "Eficiencia|de Pitman",
+     "estado": "aqui",
+     "rama": "En el sílabo, sin script",
+     "pregunta": "¿Cuántos datos me cuesta usar rangos?",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#pitman",
+     "fuentes": [
+      [
+       "DasGupta, cap. 24, p. 4–11",
+       "https://www.stat.purdue.edu/~dasgupta/np.pdf"
+      ]
+     ]
     }
    ],
    "ramas": {
@@ -226,6 +279,9 @@
     "Cuántos datos y cuánto": {
      "sale": "2g 2h",
      "meta": "planear la muestra y dar un intervalo"
+    },
+    "En el sílabo, sin script": {
+     "sale": "2g 2h"
     }
    },
    "material": [
@@ -248,6 +304,10 @@
     [
      "Hodges-Lehmann",
      "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#walsh"
+    ],
+    [
+     "Pitman",
+     "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#pitman"
     ]
    ]
   },
@@ -330,12 +390,29 @@
        "https://repositorio.unal.edu.co/handle/unal/53385"
       ]
      ]
+    },
+    {
+     "tema": "Lepage",
+     "corto": "Lepage",
+     "estado": "aqui",
+     "rama": "En el sílabo, sin script",
+     "pregunta": "¿Cambió la posición, la dispersión o ambas?",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#lepage",
+     "fuentes": [
+      [
+       "Hussain y Tsagris (2025), p. 9",
+       "https://arxiv.org/abs/2509.19126v3"
+      ]
+     ]
     }
    ],
    "ramas": {
     "Exacta y tamaño del cambio": {
      "sale": "3e",
      "meta": "decir cuánto difieren, no solo si difieren"
+    },
+    "En el sílabo, sin script": {
+     "sale": "3e 3g"
     }
    },
    "material": [
@@ -350,6 +427,10 @@
     [
      "Hodges-Lehmann",
      "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#hl2"
+    ],
+    [
+     "Lepage",
+     "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#lepage"
     ]
    ]
   },

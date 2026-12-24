@@ -10,12 +10,12 @@ Qué enseña el curso, qué hay extra y por dónde empezar cada tema.
 <a href="#la-lista">
 <picture>
 <source media="(max-width: 600px)" srcset="../assets/inventario-celular.svg">
-<img src="../assets/inventario.svg" width="100%" alt="63 temas en 6 bloques: 38 del profesor, 17 extra para leer aquí y 8 extra con enlace a su fuente. Datos categóricos: 9, 1 y 0; Una muestra: 9, 4 y 0; Pareadas y dos independientes: 8, 2 y 0; Varias muestras: 12, 2 y 0; Evaluar modelos: 0, 5 y 3; Pruebas A/B: 0, 3 y 5">
+<img src="../assets/inventario.svg" width="100%" alt="67 temas en 6 bloques: 38 del profesor, 21 extra para leer aquí y 8 extra con enlace a su fuente. Datos categóricos: 9, 3 y 0; Una muestra: 9, 5 y 0; Pareadas y dos independientes: 8, 3 y 0; Varias muestras: 12, 2 y 0; Evaluar modelos: 0, 5 y 3; Pruebas A/B: 0, 3 y 5">
 </picture>
 </a>
 
 - **Del profesor (38):** lo que enseña el curso. Es lo primero.
-- **Extra, para leer aquí (17):** con explicación o casos resueltos.
+- **Extra, para leer aquí (21):** con explicación o casos resueltos.
 - **Extra, con enlace a su fuente (8):** aquí está la pregunta que responde y dónde estudiarla.
 
 <details>
@@ -23,9 +23,9 @@ Qué enseña el curso, qué hay extra y por dónde empezar cada tema.
 
 | Bloque | Material extra para leer aquí |
 |---|---|
-| 1. Datos categóricos | [5 problemas de libros](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#c1) · [Spearman exacto](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#spear) |
-| 2. Una muestra | [8 problemas de libros](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#c2) · [rachas exactas](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#rachas) · [Wilcoxon exacta](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#texacta) · [potencia](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#potencia) · [Hodges-Lehmann](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#walsh) |
-| 3. Pareadas y dos independientes | [6 problemas de libros](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#c3) · [U exacta](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#uexacta) · [Hodges-Lehmann](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#hl2) |
+| 1. Datos categóricos | [5 problemas de libros](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#c1) · [Spearman exacto](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#spear) · [gamma y tau](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#coef) · [correlación parcial](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#parcial) |
+| 2. Una muestra | [8 problemas de libros](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#c2) · [rachas exactas](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#rachas) · [Wilcoxon exacta](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#texacta) · [potencia](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#potencia) · [Hodges-Lehmann](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#walsh) · [Pitman](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#pitman) |
+| 3. Pareadas y dos independientes | [6 problemas de libros](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#c3) · [U exacta](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#uexacta) · [Hodges-Lehmann](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#hl2) · [Lepage](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#lepage) |
 | 4. Varias muestras | [5 problemas de libros](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-4.html#c4) · [Dunn](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-4.html#dunn) · [Nemenyi](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-4.html#nemenyi) |
 | 5. Evaluar modelos | [7 ejemplos en R (M1 a M7)](https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html#modelos) |
 | 6. Pruebas A/B | [5 ejemplos en R (A1 a A5)](https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html#ab) |
@@ -51,7 +51,7 @@ Qué enseña el curso, qué hay extra y por dónde empezar cada tema.
 <!-- temas -->
 
 <details>
-<summary><b>1. Datos categóricos</b>: 1 tema, 1 con 📗</summary>
+<summary><b>1. Datos categóricos</b>: 3 temas, 3 con 📗</summary>
 
 **Lo enseña el profesor:** **1a** [Prueba binomial](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html#binomial) · **1b** [χ² de bondad de ajuste y multinomial](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html#gof) · **1c** [McNemar](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html#mcnemar) · **1d** [Stuart-Maxwell](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html#sm) · **1e** [χ² de homogeneidad e independencia](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html#homog) · **1f** [Fisher](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html#fisher) · **1g** [Mantel-Haenszel](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html#mh) · **1h** [Medidas de asociación](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html#asoc) · **1i** [Spearman y Kendall](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html#corr).
 
@@ -61,10 +61,17 @@ Qué enseña el curso, qué hay extra y por dónde empezar cada tema.
 |---|---|---|---|---|
 | 1.1 | 📗 **Spearman exacto** | ¿Es real la relación, si tengo pocos datos? | [Corzo, p. 80–81](https://repositorio.unal.edu.co/handle/unal/53385) | **[leer aquí](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#spear)** |
 
+**En el sílabo, sin script.** Sale de 1h (Medidas de asociación) y 1i (Spearman y Kendall).
+
+| | Tema | Qué responde | Empieza por | Además |
+|---|---|---|---|---|
+| 1.2 | 📗 **Gamma, tau-b, tau-c y Tschuprow** | ¿Qué tan fuerte es la relación entre dos categorías? | [ayuda de DescTools](https://search.r-project.org/CRAN/refmans/DescTools/html/GoodmanKruskalGamma.html) | **[leer aquí](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#coef)** |
+| 1.3 | 📗 **Correlación parcial** | ¿Qué queda de la relación si descuento otra variable? | [Kim (2015)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4681537/) | **[leer aquí](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#parcial)** |
+
 </details>
 
 <details>
-<summary><b>2. Una muestra</b>: 4 temas, 4 con 📗</summary>
+<summary><b>2. Una muestra</b>: 5 temas, 5 con 📗</summary>
 
 **Lo enseña el profesor:** **2a** [Aleatoriedad: rachas y Bartels](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#azar) · **2b** [Kolmogorov-Smirnov y Lilliefors](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#ks) · **2c** [Anderson-Darling y Cramér-von Mises](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#colas) · **2d** [χ² para un modelo](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#chi) · **2e** [Pruebas de normalidad](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#norm) · **2f** [Simetría](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#sim) · **2g** [Signos](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#signos) · **2h** [Wilcoxon](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#wil) · **2i** [Datos atípicos](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#atip).
 
@@ -82,10 +89,16 @@ Qué enseña el curso, qué hay extra y por dónde empezar cada tema.
 | 2.3 | 📗 **Potencia de la prueba de signos** | ¿Cuántos datos necesito para detectar un cambio? | [Corzo, p. 34–35](https://repositorio.unal.edu.co/handle/unal/53385) | **[leer aquí](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#potencia)** |
 | 2.4 | 📗 **Hodges-Lehmann con una muestra** | ¿Cuál es el valor más creíble de la mediana? | [Corzo, p. 44–51](https://repositorio.unal.edu.co/handle/unal/53385) | **[leer aquí](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#walsh)** |
 
+**En el sílabo, sin script.** Sale de 2g (Signos) y 2h (Wilcoxon).
+
+| | Tema | Qué responde | Empieza por | Además |
+|---|---|---|---|---|
+| 2.5 | 📗 **Eficiencia de Pitman** | ¿Cuántos datos me cuesta usar rangos? | [DasGupta, cap. 24, p. 4–11](https://www.stat.purdue.edu/~dasgupta/np.pdf) | **[leer aquí](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#pitman)** |
+
 </details>
 
 <details>
-<summary><b>3. Pareadas y dos independientes</b>: 2 temas, 2 con 📗</summary>
+<summary><b>3. Pareadas y dos independientes</b>: 3 temas, 3 con 📗</summary>
 
 **Lo enseña el profesor:** **3a** [Signos para pares](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#signos) · **3b** [Wilcoxon para pares](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#wil) · **3c** [Dispersión en pares](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#disp2) · **3d** [KS y rachas de dos muestras](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#forma) · **3e** [Mann-Whitney](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#mw) · **3f** [Fligner-Policello](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#fp) · **3g** [Dispersión con dos muestras](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#disp) · **3h** [Moses](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#moses).
 
@@ -95,6 +108,12 @@ Qué enseña el curso, qué hay extra y por dónde empezar cada tema.
 |---|---|---|---|---|
 | 3.1 | 📗 **Distribución exacta de U** | ¿Es real la diferencia, con grupos muy chicos? | [Corzo, p. 60](https://repositorio.unal.edu.co/handle/unal/53385) | **[leer aquí](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#uexacta)** |
 | 3.2 | 📗 **Hodges-Lehmann con dos muestras** | ¿Cuánto se separan los dos grupos? | [Corzo, p. 62–63](https://repositorio.unal.edu.co/handle/unal/53385) | **[leer aquí](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#hl2)** |
+
+**En el sílabo, sin script.** Sale de 3e (Mann-Whitney) y 3g (Dispersión con dos muestras).
+
+| | Tema | Qué responde | Empieza por | Además |
+|---|---|---|---|---|
+| 3.3 | 📗 **Lepage** | ¿Cambió la posición, la dispersión o ambas? | [Hussain y Tsagris (2025), p. 9](https://arxiv.org/abs/2509.19126v3) | **[leer aquí](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#lepage)** |
 
 </details>
 
@@ -177,15 +196,14 @@ Qué enseña el curso, qué hay extra y por dónde empezar cada tema.
 
 ## En el sílabo, pero no en los scripts
 
-Estos temas figuran en el sílabo y no aparecen en los scripts del profesor. Por eso no cuentan arriba como «del profesor»; pueden entrar en una evaluación.
+Estos temas figuran en el sílabo y no aparecen en los scripts del profesor, así que arriba cuentan como extra. Pueden entrar en una evaluación.
 
 | Tema | Clase | Aquí |
 |---|---|---|
-| Prueba de permutación | 3 y 4 | [ejemplo A2](https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html#a-perm) |
-| Tau-b de Kendall | 1 | [con empates, en el material extra 1](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#c1) |
-| Tau-c de Kendall, gamma de Goodman y Kruskal, Tschuprow | 1 | nada todavía |
-| Correlación parcial de Spearman y Kendall | 1 | nada todavía |
-| Prueba de Lepage | 3 | nada todavía |
-| Eficiencia de Pitman | conceptos iniciales | nada todavía |
+| Gamma de Goodman y Kruskal, tau-b y tau-c de Kendall, Tschuprow | 1 | [teoría y problema E9](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#coef) |
+| Correlación parcial de Spearman y Kendall | 1 | [teoría y problema E10](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#parcial) |
+| Eficiencia de Pitman | conceptos iniciales | [teoría y simulación, en la clase 2](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#pitman) |
+| Prueba de Lepage | 3 | [teoría y problema E11](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#lepage) |
+| Prueba de permutación | 3 y 4 | [ejemplo A2](https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html#a-perm) y, con Lepage, [E11](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#e11) |
 
 [Inicio](../README.md) · [Cómo leer](como-leer.md) · [Cómo se construyó](como-se-construyo.md)

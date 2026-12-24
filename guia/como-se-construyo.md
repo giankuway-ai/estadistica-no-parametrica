@@ -12,6 +12,7 @@
 | 12 scripts en R del profesor y 13 Excel | las pruebas de cada clase, el código y los datos |
 | 4 enunciados de prácticas calificadas | 21 de los problemas resueltos |
 | [Corzo (2005)](https://repositorio.unal.edu.co/handle/unal/53385) y [Rincón](https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html) | el [material extra](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra.html), citado con página o capítulo |
+| [Ayuda de DescTools, dos artículos, un preprint y un capítulo](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra.html#fuentes) | cuatro temas del sílabo que no están en los scripts |
 | Siete artículos y tres guías de paquetes de R | [Más allá del curso](https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html#fuentes) |
 
 La teoría y los ejemplos a mano de las clases no son del profesor: se escribieron para este material. Los libros no están en el repositorio, solo sus enlaces.
@@ -27,7 +28,7 @@ La teoría y los ejemplos a mano de las clases no son del profesor: se escribier
 | 5. Resolver | 66 problemas: hipótesis, alfa, p-valor, conclusión y código; 21 son de las calificadas | `html/claseN.tpl.html` |
 | 6. Ejecutar en R | correr 131 bloques, pegar la salida real y comprobar 135 cifras del texto contra ella | [`construir.py`](../html/construir.py): `python3 html/construir.py N` (necesita R y node) |
 | 7. Conectar | un árbol de decisión por clase y el mapa general | [`mapas.py`](../html/mapas.py) |
-| 8. Ampliar | dos libros junto a cada clase: qué agregan, en qué página, y 32 problemas resueltos; las erratas de los libros se anotan | `html/extra.R`, `html/extra.tpl.html` |
+| 8. Ampliar | dos libros junto a cada clase: qué agregan, en qué página, y 35 problemas resueltos; las erratas de los libros se anotan | `html/extra.R`, `html/extra.tpl.html` |
 | 9. Ir más allá | 12 ejemplos en R para modelos y pruebas A/B, y 8 temas con su fuente para empezar | `html/masalla.R`, `html/masalla.tpl.html` |
 | 10. Llevar al celular | fórmulas dibujadas de antemano, tablas como tarjetas e índice plegable | [`prerender.js`](../html/prerender.js), [`movil.py`](../html/movil.py) |
 | 11. Publicar | página web y archivos HTML que funcionan sin internet | GitHub Pages y Releases |

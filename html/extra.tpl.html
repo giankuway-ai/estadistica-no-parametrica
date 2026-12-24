@@ -83,7 +83,7 @@ figcaption{font-size:.88rem;color:var(--su)}
 <p class="chip">Estadística No Paramétrica · 2026-II</p>
 <h1>Material extra — los libros junto a las cuatro clases</h1>
 <p>Dónde leer cada prueba, qué le falta a lo visto en clase, los problemas de los libros resueltos y los temas que siguen: p-valores exactos, potencia, estimación y comparaciones por pares.</p>
-<div class="caja ojo"><b class="t">De dónde sale cada cosa</b><p>Los temas vienen de dos textos gratuitos: <a href="https://repositorio.unal.edu.co/handle/unal/53385">Corzo</a> (2005) y <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html">Rincón</a>. Cada tema cita la página de Corzo; el de Rincón es un libro web sin páginas, así que se cita el capítulo. Las explicaciones son mías y todos los números se recalculan en R; cuando un libro se equivoca, se avisa. No es material del profesor: úsalo como complemento.</p></div>
+<div class="caja ojo"><b class="t">De dónde sale cada cosa</b><p>Los temas vienen de dos textos gratuitos: <a href="https://repositorio.unal.edu.co/handle/unal/53385">Corzo</a> (2005) y <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html">Rincón</a>. Cada tema cita la página de Corzo; el de Rincón es un libro web sin páginas, así que se cita el capítulo. Cuatro temas que están en el sílabo y no en los scripts (gamma y sus parientes, correlación parcial, Pitman y Lepage) salen de otras fuentes, citadas en cada uno. Las explicaciones son mías y todos los números se recalculan en R; cuando un libro se equivoca, se avisa. No es material del profesor: úsalo como complemento.</p></div>
 </header>
 
 <h2 id="hoja">Un archivo por clase</h2>
@@ -100,6 +100,10 @@ figcaption{font-size:.88rem;color:var(--su)}
 <tr><td><a href="clase-03_pareadas-y-dos-independientes.html#mw">3 · Mann-Whitney</a></td><td><a href="#hl2">Desplazamiento</a></td><td>¿Cuánto se separan los dos grupos?</td><td>Corzo, p. 62–63</td></tr>
 <tr><td><a href="clase-04_varias-muestras-independientes.html#kw">4 · Kruskal-Wallis</a></td><td><a href="#dunn">Dunn, Bonferroni y Holm</a></td><td>¿Cuáles grupos difieren?</td><td>Corzo, p. 72–73; Rincón, cap. 8</td></tr>
 <tr><td><a href="clase-04_varias-muestras-independientes.html#fri">4 · Friedman</a></td><td><a href="#nemenyi">Comparaciones por pares</a></td><td>¿Cuáles tratamientos difieren?</td><td>Corzo, p. 76; Rincón, cap. 9</td></tr>
+<tr><td><a href="clase-01_datos-categoricos.html#asoc">1 · Asociación</a></td><td><a href="#coef">Gamma, tau-b, tau-c y Tschuprow</a></td><td>¿Qué tan fuerte es la relación entre categorías?</td><td>Ayuda de DescTools</td></tr>
+<tr><td><a href="clase-01_datos-categoricos.html#corr">1 · Correlación</a></td><td><a href="#parcial">Correlación parcial</a></td><td>¿Qué queda si descuento otra variable?</td><td>Kim (2015)</td></tr>
+<tr><td><a href="clase-02_bondad-de-ajuste-y-aleatoriedad.html#wil">2 · Signos y Wilcoxon</a></td><td><a href="#pitman">Eficiencia de Pitman</a></td><td>¿Cuántos datos me cuesta usar rangos?</td><td>DasGupta, cap. 24</td></tr>
+<tr><td><a href="clase-03_pareadas-y-dos-independientes.html#mw">3 · Mann-Whitney</a></td><td><a href="#lepage">Lepage</a></td><td>¿Cambió la posición o la dispersión?</td><td>Artículo de 2025, p. 9</td></tr>
 </table></div>
 <div class="caja"><b class="t">El hilo común</b><p>Las clases contestan «¿se rechaza $H_0$?». Aquí van las tres preguntas que siguen: <b>¿de dónde salió ese p-valor?</b>, <b>¿habría detectado la diferencia si existiera?</b> y <b>¿de cuánto es y entre quiénes?</b> Lo que viene después, en modelos y A/B testing, está en <a href="mas-alla.html">Más allá del curso</a>.</p></div>
 
@@ -256,6 +260,88 @@ figcaption{font-size:.88rem;color:var(--su)}
 {{check:p_spear|0.12925}}
 </div>
 <details class="ejemplo"><summary><span>¿Cuál es el menor p-valor bilateral posible con $n=4$?</span></summary><p>$2/4!=2/24=0.083$. Con cuatro datos tampoco se puede rechazar al 5 %.</p></details>
+
+<h2 id="coef">Gamma, tau-b, tau-c y Tschuprow<small>Clase 1 · están en el sílabo, pero no en el script</small></h2>
+<div class="ficha"><div><b>La idea</b>Contar pares de personas que van en el mismo sentido y pares que van al revés.</div><div><b>Completa a</b><a href="clase-01_datos-categoricos.html#asoc">Medidas de asociación</a> y <a href="clase-01_datos-categoricos.html#corr">Kendall</a></div><div><b>De dónde sale</b>Ayuda de DescTools: <a href="https://search.r-project.org/CRAN/refmans/DescTools/html/GoodmanKruskalGamma.html">gamma</a>, <a href="https://search.r-project.org/CRAN/refmans/DescTools/html/StuartTauC.html">tau-c</a> y <a href="https://search.r-project.org/CRAN/refmans/DescTools/html/CramerV.html">Tschuprow</a></div></div>
+<h3>Teoría</h3>
+<p>Se usan cuando las dos variables son <b>categorías con orden</b> (poco, medio, mucho). Tomas dos personas: si la que tiene más de X también tiene más de Y, el par es <b>concordante</b> ($C$); si es al revés, <b>discordante</b> ($D$); si coinciden en alguna variable, está <b>empatado</b>. Las tres medidas parten de $C-D$ y solo cambian en qué hacen con los empates:</p>
+<div class="formula">$$\gamma=\frac{C-D}{C+D}\qquad \tau_b=\frac{C-D}{\sqrt{(P-T_x)(P-T_y)}}\qquad \tau_c=\frac{2m\,(C-D)}{n^2(m-1)}$$</div>
+<p>$P=n(n-1)/2$ es el total de pares, $T_x$ y $T_y$ los empatados en cada variable, y $m$ el menor entre filas y columnas.</p>
+<div class="scroll"><table>
+<tr><th>Medida</th><th>Qué hace con los empates</th><th>Cuándo</th></tr>
+<tr><td>$\gamma$</td><td>los ignora; por eso nunca es menor que $\tau_b$ en valor absoluto</td><td>interesa solo el sentido de los pares que se distinguen</td></tr>
+<tr><td>$\tau_b$</td><td>los descuenta</td><td>tabla cuadrada, como 3×3</td></tr>
+<tr><td>$\tau_c$</td><td>ajusta por el tamaño de la tabla</td><td>tabla rectangular, como 2×4</td></tr>
+</table></div>
+<div class="ejemplo"><b class="t">Ejemplo a mano · cinco jóvenes</b><p>Deporte: 1, 1, 2, 2, 3. Adicción: 1, 2, 2, 3, 3. Hay 10 pares:</p>
+{{code:e_coef}}
+{{out:e_coef}}
+{{check:e_coef|6            0            4}}
+<p>$\gamma=6/6=1$; $\tau_b=6/\sqrt{8\cdot8}=0.75$; $\tau_c=\frac{2\cdot3\cdot6}{25\cdot2}=0.72$.</p>
+{{code:e_coef2}}
+{{out:e_coef2}}
+{{check:e_coef2|1.00  0.75  0.72}}
+{{check:e_coef2|[1] 1.00 0.75 0.72}}
+</div>
+<div class="caja ojo"><b class="t">Un gamma alto puede engañar</b><p>Aquí $\gamma=1$ parece perfecto, pero 4 de los 10 pares ni siquiera se pudieron comparar. Con muchos empates, mira también $\tau_b$.</p></div>
+<h4>Tschuprow, para categorías sin orden</h4>
+<p>Es pariente de la V de Cramér; solo cambia el divisor:</p>
+<div class="formula">$$T=\sqrt{\frac{\chi^2}{n\sqrt{(f-1)(k-1)}}}\qquad V=\sqrt{\frac{\chi^2}{n\,\min(f-1,\,k-1)}}$$</div>
+<p>Si la tabla es cuadrada, $T=V$. Si no lo es, $T$ <b>no puede llegar a 1</b>. En la tabla género–película del <a href="clase-01_datos-categoricos.html#p9">problema 9 de la clase 1</a> (2×4), $V=0.73$ y $T=0.56$, pero el máximo de $T$ ahí es 0.76. Es la misma asociación, medida con otra regla.</p>
+{{code:p_tschu}}
+{{out:p_tschu}}
+{{check:p_tschu|0.7339638 0.5576919}}
+{{check:p_tschu|0.7598357}}
+<div class="prob" id="e9">
+<h3>Problema E9 · Deporte y adicción en Trujillo <span class="chip">gamma y tau-b</span></h3>
+<div class="enun">En 320 jóvenes de Trujillo, ¿quien hace más deporte tiene menos adicción (primera medición)?</div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0:\tau=0$ (sin tendencia) &nbsp; $H_1:\tau\ne0$.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> $\gamma=-0.081$, $\tau_b=-0.051$ y $\tau_c=-0.048$. Con la prueba de Kendall, $p=0.313$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl">$p\gt0.05$: <b>no se rechaza $H_0$</b>. El signo es el esperado, pero la relación es casi nula y los tres intervalos del 95 % incluyen el 0.</div><span class="uso">Hay que darle el orden a R con <code class="i">factor(..., c("poco", "medio", "mucho"))</code>. Si no, ordena alfabéticamente y el resultado no significa nada.</span></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p_coef}}
+{{out:p_coef}}
+{{check:p_coef|gamma -0.081 -0.233  0.071}}
+{{check:p_coef|tau_b -0.051}}
+{{check:p_coef|tau_c -0.048}}
+{{check:p_coef|0.3126834}}
+</div>
+<details class="ejemplo"><summary><span>Si nadie empata en ninguna variable, ¿en qué se diferencian gamma y tau-b?</span></summary><p>En nada: $C+D$ es el total de pares y las dos dan $(C-D)/P$.</p></details>
+
+<h2 id="parcial">Correlación parcial<small>Clase 1 · está en el sílabo, pero no en el script</small></h2>
+<div class="ficha"><div><b>La idea</b>¿Qué queda de la relación entre X e Y si se descuenta lo que explica Z?</div><div><b>Completa a</b><a href="clase-01_datos-categoricos.html#corr">Correlación de Spearman y Kendall</a></div><div><b>De dónde sale</b><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4681537/">Kim (2015)</a>, artículo del paquete <code class="i">ppcor</code></div></div>
+<h3>Teoría</h3>
+<p>Dos variables pueden moverse juntas solo porque una tercera las mueve a ambas. También puede pasar lo contrario: que la tercera <b>tape</b> una relación. La fórmula es la misma para Spearman y para Kendall:</p>
+<div class="formula">$$r_{xy\cdot z}=\frac{r_{xy}-r_{xz}\,r_{yz}}{\sqrt{(1-r_{xz}^2)(1-r_{yz}^2)}}$$</div>
+<p>Con Spearman, el p-valor sale de una $t$ con $N-2-g$ grados de libertad, donde $g$ es el número de variables que se controlan:</p>
+<div class="formula">$$t=r_{xy\cdot z}\sqrt{\frac{N-2-g}{1-r_{xy\cdot z}^2}}$$</div>
+<p>Con Kendall se usa la aproximación normal de siempre, como si hubiera $N-g$ datos.</p>
+<div class="caja ojo"><b class="t">Controlar no prueba causa</b><p>Solo descuenta la variable que mediste. Si lo que mueve a X e Y es otra cosa, la parcial no lo ve.</p></div>
+<div class="prob" id="e10">
+<h3>Problema E10 · Facebook y lectura, descontando la caminata <span class="chip">Spearman y Kendall parciales</span></h3>
+<div class="enun">En los 21 jóvenes de Tumbes, ¿se relacionan el tiempo en Facebook y el de lectura si se descuenta el tiempo de caminata?</div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0:\rho_{xy\cdot z}=0$ &nbsp; $H_1:\rho_{xy\cdot z}\ne0$.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> $r_{xy}=0.344$, $r_{xz}=-0.207$ y $r_{yz}=0.211$. La parcial es $\frac{0.344+0.207\cdot0.211}{\sqrt{(1-0.207^2)(1-0.211^2)}}=0.405$, con $t=1.88$, 18 gl y $p=0.076$. Con Kendall: $\tau_{xy\cdot z}=0.260$ y $p=0.109$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl">$p\gt0.05$ en ambas: <b>no se rechaza $H_0$</b>. La relación subió de 0.34 a 0.41 al descontar la caminata, pero con 21 jóvenes no alcanza.</div><span class="uso">Sube porque la caminata va en sentidos opuestos: baja con Facebook y sube con la lectura. Eso tapaba parte de la relación.</span></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p_parcial}}
+{{out:p_parcial}}
+{{check:p_parcial|0.3438 -0.2073 0.2113  0.4054}}
+{{check:p_parcial|0.2350 -0.1487 0.1346  0.2603}}
+{{check:p_parcial|1.8816423  0.0761582}}
+{{check:p_parcial|0.1086329}}
+<p><b>Otra forma de verlo.</b> Se pasan las tres variables a rangos, se le quita a cada una lo que explica Z y se correlaciona lo que sobra. Da lo mismo:</p>
+{{code:p_parcial2}}
+{{out:p_parcial2}}
+{{check:p_parcial2|0.405423}}
+</div>
+<details class="ejemplo"><summary><span>Si $r_{xz}=0$ y $r_{yz}=0$, ¿cuánto vale la parcial?</span></summary><p>Igual que $r_{xy}$: si Z no se relaciona con ninguna, no hay nada que descontar.</p></details>
 
 <!-- complemento 2 -->
 <h2 id="c2">Clase 2 · Lo que los libros suman a lo visto<small>Una muestra · dónde leer, qué falta y 8 problemas resueltos</small></h2>
@@ -517,6 +603,33 @@ figcaption{font-size:.88rem;color:var(--su)}
 </div>
 <details class="ejemplo"><summary><span>¿Cuántos promedios de Walsh hay con 50 datos?</span></summary><p>$50\cdot51/2=1275$.</p></details>
 
+<h2 id="pitman">Eficiencia de Pitman<small>Clases 2 y 3 · está en el sílabo, pero no en el script</small></h2>
+<div class="ficha"><div><b>La idea</b>Cuántos datos necesita una prueba para igualar a otra.</div><div><b>Completa a</b><a href="clase-02_bondad-de-ajuste-y-aleatoriedad.html#signos">Signos</a>, <a href="clase-02_bondad-de-ajuste-y-aleatoriedad.html#wil">Wilcoxon</a> y <a href="clase-03_pareadas-y-dos-independientes.html#mw">Mann-Whitney</a></div><div><b>De dónde sale</b><a href="https://www.stat.purdue.edu/~dasgupta/np.pdf">DasGupta</a>, cap. 24, p. 4, 7, 10 y 11 del PDF; <a href="https://arxiv.org/abs/1304.1390">Hallin y otros, p. 2</a></div></div>
+<h3>Teoría</h3>
+<p>Pasar de los datos a los rangos bota información. ¿Cuánto cuesta? La eficiencia de Pitman de una prueba frente a la $t$ lo dice en datos: si vale 0.955, la $t$ con unos 955 datos detecta lo mismo que la otra con 1000. Vale para muestras grandes y cambios pequeños. Si pasa de 1, gana la no paramétrica.</p>
+<p>Depende de la forma de la población, con densidad simétrica $f$ y varianza $\sigma^2$:</p>
+<div class="formula">$$e(\text{signos},t)=4\sigma^2f(0)^2\qquad e(\text{Wilcoxon},t)=12\,\sigma^2\left(\int f(x)^2dx\right)^2$$</div>
+<p>Para la normal salen $2/\pi=0.637$ y $3/\pi=0.955$. La de Mann-Whitney frente a la $t$ de dos muestras es la misma que la de Wilcoxon.</p>
+{{code:e_pitman}}
+{{out:e_pitman}}
+{{check:e_pitman|normal     0.637    0.955}}
+{{check:e_pitman|uniforme   0.333    1.000}}
+{{check:e_pitman|logistica  0.822    1.097}}
+{{check:e_pitman|t5         0.961    1.241}}
+{{check:e_pitman|laplace    2.000    1.500}}
+<ul>
+<li><b>Wilcoxon es un buen seguro.</b> Con datos normales pierde menos del 5 %; con colas pesadas gana. Y con cualquier población simétrica de varianza finita, nunca baja de <b>0.864</b>.</li>
+<li><b>Signos cuesta más.</b> Con datos normales pierde más de un tercio. Solo conviene con colas muy pesadas, como la de Laplace, o cuando no hay simetría y Wilcoxon no se puede usar.</li>
+</ul>
+<div class="ejemplo"><b class="t">Comprobación · 4000 muestras simuladas</b><p>Proporción de rechazos cuando la mediana está a 0.3 de la propuesta, con $\alpha=0.05$:</p>
+{{code:p_pitman}}
+{{out:p_pitman}}
+{{check:p_pitman|normal  0.836        0.831        0.847}}
+{{check:p_pitman|laplace 0.556        0.710        0.732}}
+<p>Con datos normales, Wilcoxon y la $t$ casi empatan con 100 datos. Con Laplace, Wilcoxon detecta el cambio el 71 % de las veces y la $t$ el 56 %.</p></div>
+<div class="caja ojo"><b class="t">No confundir con potencia</b><p>La <a href="#potencia">potencia</a> es la probabilidad de rechazar con tu $n$. La eficiencia compara dos pruebas: cuántos datos necesita cada una para tener la misma potencia.</p></div>
+<details class="ejemplo"><summary><span>Con datos normales, ¿cuántos datos necesita signos para igualar a una $t$ con 100?</span></summary><p>Cerca de $100/0.637=157$.</p></details>
+
 <!-- complemento 3 -->
 <h2 id="c3">Clase 3 · Lo que los libros suman a lo visto<small>Pareadas y dos muestras · dónde leer, qué falta y 6 problemas resueltos</small></h2>
 <div class="scroll"><table>
@@ -687,6 +800,37 @@ figcaption{font-size:.88rem;color:var(--su)}
 {{check:p_hl2|-126}}
 </div>
 <details class="ejemplo"><summary><span>Si el intervalo de la diferencia incluye el 0, ¿qué dice la prueba bilateral con el mismo α?</span></summary><p>No rechaza. El intervalo son justamente los desplazamientos que la prueba no rechaza.</p></details>
+
+<h2 id="lepage">Prueba de Lepage<small>Clase 3 · está en el sílabo, pero no en el script</small></h2>
+<div class="ficha"><div><b>La idea</b>Una sola prueba para posición y dispersión a la vez.</div><div><b>Completa a</b><a href="clase-03_pareadas-y-dos-independientes.html#mw">Mann-Whitney</a> y <a href="clase-03_pareadas-y-dos-independientes.html#disp">Ansari-Bradley</a></div><div><b>De dónde sale</b><a href="https://arxiv.org/abs/2509.19126v3">Artículo sobre la prueba de Lepage (2025)</a>, p. 9</div></div>
+<h3>Teoría</h3>
+<p>Mann-Whitney detecta si un grupo está más arriba; Ansari-Bradley, si está más esparcido. Si no sabes cuál de las dos cosas cambió, hacer ambas al 5 % infla el error. Lepage (1971) las estandariza y suma sus cuadrados:</p>
+<div class="formula">$$L=\left(\frac{W-E(W)}{\sqrt{\mathrm{Var}(W)}}\right)^2+\left(\frac{AB-E(AB)}{\sqrt{\mathrm{Var}(AB)}}\right)^2\ \approx\ \chi^2_2$$</div>
+<p>$W$ suma los rangos del primer grupo. $AB$ suma sus puntajes de Ansari-Bradley, que valen 1 en los dos extremos y crecen hacia el centro. Bajo $H_0$ (las dos poblaciones son iguales) las dos partes no están correlacionadas: por eso la suma se compara con una $\chi^2$ de 2 grados de libertad. Se rechaza con $L$ grande.</p>
+<div class="ejemplo"><b class="t">Ejemplo a mano · 2 contra 3</b><p>X = 1, 6 (los extremos) e Y = 3, 4, 5 (el centro):</p>
+{{code:e_lepage}}
+{{out:e_lepage}}
+{{check:e_lepage|puntaje_AB    1    1    2    3    2}}
+<p>Los rangos de X suman $1+5=6$, justo lo esperado ($2\cdot3$): no hay cambio de posición. Sus puntajes suman 2 cuando se esperaba $2\cdot1.8=3.6$: X está más esparcido. Lepage recoge lo segundo aunque lo primero sea cero.</p></div>
+<div class="prob" id="e11">
+<h3>Problema E11 · Ingresos de hombres y mujeres <span class="chip">Lepage</span></h3>
+<div class="enun">Con los datos de la <a href="clase-03_pareadas-y-dos-independientes.html#mw">clase 3</a>, ¿difieren los ingresos de hombres y mujeres en posición, en dispersión o en ambas?</div>
+<ol class="pasos">
+<li><div><b>Hipótesis.</b> $H_0$: las dos distribuciones son iguales. &nbsp; $H_1$: difieren en posición, en dispersión o en ambas.</div></li>
+<li><div><b>Nivel de significación.</b> $\alpha=0.05$.</div></li>
+<li><div><b>p-valor.</b> $z_W=0.57$ y $z_{AB}=-0.99$, así que $L=0.57^2+0.99^2=1.316$ y $p=P(\chi^2_2\ge1.316)=0.518$. Por permutación, $p=0.521$.</div></li>
+<li><div><b>Conclusión.</b><div class="concl">$p\gt0.05$: <b>no se rechaza $H_0$</b>. No hay evidencia de que los ingresos difieran en posición ni en dispersión.</div><span class="uso">Como hay empates, la media y la varianza se calculan con los puntajes observados, no con la fórmula sin empates.</span></div></li>
+<li class="cod"><div><b>Código.</b></div></li>
+</ol>
+{{code:p_lepage}}
+{{out:p_lepage}}
+{{check:p_lepage|0.5746 -0.9927  1.3156  0.5180}}
+<p><b>Sin la $\chi^2$.</b> Se reparten al azar los 50 ingresos entre los dos grupos y se ve cuántas veces $L$ sale tan grande. Es la <b>prueba de permutación</b>, que también está en el sílabo; en <a href="mas-alla.html#a-perm">Más allá del curso</a> se usa para comparar medias.</p>
+{{code:p_lepage2}}
+{{out:p_lepage2}}
+{{check:p_lepage2|0.5210479}}
+</div>
+<details class="ejemplo"><summary><span>Lepage rechaza. ¿Qué haces después?</span></summary><p>Mira los dos sumandos: el mayor dice si el cambio fue sobre todo de posición o de dispersión. Si las medianas difieren mucho, el de dispersión se interpreta con cuidado, porque Ansari-Bradley supone medianas iguales.</p></details>
 
 <!-- complemento 4 -->
 <h2 id="c4">Clase 4 · Lo que los libros suman a lo visto<small>Tres o más grupos · dónde leer, qué falta y 5 problemas resueltos</small></h2>
@@ -899,6 +1043,11 @@ figcaption{font-size:.88rem;color:var(--su)}
 <ul>
 <li><b>Corzo S., Jimmy A.</b> (2005). <i>Estadística no paramétrica: métodos basados en rangos</i>. Universidad Nacional de Colombia. <a href="https://repositorio.unal.edu.co/handle/unal/53385">PDF gratis en su repositorio</a>, con licencia <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es">CC BY-NC 4.0</a>. De ahí salen también los datos de los problemas E6 y E8, que Corzo toma de Hettmansperger (1984) y Lehmann (1975).</li>
 <li><b>Rincón, Carlos Javier.</b> <i>Estadística no paramétrica</i>, <a href="https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html">libro web con comandos de R</a>.</li>
+<li><b>DescTools</b>, ayuda del paquete de R: <a href="https://search.r-project.org/CRAN/refmans/DescTools/html/GoodmanKruskalGamma.html">gamma</a>, <a href="https://search.r-project.org/CRAN/refmans/DescTools/html/StuartTauC.html">tau-c</a>, <a href="https://search.r-project.org/CRAN/refmans/DescTools/html/CramerV.html">V y T</a>.</li>
+<li><b>Kim, S.</b> (2015). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4681537/">ppcor: An R Package for a Fast Calculation to Semi-partial Correlation Coefficients</a>.</li>
+<li><b>DasGupta, A.</b> <a href="https://www.stat.purdue.edu/~dasgupta/np.pdf">Classical Nonparametrics</a>, cap. 24. Páginas del PDF.</li>
+<li><b>Hallin, M., Swan, Y. y Verdebout, T.</b> (2013). <a href="https://arxiv.org/abs/1304.1390">On Hodges and Lehmann's “6/π result”</a>. arXiv.</li>
+<li><b>Hussain y Tsagris</b> (2025). <a href="https://arxiv.org/abs/2509.19126v3">Enhanced Lepage-type test statistics for location-scale shifts with right-skewed data</a>. arXiv, sin revisión por pares; de ahí solo se usa la prueba clásica.</li>
 </ul>
 <p>Lo que conviene saber si los lees:</p>
 <ul>
