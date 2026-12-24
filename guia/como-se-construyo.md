@@ -2,7 +2,7 @@
 
 <picture>
 <source media="(max-width: 600px)" srcset="../assets/proceso-celular.svg">
-<img src="../assets/proceso.svg" width="100%" alt="Árbol de entradas, proceso y salidas en siete etapas, del 21 al 24 de diciembre de 2026: corregir, explicar y resolver, conectar y animar, armar y comprobar, ampliar, ir más allá y mapear. Al final, lo que falta">
+<img src="../assets/proceso.svg" width="100%" alt="Árbol de entradas, proceso y salidas en siete etapas, del 21 al 24 de diciembre de 2026: corregir, explicar y resolver, conectar y animar, armar y comprobar, ampliar, ir más allá y mapear. Al final, lo que falta: videos, clips cortos, un sistema de estudio y más temas">
 </picture>
 
 ## De dónde salió
@@ -34,7 +34,12 @@ Las fechas salen del historial de cambios.
 
 Las clases, el material extra y «Más allá del curso» se ejecutan igual: el programa corre el código en R, pega la salida real y se detiene si una cifra marcada del texto no aparece en ella.
 
-**Por hacer:** los 24 temas que hoy solo tienen enlace a su fuente. Están en [la lista de temas](temas.md#la-lista), sin 📗.
+## Lo que falta
+
+- **Videos:** cada clase, en YouTube.
+- **Clips cortos:** una idea por video, para TikTok.
+- **Sistema de estudio:** todo el material, para practicar.
+- **Más temas:** los 24 que hoy solo tienen enlace a su fuente. Están en [la lista de temas](temas.md#la-lista), sin 📗.
 
 Los gráficos salen de [`scripts/`](../scripts/README.md).
 

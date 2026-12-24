@@ -25,7 +25,7 @@
 - **Del profesor (38):** lo que enseña el curso. Es lo primero.
 - **Extra, para leer aquí (21):** con explicación o casos resueltos.
 - **Extra, con enlace a su fuente (24):** aquí está la pregunta que responde y dónde estudiarla.
-- **[Papers](guia/papers.md) (47):** de dónde salen las pruebas y qué se investiga hoy. Van aparte: no se suman a los 83 temas.
+- **[Papers](guia/papers.md) (47):** cada uno con su enlace y qué aportó. Van aparte: no se suman a los 83 temas.
 
 <details>
 <summary><b>Qué material extra hay en cada bloque</b></summary>
@@ -135,7 +135,7 @@ No es del profesor: úsalo como complemento. Junta cada clase con dos libros gra
 <a href="guia/como-se-construyo.md">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/proceso-celular.svg">
-<img src="assets/proceso.svg" width="100%" alt="Árbol de entradas, proceso y salidas en siete etapas, del 21 al 24 de diciembre de 2026: corregir, explicar y resolver, conectar y animar, armar y comprobar, ampliar, ir más allá y mapear. Al final, lo que falta">
+<img src="assets/proceso.svg" width="100%" alt="Árbol de entradas, proceso y salidas en siete etapas, del 21 al 24 de diciembre de 2026: corregir, explicar y resolver, conectar y animar, armar y comprobar, ampliar, ir más allá y mapear. Al final, lo que falta: videos, clips cortos, un sistema de estudio y más temas">
 </picture>
 </a>
 </p>

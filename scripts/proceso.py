@@ -38,7 +38,8 @@ HOY = [('#60a5fa', 'Para ver', '5', 'animaciones', 'La portada y una', 'por clas
        ('#facc15', 'Para estudiar', '4', 'clases', f'{clases} problemas,', 'paso a paso'), ('#facc15', 'Para ampliar', '4', 'HTML extra', f'{extra} problemas, con', 'libro y página'),
        ('#2dd4bf', 'Para explorar', str(temas), 'temas', 'De dónde sale', 'cada uno'), ('#2dd4bf', 'Para explorar', str(papers), 'papers', 'De 1904 a 2026,', 'con su enlace'),
        ('#f87171', 'Para aplicar', str(ejemplos), 'ejemplos en R', 'Evaluar modelos', 'y pruebas A/B')]
-FALTA = (f'{faltan} temas por explicar', 'Hoy solo tienen el enlace', 'a su fuente')
+PROXIMOS = [('Videos', 'Cada clase,', 'en YouTube'), ('Clips cortos', 'Una idea por video,', 'para TikTok'), ('Sistema de estudio', 'Todo el material', 'para practicar'),
+            ('Más temas', f'{faltan} que hoy solo tienen', 'el enlace a su fuente')]
 
 
 def t(x, y, s, c=TXT, f=14, b=False, medio=True):
@@ -71,7 +72,7 @@ def escritorio():
     w, x0, P = 1120, 58, 120
     fin = w - 20
     caj, lin, num = [], [], []
-    Y = dict(ent=92, cor=214, cod=372, pro=500, sal=660, arm=790, repo=966, falta=1232)
+    Y = dict(ent=92, cor=214, cod=372, pro=500, sal=660, arm=790, repo=966, falta=1250)
     seg = lambda n, mas=0: (n - 1) * PASO + mas
     fw = (fin - x0 - 50) / 6
     cx = {f: x0 + k * (fw + 10) + fw / 2 for k, f in enumerate(FUENTES)}
@@ -126,9 +127,13 @@ def escritorio():
         une(cx[c] + dx, s2 if c == 'mas' else Y['arm'] + P, m, yh, E[c][1], seg(E[c][0], .7), Y['arm'] + P - s2 if c == 'mas' else 0)
     med = (x0 + fin) / 2
     caj += [t(med, Y['repo'] + 181, 'Este repositorio, hoy', TXT, 19, True), t(med, Y['repo'] + 204, 'Datos categóricos · Una muestra · Pareadas y dos independientes · Varias muestras', GRIS, 14.5)]
-    lin.append(f'<path class="une" d="M{med},{Y["repo"]+alto}V{Y["falta"]}" fill="none" stroke="{FUTURO}" stroke-width="2.4" stroke-dasharray="7 6" opacity=".8"/>')
-    caj += [f'<rect class="cj" x="{med-150}" y="{Y["falta"]}" width="300" height="80" rx="12" fill="{FONDO}" stroke="{FUTURO}" stroke-width="1.8" stroke-dasharray="7 6"/>',
-            t(med, Y['falta'] + 26, FALTA[0], TXT, 16, True), t(med, Y['falta'] + 48, FALTA[1], GRIS), t(med, Y['falta'] + 66, FALTA[2], GRIS)]
+    pw = 242
+    for k, (nom, a, b) in enumerate(PROXIMOS):
+        x = x0 + k * (fin - x0 - pw) / 3
+        x1, m, y1, y2 = med + (k - 1.5) * 90, x + pw / 2, Y['repo'] + alto, Y['falta']
+        lin.append(f'<path class="une" d="M{x1},{y1}C{x1},{y1+30} {m:.1f},{y2-30} {m:.1f},{y2}" fill="none" stroke="{FUTURO}" stroke-width="2.4" stroke-dasharray="7 6" opacity=".8"/>')
+        caj += [f'<rect class="cj" x="{x:.1f}" y="{y2}" width="{pw}" height="80" rx="12" fill="{FONDO}" stroke="{FUTURO}" stroke-width="1.8" stroke-dasharray="7 6"/>',
+                t(m, y2 + 26, nom, TXT, 16, True), t(m, y2 + 48, a, GRIS), t(m, y2 + 66, b, GRIS)]
     franja(Y['ent'], e2, 'Entradas', '#fb923c'); franja(Y['cor'], Y['cor'] + P, 'Proceso', TXT); franja(Y['cod'], Y['cod'] + 78, 'Salida', '#4ade80')
     franja(Y['pro'], Y['pro'] + P, 'Proceso', TXT); franja(Y['sal'], s2, 'Salidas', '#4ade80'); franja(Y['arm'], Y['arm'] + P, 'Proceso', TXT)
     franja(Y['repo'], Y['repo'] + alto, 'Salidas finales', '#4ade80'); franja(Y['falta'], Y['falta'] + 80, 'Falta', FUTURO)
@@ -162,8 +167,12 @@ def celular():
               der(t(w - 32, yy + 25, para, col, 13, True, False)), t(84, yy + 47, f'{l1} {l2}', GRIS, 13.5, False, False)]
     y += alto
     lin.append(f'<path d="M{w/2},{y}V{y+30}" stroke="{FUTURO}" stroke-width="2.6" stroke-dasharray="7 6"/>')
-    s += [f'<rect x="{x0-20}" y="{y+30}" width="{cw}" height="62" rx="12" fill="{FONDO}" stroke="{FUTURO}" stroke-width="1.8" stroke-dasharray="7 6"/>', t(x0 - 6, y + 56, f'Falta: {FALTA[0]}', TXT, 17, True, False), t(x0 - 6, y + 78, f'{FALTA[1]} {FALTA[2]}', GRIS, 14, False, False)]
-    guarda('proceso-celular.svg', w, y + 106, lin + s)
+    s.append(t(w / 2, y + 52, 'Falta', FUTURO, 19, True))
+    y += 66
+    for nom, a, b in PROXIMOS:
+        s += [f'<rect x="{x0-20}" y="{y}" width="{cw}" height="62" rx="12" fill="{FONDO}" stroke="{FUTURO}" stroke-width="1.8" stroke-dasharray="7 6"/>', t(x0 - 6, y + 26, nom, TXT, 17, True, False), t(x0 - 6, y + 48, f'{a} {b}', GRIS, 15, False, False)]
+        y += 74
+    guarda('proceso-celular.svg', w, y + 4, lin + s)
 
 
 escritorio()

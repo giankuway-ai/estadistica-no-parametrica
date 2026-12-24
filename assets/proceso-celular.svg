@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 2895" font-family="system-ui,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 3155" font-family="system-ui,sans-serif">
 <title>Siete etapas, del 21 al 24 de diciembre de 2026: qué entró, cómo se procesó y qué salió en cada una, y lo que falta</title>
 <style>.sav{stroke-dasharray:6 200;stroke-dashoffset:7;opacity:0}.aro{opacity:0}@keyframes sav{0%{stroke-dashoffset:7;opacity:0}1%{opacity:1}7.3%{opacity:1}8.3%,100%{stroke-dashoffset:-100;opacity:0}}@keyframes aro{0%,14.3%,100%{opacity:0}2%,10.3%{opacity:1}}@media (prefers-reduced-motion:no-preference){.sav{animation:sav 18s linear infinite}.aro{animation:aro 18s linear infinite}}</style>
-<rect width="440" height="2895" rx="14" fill="#0d1117"/>
+<rect width="440" height="3155" rx="14" fill="#0d1117"/>
 <path d="M26,130V2255" stroke="#30363d" stroke-width="5"/>
 <path d="M220.0,2789V2819" stroke="#f472b6" stroke-width="2.6" stroke-dasharray="7 6"/>
 <text x="16.0" y="40" fill="#e6edf3" font-size="23" font-weight="700">Siete etapas, de los scripts</text>
@@ -148,7 +148,17 @@
 <text x="84.0" y="2742" fill="#e6edf3" font-size="16" font-weight="700">ejemplos en R</text>
 <text text-anchor="end" x="408.0" y="2742" fill="#f87171" font-size="13" font-weight="700">Para aplicar</text>
 <text x="84.0" y="2764" fill="#a3acb7" font-size="13.5">Evaluar modelos y pruebas A/B</text>
-<rect x="36" y="2819" width="370" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/>
-<text x="50.0" y="2845" fill="#e6edf3" font-size="17" font-weight="700">Falta: 24 temas por explicar</text>
-<text x="50.0" y="2867" fill="#a3acb7" font-size="14">Hoy solo tienen el enlace a su fuente</text>
+<text x="220.0" y="2841" fill="#f472b6" font-size="19" font-weight="700" text-anchor="middle">Falta</text>
+<rect x="36" y="2855" width="370" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/>
+<text x="50.0" y="2881" fill="#e6edf3" font-size="17" font-weight="700">Videos</text>
+<text x="50.0" y="2903" fill="#a3acb7" font-size="15">Cada clase, en YouTube</text>
+<rect x="36" y="2929" width="370" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/>
+<text x="50.0" y="2955" fill="#e6edf3" font-size="17" font-weight="700">Clips cortos</text>
+<text x="50.0" y="2977" fill="#a3acb7" font-size="15">Una idea por video, para TikTok</text>
+<rect x="36" y="3003" width="370" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/>
+<text x="50.0" y="3029" fill="#e6edf3" font-size="17" font-weight="700">Sistema de estudio</text>
+<text x="50.0" y="3051" fill="#a3acb7" font-size="15">Todo el material para practicar</text>
+<rect x="36" y="3077" width="370" height="62" rx="12" fill="#0d1117" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="7 6"/>
+<text x="50.0" y="3103" fill="#e6edf3" font-size="17" font-weight="700">Más temas</text>
+<text x="50.0" y="3125" fill="#a3acb7" font-size="15">24 que hoy solo tienen el enlace a su fuente</text>
 </svg>

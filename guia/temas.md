@@ -17,7 +17,7 @@ Qué enseña el curso, qué hay extra y por dónde empezar cada tema.
 - **Del profesor (38):** lo que enseña el curso. Es lo primero.
 - **Extra, para leer aquí (21):** con explicación o casos resueltos.
 - **Extra, con enlace a su fuente (24):** aquí está la pregunta que responde y dónde estudiarla.
-- **[Papers](papers.md) (47):** de dónde salen las pruebas y qué se investiga hoy. Van aparte: no se suman a los 83 temas.
+- **[Papers](papers.md) (47):** cada uno con su enlace y qué aportó. Van aparte: no se suman a los 83 temas.
 
 <details>
 <summary><b>Qué material extra hay en cada bloque</b></summary>

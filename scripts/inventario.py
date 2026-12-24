@@ -109,7 +109,7 @@ for pag, destino in D['paginas'].items():
     txt += f'- **Del profesor ({VISTO}):** lo que enseña el curso. Es lo primero.\n'
     if LEER: txt += f'- **Extra, para leer aquí ({LEER}):** ' + (f'{LEER - SOLO_EJ} con explicación o casos resueltos y {SOLO_EJ} solo con ejercicios resueltos.\n' if SOLO_EJ else 'con explicación o casos resueltos.\n')
     if ENLACE: txt += f'- **Extra, con enlace a su fuente ({ENLACE}):** aquí está la pregunta que responde y dónde estudiarla.\n'
-    if ANIOS: txt += f'- **[Papers]({desde(D["papers"])}) ({len(ANIOS)}):** de dónde salen las pruebas y qué se investiga hoy. Van aparte: no se suman a los {TODO} temas.\n'
+    if ANIOS: txt += f'- **[Papers]({desde(D["papers"])}) ({len(ANIOS)}):** cada uno con su enlace y qué aportó. Van aparte: no se suman a los {TODO} temas.\n'
     if any(f[5] for f in FILAS):
         txt += f'\n<details>\n<summary><b>Qué material extra hay en cada {UNA}</b></summary>\n\n| {UNA.capitalize()} | Material extra para leer aquí |\n|---|---|\n'
         txt += '\n'.join(f'| {f[0]}. {f[1]} | ' + (' · '.join(f'[{a}]({desde(b)})' for a, b in f[5]) or 'todavía nada') + ' |' for f in FILAS) + '\n\n</details>\n'
