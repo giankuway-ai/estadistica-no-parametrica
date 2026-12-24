@@ -110,7 +110,7 @@
 <text x="70.0" y="2157" fill="#a3acb7" font-size="13" font-weight="700">SALE</text>
 <rect x="68" y="2165" width="346" height="52" rx="9" fill="#2dd4bf"/>
 <text x="82.0" y="2187" fill="#0d1117" font-size="16.5" font-weight="700">Temas y papers</text>
-<text x="82.0" y="2207" fill="#0d1117" font-size="14.5">83 temas y 39 papers, con su enlace</text>
+<text x="82.0" y="2207" fill="#0d1117" font-size="14.5">83 temas y 47 papers, con su enlace</text>
 <rect x="12" y="2255" width="416" height="534" rx="14" fill="#161b22" stroke="#e6edf3" stroke-width="2.4"/>
 <text x="220.0" y="2283" fill="#e6edf3" font-size="19" font-weight="700" text-anchor="middle">Este repositorio, hoy</text>
 <rect x="22" y="2297" width="396" height="62" rx="10" fill="#0d1117" stroke="#60a5fa" stroke-width="1.8"/>
@@ -139,7 +139,7 @@
 <text text-anchor="end" x="408.0" y="2602" fill="#2dd4bf" font-size="13" font-weight="700">Para explorar</text>
 <text x="84.0" y="2624" fill="#a3acb7" font-size="13.5">De dónde sale cada uno</text>
 <rect x="22" y="2647" width="396" height="62" rx="10" fill="#0d1117" stroke="#2dd4bf" stroke-width="1.8"/>
-<text x="52.0" y="2688" fill="#2dd4bf" font-size="28" font-weight="700" text-anchor="middle">39</text>
+<text x="52.0" y="2688" fill="#2dd4bf" font-size="28" font-weight="700" text-anchor="middle">47</text>
 <text x="84.0" y="2672" fill="#e6edf3" font-size="16" font-weight="700">papers</text>
 <text text-anchor="end" x="408.0" y="2672" fill="#2dd4bf" font-size="13" font-weight="700">Para explorar</text>
 <text x="84.0" y="2694" fill="#a3acb7" font-size="13.5">De 1904 a 2026, con su enlace</text>

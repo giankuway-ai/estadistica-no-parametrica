@@ -50,7 +50,7 @@ GRUPOS = [
             (2021, 'Angelopoulos', 'La introducción', 'paso a paso', 'A Gentle Introduction to Conformal Prediction', X + '2107.07511', '**el mejor para empezar:** con código'),
             (2023, 'Barber', '¿Y si los datos', 'cambian con el tiempo?', 'Conformal prediction beyond exchangeability', X + '2202.13415', 'da más peso a los datos recientes'),
             (2025, 'Rubin-Toles', 'Filtrar errores de un', 'modelo de lenguaje', 'Conformal Language Model Reasoning with Coherent Factuality', X + '2505.17126', 'usa conformal para quitar pasos falsos de un razonamiento', 1)])]),
-    ('Datos de hoy', 'muchas variables, y resultados que llegan de a pocos', [
+    ('Datos de hoy', 'muchas variables, datos que siguen llegando e IA', [
         ('Muchas variables a la vez', '#f472b6', '¿dos conjuntos vienen de la misma población?', f'[vigilar los datos]({M}m-drift)', [
             (1979, 'Friedman y Rafsky', 'Rachas y KS con', 'varias variables', 'Multivariate Generalizations of the Wald-Wolfowitz and Smirnov Two-Sample Tests', D + '10.1214/aos/1176344722', 'extiende dos pruebas de la clase 3'),
             (2012, 'Gretton', 'MMD: comparar todo', 'el conjunto', 'A Kernel Two-Sample Test', 'https://www.jmlr.org/papers/volume13/gretton12a/gretton12a.pdf', 'la prueba MMD'),
@@ -62,7 +62,16 @@ GRUPOS = [
             (2022, 'Johari', 'p-valores que se pueden', 'mirar cada día', 'Always Valid Inference: Continuous Monitoring of A/B Tests', X + '1512.04922', 'resuelve el error del ejemplo A5'),
             (2022, 'Howard y Ramdas', 'Lo mismo para medianas', 'y cuantiles', 'Sequential estimation of quantiles with applications to A/B testing', X + '1906.09712', 'seguir la mediana de cada versión sin inflar el error'),
             (2024, 'Shekhar y Ramdas', 'Probar es apostar', 'contra H₀', 'Nonparametric Two-Sample Testing by Betting', X + '2112.09162', 'si la apuesta gana mucho, se rechaza; permite parar cuando quieras'),
-            (2025, 'Hsu', 'Elegir de qué fuente', 'pedir más datos', 'Active Nonparametric Two-Sample Testing by Betting', X + '2512.22403', 'para decidir con menos datos cuando hay varias fuentes', 1)])])]
+            (2025, 'Hsu', 'Elegir de qué fuente', 'pedir más datos', 'Active Nonparametric Two-Sample Testing by Betting', X + '2512.22403', 'para decidir con menos datos cuando hay varias fuentes', 1)]),
+        ('No paramétrica e IA', '#818cf8', 'poner a prueba lo que responde un modelo de lenguaje', f'[Mann-Whitney]({C3}mw), [Wilcoxon]({C2}wil) y [permutación]({M}a-perm)', [
+            (2023, 'Angelopoulos', 'Usar predicciones de', 'IA sin sesgarse', 'Prediction-Powered Inference', X + '2301.09633', 'en *Science*: intervalos válidos para medias y cuantiles con pocos datos reales y muchas predicciones, sin suponer que el modelo acierta'),
+            (2024, 'Zhang', '¿Este texto lo', 'escribió una IA?', 'Detecting Machine-Generated Texts by Multi-Population Aware Optimization for Maximum Mean Discrepancy', X + '2402.16041', 'compara textos con MMD, la prueba de Gretton. En ICLR 2024'),
+            (2024, 'Wang', '¿La IA discrimina', 'al calificar CV?', 'JobFair: A Framework for Benchmarking Gender Hiring Bias in Large Language Models', X + '2406.15484', 'usa rangos y una prueba de permutación para medir sesgo de género. En EMNLP 2024 (Findings)'),
+            (2025, 'Gao', '¿La API sirve el', 'modelo que dice?', 'Model Equality Testing: Which Model Is This API Serving?', X + '2410.20247', 'prueba de dos muestras con MMD: 11 de 31 servicios de Llama respondían distinto al modelo original. En ICLR 2025'),
+            (2025, 'Zhu', 'Lo mismo, con rangos', 'y pocas consultas', 'Auditing Black-Box LLM APIs with a Rank-Based Uniformity Test', X + '2506.06975', 'una prueba de uniformidad con rangos', 1),
+            (2026, 'Noh', 'Quitar afirmaciones', 'dudosas, con garantía', 'Multi-LLM Adaptive Conformal Inference for Reliable LLM Responses', X + '2602.01285', 'filtro conformal que combina varios modelos y conserva más afirmaciones ciertas. En ICLR 2026'),
+            (2026, 'Arawjo', 'Wilcoxon cuando la', 'IA pone las notas', 'How to Run Statistics over LLM Judges and Trust the Results', X + '2609.35815', '**el mejor para empezar:** usar directo las notas de una IA da falsos positivos; corrige Wilcoxon y Mann-Whitney con unas pocas notas humanas', 1),
+            (2026, 'Zhang', 'Auditar una API con', 'una letra por respuesta', 'One Character at a Time', X + '2612.11470', 'permutación sobre datos categóricos', 1)])])]
 TODOS = [p for _, _, ls in GRUPOS for *_, ps in ls for p in ps]
 TITULO, NOTA = 'No paramétrica en papers, de 1904 a 2026', 'En punteado, preprints: todavía sin revisión por pares conocida.'
 ALT = f'Línea de tiempo de {len(TODOS)} papers de 1904 a 2026 en tres grupos: las pruebas del curso, sin fórmula con la computadora, y datos de hoy'

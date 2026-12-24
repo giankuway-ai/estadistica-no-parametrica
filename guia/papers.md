@@ -87,7 +87,7 @@ Parte de [intervalos conformales](https://giankuway-ai.github.io/estadistica-no-
 
 ## Datos de hoy
 
-Muchas variables, y resultados que llegan de a pocos.
+Muchas variables, datos que siguen llegando e IA.
 
 ### Muchas variables a la vez
 
@@ -112,6 +112,21 @@ Parte de [errores típicos en A/B](https://giankuway-ai.github.io/estadistica-no
 | 2022 | Howard y Ramdas, [*Sequential estimation of quantiles with applications to A/B testing*](https://arxiv.org/abs/1906.09712) | seguir la mediana de cada versión sin inflar el error |
 | 2024 | Shekhar y Ramdas, [*Nonparametric Two-Sample Testing by Betting*](https://arxiv.org/abs/2112.09162) | si la apuesta gana mucho, se rechaza; permite parar cuando quieras |
 | 2025 | Hsu, [*Active Nonparametric Two-Sample Testing by Betting*](https://arxiv.org/abs/2512.22403) (preprint) | para decidir con menos datos cuando hay varias fuentes |
+
+### No paramétrica e IA
+
+Parte de [Mann-Whitney](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#mw), [Wilcoxon](https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#wil) y [permutación](https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html#a-perm).
+
+| Año | Paper | Qué aportó |
+|---|---|---|
+| 2023 | Angelopoulos, [*Prediction-Powered Inference*](https://arxiv.org/abs/2301.09633) | en *Science*: intervalos válidos para medias y cuantiles con pocos datos reales y muchas predicciones, sin suponer que el modelo acierta |
+| 2024 | Zhang, [*Detecting Machine-Generated Texts by Multi-Population Aware Optimization for Maximum Mean Discrepancy*](https://arxiv.org/abs/2402.16041) | compara textos con MMD, la prueba de Gretton. En ICLR 2024 |
+| 2024 | Wang, [*JobFair: A Framework for Benchmarking Gender Hiring Bias in Large Language Models*](https://arxiv.org/abs/2406.15484) | usa rangos y una prueba de permutación para medir sesgo de género. En EMNLP 2024 (Findings) |
+| 2025 | Gao, [*Model Equality Testing: Which Model Is This API Serving?*](https://arxiv.org/abs/2410.20247) | prueba de dos muestras con MMD: 11 de 31 servicios de Llama respondían distinto al modelo original. En ICLR 2025 |
+| 2025 | Zhu, [*Auditing Black-Box LLM APIs with a Rank-Based Uniformity Test*](https://arxiv.org/abs/2506.06975) (preprint) | una prueba de uniformidad con rangos |
+| 2026 | Noh, [*Multi-LLM Adaptive Conformal Inference for Reliable LLM Responses*](https://arxiv.org/abs/2602.01285) | filtro conformal que combina varios modelos y conserva más afirmaciones ciertas. En ICLR 2026 |
+| 2026 | Arawjo, [*How to Run Statistics over LLM Judges and Trust the Results*](https://arxiv.org/abs/2609.35815) (preprint) | **el mejor para empezar:** usar directo las notas de una IA da falsos positivos; corrige Wilcoxon y Mann-Whitney con unas pocas notas humanas |
+| 2026 | Zhang, [*One Character at a Time*](https://arxiv.org/abs/2612.11470) (preprint) | permutación sobre datos categóricos |
 
 <!-- /papers -->
 
