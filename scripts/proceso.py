@@ -1,10 +1,10 @@
 """Genera proceso.svg (zigzag) y proceso-celular.svg (vertical): cómo se construyó el repositorio.
-Uso: python3 assets/proceso.py. Las cifras se cuentan de los archivos del repositorio."""
-import re
+Uso: python3 scripts/proceso.py. Las cifras se cuentan de los archivos del repositorio."""
+import json, re
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-MAT, CON, PUB = '#fb923c', '#58a6ff', '#c084fc'        # material · contenido · publicación
+MAT, CON, EXT, PUB, FALTA = '#facc15', '#58a6ff', '#4ade80', '#c084fc', '#8b949e'   # material · contenido · extra · publicación · por hacer
 TXT, GRIS, EJE, FONDO, CAJA = '#e6edf3', '#a3acb7', '#30363d', '#0d1117', '#161b22'
 DUR = 14
 
@@ -15,7 +15,10 @@ excel, enunciados = cuenta('clases/*/*.xlsx') + cuenta('practicas-*/*/*.xlsx'), 
 tpl = leer('html/clase?.tpl.html')
 problemas, de_pc = tpl.count('<div class="prob"'), len(re.findall(r'<div class="prob" id="pc', tpl))
 bloques, cifras = len(re.findall(r'^#@ fin$', leer('html/clase?.R'), re.M)), tpl.count('{{check:')
-print(dict(scripts=scripts, excel=excel, enunciados=enunciados, problemas=problemas, de_pc=de_pc, bloques=bloques, cifras=cifras))
+extra, ejemplos = leer('html/extra.tpl.html').count('<div class="prob"'), leer('html/masalla.tpl.html').count('<div class="prob"')
+estados = [x['estado'] for u in json.loads((RAIZ / 'scripts/temas.json').read_text(encoding='utf-8'))['unidades'] for x in u['temas']]
+faltan = estados.count('enlace')
+print(dict(extra=extra, ejemplos=ejemplos, faltan=faltan, scripts=scripts, excel=excel, enunciados=enunciados, problemas=problemas, de_pc=de_pc, bloques=bloques, cifras=cifras))
 
 # (color, título, línea 1, línea 2, icono en 36 x 30); {c} es el color
 PASOS = [
@@ -39,11 +42,18 @@ PASOS = [
      '<circle cx="5" cy="15" r="4" fill="{c}"/>' + ''.join(
          f'<path class="raya {r}" pathLength="1" d="M9,15C18,15 16,{y} 26,{y}"/><circle class="brota {r}" cx="30" cy="{y}" r="4"/>'
          for y, r in ((4, 'a'), (15, 'b'), (26, 'd')))),
+    (EXT, 'Ampliar', 'Dos libros gratuitos junto a', f'cada clase: {extra} problemas',
+     '<path d="M18,6C13,2 7,2 2,4V26C7,24 13,24 18,28C23,24 29,24 34,26V4C29,2 23,2 18,6V28"/>'
+     '<path class="raya a" pathLength="1" d="M23,11L30,9.5"/><path class="raya d" pathLength="1" d="M23,18L30,16.5"/>'),
+    (EXT, 'Ir más allá', 'Modelos y pruebas A/B:', f'{ejemplos} ejemplos en R',
+     '<circle cx="5" cy="25" r="3.5" fill="{c}"/><path class="raya a" pathLength="1" d="M8,23C16,20 12,10 24,8"/><path class="vuela" d="M25,1V15M25,2L34,5L25,9"/>'),
     (PUB, 'Llevar al celular', 'Fórmulas ya dibujadas y', 'tablas como tarjetas',
      '<rect x="8" y="0" width="20" height="29" rx="3"/>' + ''.join(
          f'<rect class="entra {r}" x="12" y="{y}" width="12" height="5" rx="1" fill="{{c}}"/>' for y, r in ((5, 'a'), (12, 'b'), (19, 'd')))),
     (PUB, 'Publicar', 'Página web y un archivo', 'por clase para descargar',
      '<path d="M4,20V28H32V20"/><path class="vuela" d="M18,22V4M11,11L18,4L25,11"/>'),
+    (FALTA, 'Por hacer', f'{faltan} temas que hoy solo', 'enlazan a su fuente',
+     '<circle cx="18" cy="15" r="13" stroke-dasharray="4 4"/><path d="M18,8V15L23,18"/>'),
 ]
 MINI = {
     'cae': '0%,8%{opacity:0;transform:translateY(-8px)}22%,92%{opacity:1;transform:none}100%{opacity:0}',
@@ -66,12 +76,12 @@ def genera(archivo, w, cols, cw, ch, gx, gy, x0, y0):
         xy.append((x0 + (c if f % 2 == 0 else cols - 1 - c) * (cw + gx), y0 + f * (ch + gy)))   # zigzag
     for i, (col, titulo, a, b, icono) in enumerate(PASOS):
         x, y = xy[i]
-        t = 3 + 8 * i
+        t = 2 + 7.5 * i
         css.append(f'@keyframes p{i}{{0%,{t}%{{opacity:0}}{t+3}%,96%{{opacity:1}}99%,100%{{opacity:0}}}}')
         cajas.append(
             f'<g class="tarjeta"><rect class="marco" x="{x}" y="{y}" width="{cw}" height="{ch}" rx="12" fill="{CAJA}" stroke="{EJE}"/>'
             f'<circle cx="{x+30}" cy="{y+31}" r="15" fill="{EJE}"/>'
-            f'<g class="p{i}"><rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="12" fill="{col}" fill-opacity=".08" stroke="{col}" stroke-width="2"/>'
+            f'<g class="p{i}"><rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="12" fill="{col}" fill-opacity=".08" stroke="{col}" stroke-width="2"{" stroke-dasharray=" + chr(34) + "6 5" + chr(34) if col == FALTA else ""}/>'
             f'<circle cx="{x+30}" cy="{y+31}" r="15" fill="{col}" fill-opacity=".3" stroke="{col}" stroke-width="1.5"/></g>'
             f'<text x="{x+30}" y="{y+36.5}" fill="{TXT}" font-size="15" font-weight="700" text-anchor="middle">{i+1}</text>'
             f'<text x="{x+54}" y="{y+37}" fill="{TXT}" font-size="17" font-weight="700">{titulo}</text>'
@@ -98,9 +108,9 @@ def genera(archivo, w, cols, cw, ch, gx, gy, x0, y0):
     usos += '.b{animation-delay:.35s}.d{animation-delay:.7s}'
     fijo = ('.raya{stroke-dasharray:1}.sube,.brota{transform-box:fill-box}.sube{transform-origin:bottom}.brota{transform-origin:center}'
             '.sube,.entra{fill-opacity:.45}.cae{fill:#161b22}')
-    Path(__file__).with_name(archivo).write_text(
+    (RAIZ / 'assets' / archivo).write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" font-family="system-ui,sans-serif">\n'
-        f'<title>Cómo se construyó este repositorio, en nueve pasos</title>\n'
+        f'<title>Cómo se construyó este repositorio, en once pasos y lo que falta</title>\n'
         f'<style>{fijo}{"".join(css)}@media (prefers-reduced-motion:no-preference){{{usos}}}</style>\n'
         f'<rect width="{w}" height="{h}" rx="14" fill="{FONDO}"/>\n'
         f'<text x="{x0}" y="42" fill="{TXT}" font-size="22" font-weight="700">De los scripts de clase a esta página</text>\n'

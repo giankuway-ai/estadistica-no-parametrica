@@ -1,0 +1,771 @@
+{
+ "unidad": [
+  "bloque",
+  "bloques"
+ ],
+ "masculino": true,
+ "carpeta": "assets",
+ "mapa": "mapa-temas",
+ "titulo": "Del curso a todo lo que sigue",
+ "paginas": {
+  "README.md": "guia/temas.md",
+  "guia/temas.md": "#la-lista"
+ },
+ "temas_en": "guia/temas.md",
+ "unidades": [
+  {
+   "nombre": "Datos categóricos",
+   "color": "#22d3ee",
+   "temas": [
+    {
+     "tema": "Prueba binomial",
+     "corto": "Binomial",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html#binomial"
+    },
+    {
+     "tema": "χ² de bondad de ajuste y multinomial",
+     "corto": "Bondad de|ajuste (χ²)",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html#gof"
+    },
+    {
+     "tema": "McNemar",
+     "corto": "McNemar",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html#mcnemar"
+    },
+    {
+     "tema": "Stuart-Maxwell",
+     "corto": "Stuart-|Maxwell",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html#sm"
+    },
+    {
+     "tema": "χ² de homogeneidad e independencia",
+     "corto": "Homogeneidad,|independencia",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html#homog"
+    },
+    {
+     "tema": "Fisher",
+     "corto": "Fisher",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html#fisher"
+    },
+    {
+     "tema": "Mantel-Haenszel",
+     "corto": "Mantel-|Haenszel",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html#mh"
+    },
+    {
+     "tema": "Medidas de asociación",
+     "corto": "Medidas de|asociación",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html#asoc"
+    },
+    {
+     "tema": "Spearman y Kendall",
+     "corto": "Spearman|y Kendall",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-01_datos-categoricos.html#corr"
+    },
+    {
+     "tema": "Spearman exacto",
+     "corto": "Spearman|exacto",
+     "estado": "aqui",
+     "rama": "Contar los casos posibles",
+     "pregunta": "¿Es real la relación, si tengo pocos datos?",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#spear",
+     "fuentes": [
+      [
+       "Corzo, p. 80–81",
+       "https://repositorio.unal.edu.co/handle/unal/53385"
+      ]
+     ]
+    }
+   ],
+   "ramas": {
+    "Contar los casos posibles": {
+     "sale": "1i",
+     "meta": "sacar el p-valor sin aproximar"
+    }
+   },
+   "material": [
+    [
+     "5 problemas de libros",
+     "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#c1"
+    ],
+    [
+     "Spearman exacto",
+     "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#spear"
+    ]
+   ]
+  },
+  {
+   "nombre": "Una muestra",
+   "color": "#facc15",
+   "temas": [
+    {
+     "tema": "Aleatoriedad: rachas y Bartels",
+     "corto": "Rachas y|Bartels",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#azar"
+    },
+    {
+     "tema": "Kolmogorov-Smirnov y Lilliefors",
+     "corto": "KS y|Lilliefors",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#ks"
+    },
+    {
+     "tema": "Anderson-Darling y Cramér-von Mises",
+     "corto": "AD y Cramér-|von Mises",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#colas"
+    },
+    {
+     "tema": "χ² para un modelo",
+     "corto": "χ² para|un modelo",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#chi"
+    },
+    {
+     "tema": "Pruebas de normalidad",
+     "corto": "Normalidad",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#norm"
+    },
+    {
+     "tema": "Simetría",
+     "corto": "Simetría",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#sim"
+    },
+    {
+     "tema": "Signos",
+     "corto": "Signos",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#signos"
+    },
+    {
+     "tema": "Wilcoxon",
+     "corto": "Wilcoxon",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#wil"
+    },
+    {
+     "tema": "Datos atípicos",
+     "corto": "Datos|atípicos",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-02_bondad-de-ajuste-y-aleatoriedad.html#atip"
+    },
+    {
+     "tema": "Distribución exacta de las rachas",
+     "corto": "Rachas|exactas",
+     "estado": "aqui",
+     "rama": "Distribuciones exactas",
+     "pregunta": "¿Cuánto se equivoca la aproximación normal?",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#rachas",
+     "fuentes": [
+      [
+       "Corzo, p. 28",
+       "https://repositorio.unal.edu.co/handle/unal/53385"
+      ]
+     ]
+    },
+    {
+     "tema": "Distribución exacta de Wilcoxon",
+     "corto": "Wilcoxon|exacta",
+     "estado": "aqui",
+     "rama": "Distribuciones exactas",
+     "pregunta": "¿De dónde sale el p-valor exacto?",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#texacta",
+     "fuentes": [
+      [
+       "Corzo, p. 37–38",
+       "https://repositorio.unal.edu.co/handle/unal/53385"
+      ]
+     ]
+    },
+    {
+     "tema": "Potencia de la prueba de signos",
+     "corto": "Potencia",
+     "estado": "aqui",
+     "rama": "Cuántos datos y cuánto",
+     "pregunta": "¿Cuántos datos necesito para detectar un cambio?",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#potencia",
+     "fuentes": [
+      [
+       "Corzo, p. 34–35",
+       "https://repositorio.unal.edu.co/handle/unal/53385"
+      ]
+     ]
+    },
+    {
+     "tema": "Hodges-Lehmann con una muestra",
+     "corto": "Hodges-|Lehmann",
+     "estado": "aqui",
+     "rama": "Cuántos datos y cuánto",
+     "pregunta": "¿Cuál es el valor más creíble de la mediana?",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#walsh",
+     "fuentes": [
+      [
+       "Corzo, p. 44–51",
+       "https://repositorio.unal.edu.co/handle/unal/53385"
+      ]
+     ]
+    }
+   ],
+   "ramas": {
+    "Distribuciones exactas": {
+     "sale": "2a 2h",
+     "meta": "decidir cuándo no usar la normal"
+    },
+    "Cuántos datos y cuánto": {
+     "sale": "2g 2h",
+     "meta": "planear la muestra y dar un intervalo"
+    }
+   },
+   "material": [
+    [
+     "8 problemas de libros",
+     "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#c2"
+    ],
+    [
+     "rachas exactas",
+     "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#rachas"
+    ],
+    [
+     "Wilcoxon exacta",
+     "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#texacta"
+    ],
+    [
+     "potencia",
+     "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#potencia"
+    ],
+    [
+     "Hodges-Lehmann",
+     "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#walsh"
+    ]
+   ]
+  },
+  {
+   "nombre": "Pareadas y dos independientes",
+   "color": "#4ade80",
+   "temas": [
+    {
+     "tema": "Signos para pares",
+     "corto": "Signos|para pares",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#signos"
+    },
+    {
+     "tema": "Wilcoxon para pares",
+     "corto": "Wilcoxon|para pares",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#wil"
+    },
+    {
+     "tema": "Dispersión en pares",
+     "corto": "Dispersión|en pares",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#disp2"
+    },
+    {
+     "tema": "KS y rachas de dos muestras",
+     "corto": "KS y rachas|de dos",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#forma"
+    },
+    {
+     "tema": "Mann-Whitney",
+     "corto": "Mann-|Whitney",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#mw"
+    },
+    {
+     "tema": "Fligner-Policello",
+     "corto": "Fligner-|Policello",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#fp"
+    },
+    {
+     "tema": "Dispersión con dos muestras",
+     "corto": "Dispersión|de dos",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#disp"
+    },
+    {
+     "tema": "Moses",
+     "corto": "Moses",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#moses"
+    },
+    {
+     "tema": "Distribución exacta de U",
+     "corto": "U exacta",
+     "estado": "aqui",
+     "rama": "Exacta y tamaño del cambio",
+     "pregunta": "¿Es real la diferencia, con grupos muy chicos?",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#uexacta",
+     "fuentes": [
+      [
+       "Corzo, p. 60",
+       "https://repositorio.unal.edu.co/handle/unal/53385"
+      ]
+     ]
+    },
+    {
+     "tema": "Hodges-Lehmann con dos muestras",
+     "corto": "Hodges-|Lehmann",
+     "estado": "aqui",
+     "rama": "Exacta y tamaño del cambio",
+     "pregunta": "¿Cuánto se separan los dos grupos?",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#hl2",
+     "fuentes": [
+      [
+       "Corzo, p. 62–63",
+       "https://repositorio.unal.edu.co/handle/unal/53385"
+      ]
+     ]
+    }
+   ],
+   "ramas": {
+    "Exacta y tamaño del cambio": {
+     "sale": "3e",
+     "meta": "decir cuánto difieren, no solo si difieren"
+    }
+   },
+   "material": [
+    [
+     "6 problemas de libros",
+     "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#c3"
+    ],
+    [
+     "U exacta",
+     "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#uexacta"
+    ],
+    [
+     "Hodges-Lehmann",
+     "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#hl2"
+    ]
+   ]
+  },
+  {
+   "nombre": "Varias muestras",
+   "color": "#c084fc",
+   "temas": [
+    {
+     "tema": "Anderson-Darling para k muestras",
+     "corto": "AD para k|muestras",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html#ad"
+    },
+    {
+     "tema": "Prueba de la mediana",
+     "corto": "Mediana",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html#med"
+    },
+    {
+     "tema": "Kruskal-Wallis",
+     "corto": "Kruskal-|Wallis",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html#kw"
+    },
+    {
+     "tema": "Van der Waerden",
+     "corto": "Van der|Waerden",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html#vdw"
+    },
+    {
+     "tema": "Jonckheere-Terpstra",
+     "corto": "Jonckheere-|Terpstra",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html#jt"
+    },
+    {
+     "tema": "Dispersión con k grupos",
+     "corto": "Dispersión|k grupos",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html#disp"
+    },
+    {
+     "tema": "Q de Cochran",
+     "corto": "Cochran",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html#coch"
+    },
+    {
+     "tema": "Friedman",
+     "corto": "Friedman",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html#fri"
+    },
+    {
+     "tema": "Quade",
+     "corto": "Quade",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html#quade"
+    },
+    {
+     "tema": "Page",
+     "corto": "Page",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html#page"
+    },
+    {
+     "tema": "Durbin",
+     "corto": "Durbin",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html#durbin"
+    },
+    {
+     "tema": "Skillings-Mack",
+     "corto": "Skillings-|Mack",
+     "estado": "profesor",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-04_varias-muestras-independientes.html#sm"
+    },
+    {
+     "tema": "Dunn, con Bonferroni y Holm",
+     "corto": "Dunn",
+     "estado": "aqui",
+     "rama": "¿Cuáles difieren?",
+     "pregunta": "Kruskal-Wallis rechazó: ¿qué grupos difieren?",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-4.html#dunn",
+     "fuentes": [
+      [
+       "Corzo, p. 72–73",
+       "https://repositorio.unal.edu.co/handle/unal/53385"
+      ],
+      [
+       "Rincón, cap. 8",
+       "https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#kruskall-wallis"
+      ]
+     ]
+    },
+    {
+     "tema": "Nemenyi",
+     "corto": "Nemenyi",
+     "estado": "aqui",
+     "rama": "¿Cuáles difieren?",
+     "pregunta": "Friedman rechazó: ¿qué tratamientos difieren?",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-4.html#nemenyi",
+     "fuentes": [
+      [
+       "Corzo, p. 76",
+       "https://repositorio.unal.edu.co/handle/unal/53385"
+      ],
+      [
+       "Rincón, cap. 9",
+       "https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html#prueba-de-friedman"
+      ]
+     ]
+    }
+   ],
+   "ramas": {
+    "¿Cuáles difieren?": {
+     "sale": "4c 4h",
+     "meta": "comparar por pares sin inflar el error"
+    }
+   },
+   "material": [
+    [
+     "5 problemas de libros",
+     "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-4.html#c4"
+    ],
+    [
+     "Dunn",
+     "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-4.html#dunn"
+    ],
+    [
+     "Nemenyi",
+     "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-4.html#nemenyi"
+    ]
+   ]
+  },
+  {
+   "nombre": "Evaluar modelos",
+   "nueva": true,
+   "color": "#f472b6",
+   "temas": [
+    {
+     "tema": "AUC y KS de un modelo",
+     "corto": "AUC y KS",
+     "estado": "aqui",
+     "rama": "Evaluar y comparar",
+     "pregunta": "¿El modelo ordena bien los casos?",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html#m-auc",
+     "fuentes": [
+      [
+       "Mann-Whitney, clase 3",
+       "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#mw"
+      ]
+     ]
+    },
+    {
+     "tema": "Comparar modelos",
+     "corto": "Comparar|modelos",
+     "estado": "aqui",
+     "rama": "Evaluar y comparar",
+     "pregunta": "¿Cuál acierta más: dos o varios?",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html#m-mcn",
+     "fuentes": [
+      [
+       "Demšar (2006), p. 7–14",
+       "https://www.jmlr.org/papers/volume7/demsar06a/demsar06a.pdf"
+      ]
+     ]
+    },
+    {
+     "tema": "Qué variables pesan",
+     "corto": "Qué variables|pesan",
+     "estado": "aqui",
+     "rama": "Evaluar y comparar",
+     "pregunta": "¿Cuánto empeora si desordeno una variable?",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html#m-perm",
+     "fuentes": [
+      [
+       "Spearman exacto, material extra 1",
+       "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#spear"
+      ]
+     ]
+    },
+    {
+     "tema": "Vigilar los datos",
+     "corto": "Vigilar|los datos",
+     "estado": "aqui",
+     "rama": "¿Cambiaron los datos?",
+     "pregunta": "¿Los datos de hoy son como los de entrenamiento?",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html#m-drift",
+     "fuentes": [
+      [
+       "KS de dos muestras, clase 3",
+       "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#forma"
+      ]
+     ]
+    },
+    {
+     "tema": "Muchas variables a la vez (MMD)",
+     "corto": "Muchas|variables",
+     "estado": "enlace",
+     "rama": "¿Cambiaron los datos?",
+     "pregunta": "¿Cambió todo el conjunto, no cada columna?",
+     "enlace": "https://www.jmlr.org/papers/volume13/gretton12a/gretton12a.pdf",
+     "fuentes": [
+      [
+       "Gretton (2012), p. 723–725",
+       "https://www.jmlr.org/papers/volume13/gretton12a/gretton12a.pdf"
+      ]
+     ]
+    },
+    {
+     "tema": "Intervalos conformales",
+     "corto": "Intervalos|conformales",
+     "estado": "aqui",
+     "rama": "Predecir sin fórmula",
+     "pregunta": "¿Qué margen le pongo a una predicción, sin suponer normalidad?",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html#m-conf",
+     "fuentes": [
+      [
+       "Angelopoulos y Bates (2021), p. 4–5",
+       "https://arxiv.org/abs/2107.07511"
+      ]
+     ]
+    },
+    {
+     "tema": "Curvas sin fórmula (regresión no paramétrica)",
+     "corto": "Curvas sin|fórmula",
+     "estado": "enlace",
+     "rama": "Predecir sin fórmula",
+     "pregunta": "La relación no es recta: ¿qué forma tiene?",
+     "enlace": "https://cran.r-project.org/web/packages/np/vignettes/np_getting_started.html",
+     "fuentes": [
+      [
+       "guía del paquete np",
+       "https://cran.r-project.org/web/packages/np/vignettes/np_getting_started.html"
+      ]
+     ]
+    },
+    {
+     "tema": "Supervivencia (Kaplan-Meier, log-rank)",
+     "corto": "Supervivencia",
+     "estado": "enlace",
+     "rama": "Tiempo hasta que pasa algo",
+     "pregunta": "¿Cuánto tarda en ocurrir, si a algunos aún no les ocurre?",
+     "enlace": "https://cran.r-project.org/web/packages/survival/vignettes/survival.pdf",
+     "fuentes": [
+      [
+       "Therneau, cap. 2, p. 10",
+       "https://cran.r-project.org/web/packages/survival/vignettes/survival.pdf"
+      ]
+     ]
+    }
+   ],
+   "ramas": {
+    "Evaluar y comparar": {
+     "sale": "1c 1i 3b 3e 4h",
+     "meta": "decir si un modelo es mejor que otro"
+    },
+    "¿Cambiaron los datos?": {
+     "sale": "3d"
+    },
+    "Predecir sin fórmula": {
+     "sale": "1i 2h"
+    },
+    "Tiempo hasta que pasa algo": {
+     "sale": "1g"
+    }
+   },
+   "material": [
+    [
+     "7 ejemplos en R (M1 a M7)",
+     "https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html#modelos"
+    ]
+   ]
+  },
+  {
+   "nombre": "Pruebas A/B",
+   "nueva": true,
+   "color": "#a3e635",
+   "temas": [
+    {
+     "tema": "Mann-Whitney en A/B",
+     "corto": "Mann-|Whitney",
+     "estado": "aqui",
+     "rama": "Comparar dos versiones",
+     "pregunta": "No compara promedios: ¿cuándo usarla?",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html#a-mw",
+     "fuentes": [
+      [
+       "Mann-Whitney, clase 3",
+       "https://giankuway-ai.github.io/estadistica-no-parametrica/clase-03_pareadas-y-dos-independientes.html#mw"
+      ]
+     ]
+    },
+    {
+     "tema": "Permutar y remuestrear",
+     "corto": "Permutar y|remuestrear",
+     "estado": "aqui",
+     "rama": "Comparar dos versiones",
+     "pregunta": "¿Cómo comparo cualquier métrica y le doy un intervalo?",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html#a-perm",
+     "fuentes": [
+      [
+       "U exacta, material extra 3",
+       "https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#uexacta"
+      ]
+     ]
+    },
+    {
+     "tema": "Efecto en cuantiles",
+     "corto": "Efecto en|cuantiles",
+     "estado": "enlace",
+     "rama": "Comparar dos versiones",
+     "pregunta": "¿Mejoró el usuario típico o solo los de arriba?",
+     "enlace": "https://arxiv.org/abs/1803.06336",
+     "fuentes": [
+      [
+       "Deng (2018), p. 5–7",
+       "https://arxiv.org/abs/1803.06336"
+      ]
+     ]
+    },
+    {
+     "tema": "A/B por estratos (van Elteren)",
+     "corto": "A/B por|estratos",
+     "estado": "enlace",
+     "rama": "Comparar dos versiones",
+     "pregunta": "¿Cómo comparo dentro de cada segmento y combino?",
+     "enlace": "https://cran.r-project.org/web/packages/coin/vignettes/coin.pdf",
+     "fuentes": [
+      [
+       "guía de coin, p. 6–9",
+       "https://cran.r-project.org/web/packages/coin/vignettes/coin.pdf"
+      ]
+     ]
+    },
+    {
+     "tema": "Errores típicos en A/B",
+     "corto": "Errores|típicos",
+     "estado": "aqui",
+     "rama": "Que el experimento no falle",
+     "pregunta": "¿Qué pasa si miro antes de tiempo o cuento sesiones?",
+     "enlace": "https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html#a-razon",
+     "fuentes": [
+      [
+       "Deng (2018), p. 3–5",
+       "https://arxiv.org/abs/1803.06336"
+      ],
+      [
+       "Johari (2015), p. 1–4",
+       "https://arxiv.org/abs/1512.04922"
+      ]
+     ]
+    },
+    {
+     "tema": "Pruebas secuenciales",
+     "corto": "Pruebas|secuenciales",
+     "estado": "enlace",
+     "rama": "Que el experimento no falle",
+     "pregunta": "¿Cómo miro cuando quiera sin inflar el error?",
+     "enlace": "https://arxiv.org/abs/1512.04922",
+     "fuentes": [
+      [
+       "Johari (2015), p. 1",
+       "https://arxiv.org/abs/1512.04922"
+      ]
+     ]
+    },
+    {
+     "tema": "Muchas pruebas a la vez (Benjamini-Hochberg)",
+     "corto": "Muchas|pruebas",
+     "estado": "enlace",
+     "rama": "Que el experimento no falle",
+     "pregunta": "¿Cómo controlo los falsos descubrimientos?",
+     "enlace": "http://www.math.tau.ac.il/~ybenja/MyPapers/benjamini_hochberg1995.pdf",
+     "fuentes": [
+      [
+       "Benjamini y Hochberg (1995), p. 293",
+       "http://www.math.tau.ac.il/~ybenja/MyPapers/benjamini_hochberg1995.pdf"
+      ]
+     ]
+    },
+    {
+     "tema": "CUPED",
+     "corto": "CUPED",
+     "estado": "enlace",
+     "rama": "Más precisión, mismos datos",
+     "pregunta": "¿Cómo uso los datos de antes del experimento?",
+     "enlace": "https://exp-platform.com/Documents/2013-02-CUPED-ImprovingSensitivityOfControlledExperiments.pdf",
+     "fuentes": [
+      [
+       "Deng (2013), p. 3–5",
+       "https://exp-platform.com/Documents/2013-02-CUPED-ImprovingSensitivityOfControlledExperiments.pdf"
+      ]
+     ]
+    }
+   ],
+   "ramas": {
+    "Comparar dos versiones": {
+     "sale": "1g 3e 4b"
+    },
+    "Que el experimento no falle": {
+     "sale": "1e 4c"
+    },
+    "Más precisión, mismos datos": {
+     "sale": "1i"
+    }
+   },
+   "material": [
+    [
+     "5 ejemplos en R (A1 a A5)",
+     "https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html#ab"
+    ]
+   ]
+  }
+ ]
+}

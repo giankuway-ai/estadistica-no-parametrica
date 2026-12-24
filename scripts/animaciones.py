@@ -1,7 +1,7 @@
 # /// script
 # dependencies = ["numpy", "scipy", "openpyxl"]
 # ///
-"""Genera banner.svg y clase-1.svg … clase-4.svg. Uso: uv run assets/animaciones.py
+"""Genera banner.svg y clase-1.svg … clase-4.svg. Uso: uv run scripts/animaciones.py
 
 Cada animación usa un ejemplo del material; los assert comparan con la salida de R publicada.
 Solo CSS: sin JavaScript, y con prefers-reduced-motion se ve el cuadro final.
@@ -55,7 +55,7 @@ class Lienzo:
     def guarda(self, archivo):
         kf = ''.join(f'@keyframes {n}{{{k}}}' for k, n in self.css.items())
         us = ''.join(f'.{n}{{animation:{n} {self.dur}s ease-in-out -{self.dur*.86:.1f}s infinite}}' for n in self.css.values())
-        (Path(__file__).with_name(archivo)).write_text(
+        (RAIZ / 'assets' / archivo).write_text(
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" font-family="system-ui,sans-serif">\n'
             f'<title>{self.titulo}: {self.sub}</title>\n<style>.ab,.ce{{transform-box:fill-box}}.ab{{transform-origin:bottom}}'
             f'.ce{{transform-origin:center}}{kf}@media (prefers-reduced-motion:no-preference){{{us}}}</style>\n'

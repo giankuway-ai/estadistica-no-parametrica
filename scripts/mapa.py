@@ -1,7 +1,8 @@
-"""Genera mapa.svg y mapa-celular.svg: qué temas siguen al curso y dónde empezar. Uso: python3 assets/mapa.py"""
+"""Genera mapa.svg y mapa-celular.svg: qué temas siguen al curso y dónde empezar. Uso: python3 scripts/mapa.py"""
 from pathlib import Path
 
-N, C, V, M = '#fb923c', '#22d3ee', '#4ade80', '#c084fc'     # curso, nivel 1, nivel 2, nivel 3
+RAIZ = Path(__file__).resolve().parent.parent
+N, C, V, M = '#e6edf3', '#22d3ee', '#4ade80', '#c084fc'     # curso y «resuelto» (el naranja es H₀ en las animaciones), nivel 1, nivel 2, nivel 3
 TXT, GRIS, EJE, FONDO, CAJA = '#e6edf3', '#a3acb7', '#30363d', '#0d1117', '#161b22'
 DUR = 12
 CAPS = ['1. Categóricos', '2. Una muestra', '3. Dos muestras', '4. Tres o más grupos']
@@ -58,7 +59,7 @@ def guarda(archivo, w, h, x0, capas):
         t = 4 + 17 * (i - 1)
         css += f'@keyframes n{i}{{0%,{t}%{{opacity:.22}}{t+7}%,95%{{opacity:1}}100%{{opacity:.22}}}}'
         usos += f'.n{i}{{animation:n{i} {DUR}s ease-in-out infinite}}'
-    Path(__file__).with_name(archivo).write_text(
+    (RAIZ / 'assets' / archivo).write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" font-family="system-ui,sans-serif">\n'
         f'<title>Del curso a los modelos y al A/B testing: dieciséis temas en tres niveles</title>\n'
         f'<style>{css}@media (prefers-reduced-motion:no-preference){{{usos}}}</style>\n'

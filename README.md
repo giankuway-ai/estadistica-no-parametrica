@@ -7,8 +7,39 @@
 <p align="center">
 <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/"><b>🌐 Leer en la web</b></a> &nbsp;·&nbsp;
 <a href="https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra.html"><b>📚 Material extra</b></a> &nbsp;·&nbsp;
-<a href="https://github.com/giankuway-ai/estadistica-no-parametrica/releases/tag/material"><b>⬇️ Descargas</b></a>
+<a href="https://github.com/giankuway-ai/estadistica-no-parametrica/releases/tag/material"><b>⬇️ Descargas</b></a> &nbsp;·&nbsp;
+<a href="guia/como-leer.md"><b>🔎 Cómo leer</b></a> &nbsp;·&nbsp;
+<a href="guia/temas.md"><b>🗺️ Temas</b></a>
 </p>
+
+## Cuánto hay para estudiar
+
+<!-- inventario -->
+<a href="guia/temas.md">
+<picture>
+<source media="(max-width: 600px)" srcset="assets/inventario-celular.svg">
+<img src="assets/inventario.svg" width="100%" alt="63 temas en 6 bloques: 38 del profesor, 17 extra para leer aquí y 8 extra con enlace a su fuente. Datos categóricos: 9, 1 y 0; Una muestra: 9, 4 y 0; Pareadas y dos independientes: 8, 2 y 0; Varias muestras: 12, 2 y 0; Evaluar modelos: 0, 5 y 3; Pruebas A/B: 0, 3 y 5">
+</picture>
+</a>
+
+- **Del profesor (38):** lo que enseña el curso. Es lo primero.
+- **Extra, para leer aquí (17):** con explicación o casos resueltos.
+- **Extra, con enlace a su fuente (8):** aquí está la pregunta que responde y dónde estudiarla.
+
+<details>
+<summary><b>Qué material extra hay en cada bloque</b></summary>
+
+| Bloque | Material extra para leer aquí |
+|---|---|
+| 1. Datos categóricos | [5 problemas de libros](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#c1) · [Spearman exacto](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html#spear) |
+| 2. Una muestra | [8 problemas de libros](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#c2) · [rachas exactas](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#rachas) · [Wilcoxon exacta](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#texacta) · [potencia](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#potencia) · [Hodges-Lehmann](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html#walsh) |
+| 3. Pareadas y dos independientes | [6 problemas de libros](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#c3) · [U exacta](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#uexacta) · [Hodges-Lehmann](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html#hl2) |
+| 4. Varias muestras | [5 problemas de libros](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-4.html#c4) · [Dunn](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-4.html#dunn) · [Nemenyi](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-4.html#nemenyi) |
+| 5. Evaluar modelos | [7 ejemplos en R (M1 a M7)](https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html#modelos) |
+| 6. Pruebas A/B | [5 ejemplos en R (A1 a A5)](https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html#ab) |
+
+</details>
+<!-- /inventario -->
 
 ## Clases
 
@@ -55,11 +86,15 @@
 </tr>
 </table>
 
-En las animaciones de las clases: 🔵 datos · 🟠 lo esperado si H₀ es cierta · 🟣 resultado.
+En las animaciones, cada etapa tiene su color: 🔵 datos · 🟠 lo esperado si H₀ es cierta · 🟣 resultado. Los demás símbolos: **[Cómo leer este repositorio](guia/como-leer.md)**.
 
 **¿No sabes qué prueba usar?** El mapa general conecta las cuatro clases y te lleva a cada prueba: [abrir](https://giankuway-ai.github.io/estadistica-no-parametrica/mapa-general.html) · [descargar](https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/mapa-general.html).
 
-**¿Quieres ir más allá?** El [material extra](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra.html) junta cada clase con dos libros gratuitos, [Corzo (2005)](https://repositorio.unal.edu.co/handle/unal/53385) y [Rincón](https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html), en un HTML por clase: dónde leer cada prueba (con página), qué falta, problemas de los libros resueltos y temas nuevos.
+## Material extra
+
+No es del profesor: úsalo como complemento. Junta cada clase con dos libros gratuitos, [Corzo (2005)](https://repositorio.unal.edu.co/handle/unal/53385) y [Rincón](https://bookdown.org/cjrinconr/no_parametrica/no_parametrica.html): dónde leer cada prueba (con página), qué falta, problemas resueltos y temas nuevos.
+
+[1. Datos categóricos](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-1.html) · [2. Una muestra](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-2.html) · [3. Pareadas y dos independientes](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-3.html) · [4. Varias muestras](https://giankuway-ai.github.io/estadistica-no-parametrica/material-extra-clase-4.html)
 
 ## Más allá del curso
 
@@ -72,70 +107,31 @@ En las animaciones de las clases: 🔵 datos · 🟠 lo esperado si H₀ es cier
 </a>
 </p>
 
-16 temas que siguen al curso, con foco en evaluar modelos y en A/B testing. Los 8 con punto naranja están resueltos en R, en 12 ejemplos; los otros 8 dicen por dónde empezar a leer. **[Abrir la página completa](https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html)** · [descargar](https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/mas-alla.html).
-
-## Más material
-
-<details>
-<summary><b>Clases</b>: scripts en R y sus datos</summary>
-
-Cada carpeta tiene el script junto a sus datos. Antes de correrlo, pon esa carpeta como directorio de trabajo (RStudio: Session > Set Working Directory > To Source File Location).
-
-| Carpeta | Pruebas |
-|---|---|
-| [01_datos-categoricos](clases/01_datos-categoricos/README.md) | Binomial, McNemar, chi-cuadrado y multinomial, Stuart-Maxwell, homogeneidad, Fisher, Mantel-Haenszel-Cochran |
-| [02_bondad-de-ajuste-y-aleatoriedad](clases/02_bondad-de-ajuste-y-aleatoriedad/README.md) | Kolmogorov-Smirnov, chi-cuadrado, Cramér-von Mises, Anderson-Darling, Shapiro, D'Agostino, Jarque-Bera, Lilliefors, rachas, Bartels, tríadas |
-| [03_pareadas-y-dos-independientes](clases/03_pareadas-y-dos-independientes/README.md) | Signos, Wilcoxon, Grambsch, McCulloch, KS, Wald-Wolfowitz, Mann-Whitney, Fligner-Policello |
-| [04_varias-muestras-independientes](clases/04_varias-muestras-independientes/README.md) | Anderson-Darling, mediana, Kruskal-Wallis, Van der Waerden, Jonckheere-Terpstra, Levene, Fligner-Killeen, Klotz, Conover |
-
-</details>
-
-<details>
-<summary><b>Prácticas dirigidas</b>: PD1 a PD4</summary>
-
-| Carpeta | Pruebas |
-|---|---|
-| [PD1](practicas-dirigidas/PD1) (incluye solucionario de PC1) | Binomial, Stuart-Maxwell, multinomial, chi-cuadrado, Mantel-Haenszel, Fisher, Spearman |
-| [PD2](practicas-dirigidas/PD2) | Anderson-Darling, D'Agostino, chi-cuadrado, rachas, simetría |
-| [PD3](practicas-dirigidas/PD3) | Wilcoxon, McCulloch, KS, Mann-Whitney, Conover, Siegel-Tukey |
-| [PD4](practicas-dirigidas/PD4) | Mediana, Kruskal-Wallis, Jonckheere-Terpstra, Klotz, Page, Quade, Cochran |
-
-</details>
-
-<details>
-<summary><b>Prácticas calificadas</b>: PC1 a PC4, con enunciado</summary>
-
-| Carpeta | Pruebas (según el script) |
-|---|---|
-| [PC1](practicas-calificadas/PC1) | Spearman y Kendall, Stuart-Maxwell, multinomial, binomial, Mantel-Haenszel, Fisher |
-| [PC2](practicas-calificadas/PC2) | Rachas, simetría, chi-cuadrado, Cramér-von Mises, Jarque-Bera |
-| [PC3](practicas-calificadas/PC3) | Wilcoxon, Grambsch, Mann-Whitney, Ansari-Bradley, Conover |
-| [PC4](practicas-calificadas/PC4) | Kruskal-Wallis, Conover, Jonckheere-Terpstra, Page, Cochran |
-
-</details>
+16 temas que siguen al curso, con foco en evaluar modelos y en A/B testing. Los 8 con punto blanco están resueltos en R, en 12 ejemplos; los otros 8 dicen por dónde empezar a leer. **[Abrir la página completa](https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html)** · [descargar](https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/mas-alla.html) · [todos los temas, clase por clase](guia/temas.md).
 
 ## Cómo se construyó
 
+<p align="center">
+<a href="guia/como-se-construyo.md">
 <picture>
 <source media="(max-width: 600px)" srcset="assets/proceso-celular.svg">
-<img src="assets/proceso.svg" width="100%" alt="Nueve pasos: reunir, ordenar, corregir el código, explicar, resolver, ejecutar en R, conectar, llevar al celular y publicar">
+<img src="assets/proceso.svg" width="100%" alt="Once pasos: reunir, ordenar, corregir el código, explicar, resolver, ejecutar en R, conectar, ampliar con libros, ir más allá, llevar al celular y publicar. Al final, lo que falta">
 </picture>
+</a>
+</p>
 
-<details>
-<summary><b>Cada paso y su script</b></summary>
+[Las fuentes y cada paso, en detalle](guia/como-se-construyo.md)
 
-| Paso | Qué se hizo | Con qué |
-|---|---|---|
-| 1. Reunir | 12 scripts del profesor, 13 Excel y 4 enunciados de prácticas calificadas | material del curso |
-| 2. Ordenar | una carpeta por clase, con su práctica dirigida y su calificada | [`clases/`](clases), [`practicas-dirigidas/`](practicas-dirigidas), [`practicas-calificadas/`](practicas-calificadas) |
-| 3. Corregir el código | una versión que corre completa; las correcciones se anotan al final de cada clase y los scripts originales quedan en `clases/` | `html/claseN.R` |
-| 4. Explicar | teoría y ejemplos chicos, con figuras hechas en R | `html/claseN.tpl.html` |
-| 5. Resolver | 66 problemas: hipótesis, alfa, p-valor, conclusión y código; 21 son de las calificadas | `html/claseN.tpl.html` |
-| 6. Ejecutar en R | correr 131 bloques, pegar la salida real y comprobar 135 cifras del texto contra ella | [`construir.py`](html/construir.py): `python3 html/construir.py N` (necesita R y node) |
-| 7. Conectar | un árbol de decisión por clase y el mapa general | [`mapas.py`](html/mapas.py) |
-| 8. Llevar al celular | fórmulas dibujadas de antemano, tablas como tarjetas e índice plegable | [`prerender.js`](html/prerender.js), [`movil.py`](html/movil.py) |
-| 9. Publicar | página web y un HTML por clase que funciona sin internet | GitHub Pages y Releases |
+## Qué hay en cada carpeta
 
-Las animaciones salen de [`animaciones.py`](assets/animaciones.py) (`uv run assets/animaciones.py`), que comprueba sus resultados contra la salida de R, y este diagrama de [`proceso.py`](assets/proceso.py).
+| Carpeta | Qué tiene |
+|---|---|
+| [`clases/`](clases/README.md) | las cuatro clases: script del profesor, sus datos y a dónde ir desde cada una |
+| [`practicas-dirigidas/`](practicas-dirigidas/README.md) | PD1 a PD4, con sus datos |
+| [`practicas-calificadas/`](practicas-calificadas/README.md) | PC1 a PC4, con enunciado, script y datos |
+| [`guia/`](guia/temas.md) | [todos los temas](guia/temas.md), [cómo leer](guia/como-leer.md) y [cómo se construyó](guia/como-se-construyo.md) |
+| [`assets/`](assets) | los gráficos y las animaciones |
+| [`scripts/`](scripts/README.md) | los programas que dibujan esos gráficos |
+| [`html/`](html) | los programas y textos de los que salen las páginas |
 
-</details>
+Los `.html` de la raíz son las páginas de la [web](https://giankuway-ai.github.io/estadistica-no-parametrica/). Para estudiar, ábrelas ahí: GitHub solo muestra su código.
