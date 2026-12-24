@@ -63,10 +63,14 @@ En las animaciones de las clases: 🔵 datos · 🟠 lo esperado si H₀ es cier
 
 ## Más allá del curso
 
-<a href="https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html"><picture>
+<p align="center">
+<a href="https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html">
+<picture>
 <source media="(max-width: 600px)" srcset="assets/mapa-celular.svg">
 <img src="assets/mapa.svg" width="100%" alt="Mapa: del curso salen AUC, permutación, Mann-Whitney en A/B y comparar modelos; luego vigilar datos, variables, conformal y errores en A/B; al final, ocho ramas">
-</picture></a>
+</picture>
+</a>
+</p>
 
 16 temas que siguen al curso, con foco en evaluar modelos y en A/B testing. Los 8 con punto naranja están resueltos en R, en 12 ejemplos; los otros 8 dicen por dónde empezar a leer. **[Abrir la página completa](https://giankuway-ai.github.io/estadistica-no-parametrica/mas-alla.html)** · [descargar](https://github.com/giankuway-ai/estadistica-no-parametrica/releases/download/material/mas-alla.html).
 
