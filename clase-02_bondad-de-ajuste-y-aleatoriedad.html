@@ -84,6 +84,8 @@ figcaption{font-size:.88rem;color:var(--su)}
 details.res,details.ejemplo{border:1px solid #e2e8f0;border-radius:10px;background:#fff;margin:10px 0;padding:0 14px}
 details.ejemplo{border-style:solid;border-left:4px solid #0f766e;background:#fcfdfd}
 details.res{border-left:4px solid #94a3b8}
+details.py{border:1px solid #e2e8f0;border-left:4px solid #3776ab;border-radius:10px;background:#fff;margin:10px 0;padding:0 14px}
+details.py p{margin:8px 0;font-size:.86rem;color:#64748b}
 details>summary{list-style:none;display:flex;align-items:center;gap:10px;margin:0 -14px;padding:10px 14px!important;cursor:pointer;user-select:none}
 details>summary::-webkit-details-marker{display:none}
 details>summary::before{content:"▸";font-size:1rem;color:#0f766e;transition:transform .15s}
@@ -185,7 +187,30 @@ monto &lt;- Caso2$Monto
 conc &lt;- Caso2$Concurrencia
 summary(monto)</code></pre>
 <details class="res"><summary>Ver salida de R</summary><pre class="salida"><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-  19.50   24.75   28.25   27.75   30.88   40.00 </code></pre></details>
+  19.50   24.75   28.25   27.75   30.88   40.00 </code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>import numpy as np
+import pandas as pd
+np.set_printoptions(legacy=&quot;1.25&quot;)                # que muestre 0.5 y no np.float64(0.5)
+from scipy import stats
+from statsmodels.sandbox.stats.runs import runstest_1samp
+from statsmodels.stats.diagnostic import lilliefors, normal_ad
+
+Caso2 = pd.read_excel(&quot;Caso 2.xlsx&quot;)
+Caso2.columns = Caso2.columns.str.strip()        # el Excel trae espacios al final de los nombres
+monto = Caso2[&quot;Monto&quot;].to_numpy(float)
+conc = Caso2[&quot;Concurrencia&quot;].to_numpy(float)
+print(Caso2[&quot;Monto&quot;].describe())</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>count    50.000000
+mean     27.750000
+std       4.715638
+min      19.500000
+25%      24.750000
+50%      28.250000
+75%      30.875000
+max      40.000000
+Name: Monto, dtype: float64</code></pre>
+</details>
 
 <h2 id="azar">1. Aleatoriedad: rachas y Bartels<small>El supuesto que todas las demás pruebas dan por hecho</small></h2><div class="cinta"><p><b>Conexión entre clases · Rachas.</b> Contar tramos seguidos.</p><div><a class="hito aqui" href="#azar"><small>Clase 2</small>Rachas de azar<em>punto de partida</em></a><a class="hito" href="clase-03_pareadas-y-dos-independientes.html#forma"><small>Clase 3</small>Wald-Wolfowitz<em>2 muestras · desde Rachas de azar</em></a></div></div>
 <div class="ficha">
@@ -747,7 +772,14 @@ c(esperado = 1 + 2*n1*n2/(n1+n2))</code></pre>
  R n1 n2 
  4  4  6 
 esperado 
-     5.8 </code></pre></details>
+     5.8 </code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>s = np.array(list(&quot;+++--+----&quot;))                 # 10 observaciones sobre/bajo la mediana
+R = 1 + int((s[1:] != s[:-1]).sum())             # cada cambio de signo empieza una racha
+n1, n2 = int((s == &quot;+&quot;).sum()), int((s == &quot;-&quot;).sum())
+print(&quot;R =&quot;, R, &quot; n1 =&quot;, n1, &quot; n2 =&quot;, n2, &quot; esperado =&quot;, 1 + 2*n1*n2/(n1 + n2))</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>R = 4  n1 = 4  n2 = 6  esperado = 5.8</code></pre>
+</details>
 <p>Hay 4 rachas y se esperaban 5.8.</p></details>
 
 <div class="prob" id="p1">
@@ -776,7 +808,18 @@ FALSE  TRUE
 
 data:  signo
 Standard Normal = 1.0445, p-value = 0.2963
-alternative hypothesis: two.sided</code></pre></details>
+alternative hypothesis: two.sided</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>med = np.median(conc); print(med)
+signo = conc &gt; med
+print(&quot;bajo o igual:&quot;, (~signo).sum(), &quot; sobre:&quot;, signo.sum())
+print(&quot;rachas:&quot;, 1 + (signo[1:] != signo[:-1]).sum())
+print(&quot;z, p =&quot;, runstest_1samp(signo.astype(int), cutoff=0.5, correction=False))</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>5.0
+bajo o igual: 31  sobre: 19
+rachas: 28
+z, p = (1.0444779881459765, 0.29626429804351406)</code></pre>
+</details>
 
 <figure><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="518" height="201" viewBox="0 0 518 201">
 <defs>
@@ -1114,7 +1157,18 @@ alternative hypothesis: two.sided</code></pre></details>
 
 data:  conc
 RVN = 2.3475, z = 1.2464, n = 50, p-value = 0.2126
-alternative hypothesis: nonrandomness</code></pre></details>
+alternative hypothesis: nonrandomness</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>def bartels(x):
+    r, n = stats.rankdata(x), len(x)
+    rvn = (np.diff(r)**2).sum() / ((r - r.mean())**2).sum()
+    v = 4*(n - 2)*(5*n**2 - 2*n - 9) / (5*n*(n + 1)*(n - 1)**2)
+    z = (rvn - 2) / np.sqrt(v)
+    return rvn, z, 2*stats.norm.sf(abs(z))
+
+print(&quot;RVN = %.4f  z = %.4f  p = %.4f&quot; % bartels(conc))</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>RVN = 2.3475  z = 1.2464  p = 0.2126</code></pre>
+</details>
 
 </div>
 
@@ -1471,7 +1525,21 @@ F_despues  0.2  0.4  0.6  0.8  1.0
 F0         0.2  0.4  0.5  0.7  0.9
 [1] 0.2
   D 
-0.2 </code></pre></details>
+0.2 </code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>x = np.array([2, 4, 5, 7, 9])                    # 5 datos; H0: uniforme(0, 10)
+F0 = x / 10; antes = np.arange(5) / 5; despues = np.arange(1, 6) / 5
+print(pd.DataFrame([x, antes, despues, F0], index=[&quot;x&quot;, &quot;F_antes&quot;, &quot;F_despues&quot;, &quot;F0&quot;]))
+print(max(abs(despues - F0).max(), abs(antes - F0).max()))
+print(stats.kstest(x, stats.uniform(0, 10).cdf).statistic)</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>             0    1    2    3    4
+x          2.0  4.0  5.0  7.0  9.0
+F_antes    0.0  0.2  0.4  0.6  0.8
+F_despues  0.2  0.4  0.6  0.8  1.0
+F0         0.2  0.4  0.5  0.7  0.9
+0.2
+0.2</code></pre>
+</details>
 </details>
 
 <div class="prob" id="p3">
@@ -1501,7 +1569,16 @@ alternative hypothesis: two-sided
 
 data:  pesos
 D = 1, p-value &lt; 2.2e-16
-alternative hypothesis: two-sided</code></pre></details>
+alternative hypothesis: two-sided</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code># Pesos simulados (n = 200) de una N(78, 3). Otra semilla que en R: D y p cambian, la conclusión no
+rng = np.random.default_rng(2)
+pesos = rng.normal(78, 3, 200).round(1)
+print(stats.kstest(pesos, stats.norm(78, 3).cdf, method=&quot;asymp&quot;))   # H0 totalmente especificada: válido
+print(stats.kstest(pesos, &quot;expon&quot;, method=&quot;asymp&quot;))                # contra una exponencial(1): se rechaza</code></pre>
+<p>Salida: Los números al azar de Python no son los de R: lo simulado cambia un poco, la conclusión no.</p>
+<pre class="salida"><code>KstestResult(statistic=0.033537149342414585, pvalue=0.9780611843388585, statistic_location=81.4, statistic_sign=1)
+KstestResult(statistic=1.0, pvalue=3.8303391934277937e-174, statistic_location=70.7, statistic_sign=-1)</code></pre>
+</details>
 
 </div>
 
@@ -1536,7 +1613,15 @@ alternative hypothesis: two-sided
 
 data:  monto
 D = 1, p-value &lt; 2.2e-16
-alternative hypothesis: two-sided</code></pre></details>
+alternative hypothesis: two-sided</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>print(&quot;Lilliefors: D, p =&quot;, lilliefors(monto, dist=&quot;norm&quot;, pvalmethod=&quot;approx&quot;))   # parámetros estimados: correcto
+print(stats.kstest(monto, stats.norm(monto.mean(), monto.std(ddof=1)).cdf, method=&quot;asymp&quot;))   # mismo D, p-valor inválido
+print(stats.kstest(monto, &quot;norm&quot;, method=&quot;asymp&quot;))                 # contra N(0,1): sin sentido</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>Lilliefors: D, p = (0.09885994148356403, 0.24962382228858335)
+KstestResult(statistic=0.09885994148356403, pvalue=0.712823842620933, statistic_location=27.5, statistic_sign=-1)
+KstestResult(statistic=1.0, pvalue=7.440151952041566e-44, statistic_location=19.5, statistic_sign=-1)</code></pre>
+</details>
 
 
 <figure><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="518" height="216" viewBox="0 0 518 216">
@@ -2395,7 +2480,26 @@ data:  monto
 W = 0.062062, p-value = 0.3488
 
 [1] 0.8125013
-[1] 0.8032661</code></pre></details>
+[1] 0.8032661</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>print(&quot;Anderson-Darling: A, p =&quot;, normal_ad(monto))                # ajusta por estimar media y sd
+
+F = stats.norm.cdf(np.sort(monto), monto.mean(), monto.std(ddof=1)); n = len(F); i = np.arange(1, n + 1)
+W = 1/(12*n) + ((F - (2*i - 1)/(2*n))**2).sum(); WW = W*(1 + 0.5/n)
+p = np.exp(0.886 - 31.62*WW + 10.897*WW**2)                        # aproximación de Stephens para 0.051 &lt; WW &lt; 0.092
+print(&quot;Cramér-von Mises: W =&quot;, W, &quot; p =&quot;, p)
+
+# los mismos estadísticos como si media y sd fueran conocidas: p-valores inflados
+A = -n - ((2*i - 1)*(np.log(F) + np.log(1 - F[::-1]))).mean()
+rng = np.random.default_rng(1); u = np.sort(rng.random((200_000, n)), axis=1)   # Anderson-Darling: por simulación
+Asim = -n - ((2*i - 1)*(np.log(u) + np.log(1 - u[:, ::-1]))).mean(axis=1)
+print((Asim &gt;= A).mean())
+print(stats.cramervonmises(monto, stats.norm(monto.mean(), monto.std(ddof=1)).cdf).pvalue)</code></pre>
+<p>Salida: Los números al azar de Python no son los de R: lo simulado cambia un poco, la conclusión no.</p>
+<pre class="salida"><code>Anderson-Darling: A, p = (0.4352110084819003, 0.2882463012546466)
+Cramér-von Mises: W = 0.06206229641567204  p = 0.3488134660590834
+0.81274
+0.8032660975992147</code></pre>
+</details>
 
 
 
@@ -2447,7 +2551,26 @@ esperado   9.34 21.02 27.3 22.34
 X-squared 
  23.29162 
    X-squared 
-8.755676e-06 </code></pre></details>
+8.755676e-06 </code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code># las 80 respuestas que salieron en R (para sortear otras: np.random.default_rng(12).integers(0, 6, 80))
+respu = np.repeat(range(6), [4, 16, 12, 17, 20, 11])
+tabla = np.bincount(respu); print(tabla)
+p = respu.mean() / 5; print(p)                   # un parámetro estimado
+prob = stats.binom.pmf(range(6), 5, p)
+print((80 * prob).round(2))                      # esperados: hay uno menor que 5 en los extremos
+junta = lambda v: np.array([v[:2].sum(), v[2], v[3], v[4:].sum()])
+print(pd.DataFrame([junta(tabla), (80 * junta(prob)).round(2)], index=[&quot;observado&quot;, &quot;esperado&quot;], columns=range(1, 5)))
+r = stats.chisquare(junta(tabla), 80 * junta(prob), ddof=1)      # gl = k - 1 - parámetros estimados
+print(&quot;X2 =&quot;, r.statistic, &quot; p =&quot;, r.pvalue)</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>[ 4 16 12 17 20 11]
+0.5650000000000001
+[ 1.25  8.09 21.02 27.3  17.73  4.61]
+               1      2     3      4
+observado  20.00  12.00  17.0  31.00
+esperado    9.34  21.02  27.3  22.34
+X2 = 23.291616748958003  p = 8.755676067480866e-06</code></pre>
+</details>
 
 </div>
 
@@ -2516,7 +2639,37 @@ data:  monto
 P = 11.6, p-value = 0.1145
 
  asimetria   curtosis 
-0.01909416 2.62613365 </code></pre></details>
+0.01909416 2.62613365 </code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>def shapiro_francia(x):
+    n = len(x); m = stats.norm.ppf((np.arange(1, n + 1) - 0.375)/(n + 0.25))
+    W = np.corrcoef(np.sort(x), m)[0, 1]**2; u = np.log(n); v = np.log(u)
+    z = (np.log(1 - W) - (-1.2725 + 1.0521*(v - u))) / (1.0308 - 0.26758*(v + 2/u))
+    return W, stats.norm.sf(z)
+
+def pearson_normal(x):
+    n = len(x); k = int(np.ceil(2*n**0.4))       # clases con la misma probabilidad
+    o = np.bincount((k*stats.norm.cdf(x, x.mean(), x.std(ddof=1))).astype(int), minlength=k)
+    P = ((o - n/k)**2/(n/k)).sum()
+    return P, stats.chi2.sf(P, k - 3)
+
+print(&quot;Shapiro-Wilk       &quot;, *stats.shapiro(monto))
+print(&quot;Shapiro-Francia    &quot;, *shapiro_francia(monto))
+print(&quot;D&#x27;Agostino omnibus &quot;, *stats.normaltest(monto))
+print(&quot;  asimetría        &quot;, *stats.skewtest(monto))
+print(&quot;  curtosis         &quot;, *stats.kurtosistest(monto))
+print(&quot;Jarque-Bera        &quot;, *stats.jarque_bera(monto))
+print(&quot;Pearson chi2       &quot;, *pearson_normal(monto))
+print(&quot;asimetría =&quot;, stats.skew(monto), &quot; curtosis =&quot;, stats.kurtosis(monto, fisher=False))</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>Shapiro-Wilk        0.9713927528179388 0.26346370107614236
+Shapiro-Francia     0.9746923234627883 0.3005534912445982
+D&#x27;Agostino omnibus  0.09082381704656983 0.9556037794123519
+  asimetría         0.06145545553308794 0.9509964886493014
+  curtosis          -0.29503736039998474 0.7679653398399524
+Jarque-Bera         0.29423832750468176 0.8631911101957409
+Pearson chi2        11.600000000000001 0.11450438780489787
+asimetría = 0.019094155078480782  curtosis = 2.6261336466468226</code></pre>
+</details>
 
 
 
@@ -2797,7 +2950,22 @@ alternative hypothesis: the distribution is asymmetric.
 
 data:  monto
 Test statistic = -1.001, p-value = 0.3168
-alternative hypothesis: the distribution is asymmetric.</code></pre></details>
+alternative hypothesis: the distribution is asymmetric.</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>def simetria(x, opcion=&quot;MGG&quot;):
+    &quot;&quot;&quot;MGG: Miao, Gel y Gastwirth. CM: Cabilio y Masaro. H0: la distribución es simétrica.&quot;&quot;&quot;
+    x = np.asarray(x, float); dif = x.mean() - np.median(x)
+    escala = x.std(ddof=1) if opcion == &quot;CM&quot; else np.sqrt(np.pi/2)*abs(x - np.median(x)).mean()
+    z = np.sqrt(len(x))*dif/(escala*np.sqrt(np.pi/2 - 1))
+    return z, 2*stats.norm.sf(abs(z))
+
+print(&quot;media =&quot;, monto.mean(), &quot; mediana =&quot;, np.median(monto))
+print(&quot;CM : z = %.5f  p = %.4f&quot; % simetria(monto, &quot;CM&quot;))
+print(&quot;MGG: z = %.5f  p = %.4f&quot; % simetria(monto))</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>media = 27.75  mediana = 28.25
+CM : z = -0.99237  p = 0.3210
+MGG: z = -1.00103  p = 0.3168</code></pre>
+</details>
 
 
 <p>R base no trae la prueba de tríadas. Aquí va escrita como función; da lo mismo que <code class="i">NSM3::RFPW</code>.</p>
@@ -2818,7 +2986,24 @@ round(triadas(monto), 4)</code></pre>
 <details class="res"><summary>Ver salida de R</summary><pre class="salida"><code>    trios   derecha izquierda         T 
        10         7         1         6 
      trios    derecha  izquierda          T          Z          p 
-19600.0000  8791.0000  9903.0000 -1112.0000    -0.8048     0.4209 </code></pre></details>
+19600.0000  8791.0000  9903.0000 -1112.0000    -0.8048     0.4209 </code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>def triadas(x):
+    x = np.asarray(x, float); n = len(x)
+    a, b, d = x[:, None, None], x[None, :, None], x[None, None, :]
+    voto = np.sign(a + b - 2*d) + np.sign(a + d - 2*b) + np.sign(b + d - 2*a)
+    i = np.arange(n); voto[i, i, :] = 0; voto[i, :, i] = 0; voto[:, i, i] = 0     # solo tríos de datos distintos
+    T = voto.sum()/6; Bi = voto.sum(axis=(1, 2))/2; Bij = voto.sum(axis=2); N = n*(n - 1)*(n - 2)
+    v = ((n-3)*(n-4)/((n-1)*(n-2))*(Bi**2).sum() + (n-3)/(n-4)*(Bij**2).sum()/2 + N/6 - (1 - (n-3)*(n-4)*(n-5)/N)*T**2)
+    z = T/np.sqrt(v)
+    return dict(trios=N//6, derecha=int((voto &gt; 0).sum()/6), izquierda=int((voto &lt; 0).sum()/6), T=int(T), Z=round(float(z), 4), p=round(float(2*stats.norm.sf(abs(z))), 4))
+
+r = triadas([1, 2, 3, 4, 20])                    # ejemplo chico: 5 datos, 10 tríos
+print({k: r[k] for k in [&quot;trios&quot;, &quot;derecha&quot;, &quot;izquierda&quot;, &quot;T&quot;]})
+print(triadas(monto))</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>{&#x27;trios&#x27;: 10, &#x27;derecha&#x27;: 7, &#x27;izquierda&#x27;: 1, &#x27;T&#x27;: 6}
+{&#x27;trios&#x27;: 19600, &#x27;derecha&#x27;: 8791, &#x27;izquierda&#x27;: 9903, &#x27;T&#x27;: -1112, &#x27;Z&#x27;: -0.8048, &#x27;p&#x27;: 0.4209}</code></pre>
+</details>
 
 
 
@@ -2888,7 +3073,20 @@ Upper Achieved CI     0.9675   -Inf   29.5
 [1] 0.1241065
 [1] 25.5 29.5
 attr(,&quot;conf.level&quot;)
-[1] 0.97</code></pre></details>
+[1] 0.97</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>menos, mas = int((monto &lt; 29).sum()), int((monto &gt; 29).sum())
+print(&quot;bajo 29:&quot;, menos, &quot; empates:&quot;, (monto == 29).sum(), &quot; sobre 29:&quot;, mas)
+print(stats.binomtest(mas, menos + mas, 0.5, alternative=&quot;less&quot;).pvalue)   # prueba de signos
+print(stats.binom.cdf(20, 48, 0.5))                                 # el mismo p-valor: binomial
+print(stats.norm.cdf((20 - 0.5*48)/(np.sqrt(48)/2)))                # aproximación normal sin corrección
+print(&quot;IC 97 % de la mediana:&quot;, stats.quantile_test(monto, q=0, p=0.5).confidence_interval(0.97))</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>bajo 29: 28  empates: 2  sobre 29: 20
+0.15616340373663468
+0.15616340373663468
+0.12410653949496181
+IC 97 % de la mediana: ConfidenceInterval(low=25.5, high=29.5)</code></pre>
+</details>
 
 
 <figure><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="518" height="136" viewBox="0 0 518 136">
@@ -3334,7 +3532,24 @@ rango              6  2.5    7  4.5  4.5    8  2.5    9  1.0    10
 rango_con_signo    6 -2.5    7  4.5 -4.5    8  2.5    9 -1.0    10
   Vmas Vmenos 
     47      8 
-[1] 0.02623975</code></pre></details>
+[1] 0.02623975</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>d = np.array([3, -1, 4, 2, -2, 5, 1, 6, -0.5, 7])   # diferencias con la mediana propuesta
+print(&quot;positivos =&quot;, (d &gt; 0).sum(), &quot; negativos =&quot;, (d &lt; 0).sum())
+print(stats.binomtest(int((d &lt; 0).sum()), 10, 0.5, alternative=&quot;less&quot;).pvalue)
+r = stats.rankdata(abs(d))
+print(pd.DataFrame([d, r, np.sign(d)*r], index=[&quot;d&quot;, &quot;rango&quot;, &quot;rango_con_signo&quot;]))
+print(&quot;Vmas =&quot;, r[d &gt; 0].sum(), &quot; Vmenos =&quot;, r[d &lt; 0].sum())
+print(stats.wilcoxon(d, alternative=&quot;greater&quot;, method=&quot;asymptotic&quot;, correction=True).pvalue)   # hay empates: normal, como R</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>positivos = 7  negativos = 3
+0.171875
+                   0    1    2    3    4    5    6    7    8     9
+d                3.0 -1.0  4.0  2.0 -2.0  5.0  1.0  6.0 -0.5   7.0
+rango            6.0  2.5  7.0  4.5  4.5  8.0  2.5  9.0  1.0  10.0
+rango_con_signo  6.0 -2.5  7.0  4.5 -4.5  8.0  2.5  9.0 -1.0  10.0
+Vmas = 47.0  Vmenos = 8.0
+0.026239749779623293</code></pre>
+</details>
 
 <p>Los mismos 10 datos: signos da <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.17</mn></mrow><annotation encoding="application/x-tex">p=0.17</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.17</span></span></span></span> y Wilcoxon <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≈</mo><mn>0.026</mn></mrow><annotation encoding="application/x-tex">p\approx0.026</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6776em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.026</span></span></span></span>.</p></details>
 
@@ -3367,7 +3582,37 @@ alternative hypothesis: true location is less than 29
 
 [1] 26.0 29.5
 attr(,&quot;conf.level&quot;)
-[1] 0.97</code></pre></details>
+[1] 0.97</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>def dist_signos(r):
+    &quot;&quot;&quot;Distribución exacta de V con los rangos r (sirve con empates). Trabaja con 2r para tener enteros.&quot;&quot;&quot;
+    dist = np.array([1.0])
+    for a in np.rint(2*r).astype(int):           # cada rango es + o - con probabilidad 1/2
+        dist = (np.pad(dist, (0, a)) + np.pad(dist, (a, 0))) / 2
+    return dist                                  # dist[j] = P(V = j/2)
+
+def wilcoxon_exacta(d, alternativa=&quot;two-sided&quot;):
+    d = np.asarray(d, float); d = d[d != 0]; r = stats.rankdata(abs(d)); V = r[d &gt; 0].sum()
+    dist = dist_signos(r); j = int(round(2*V))
+    menor, mayor = dist[:j + 1].sum(), dist[j:].sum()
+    return V, {&quot;less&quot;: menor, &quot;greater&quot;: mayor, &quot;two-sided&quot;: min(1, 2*min(menor, mayor))}[alternativa]
+
+def ic_wilcoxon(x, mu, conf, normal=False):
+    &quot;&quot;&quot;Intervalo para la mediana: los valores (promedios de Walsh) que la prueba no rechaza.&quot;&quot;&quot;
+    d = x[x != mu]; i, j = np.triu_indices(len(d)); walsh = np.sort((d[i] + d[j])/2)
+    r = stats.rankdata(abs(d - mu)); colas = ((1 - conf)/2, (1 + conf)/2)
+    if normal: qi, qs = stats.norm(r.sum()/2, np.sqrt((r**2).sum()/4)).ppf(colas)
+    else: qi, qs = [np.argmax(dist_signos(r).cumsum() &gt;= q - 1e-12)/2 for q in colas]
+    w = np.array([stats.rankdata(abs(d - m))[d &gt; m].sum() for m in walsh])    # V si la mediana fuera m
+    return walsh[w &gt; qs].max(), walsh[w &lt;= qi].min()
+
+print(&quot;exacta: V = %.1f  p = %.5f&quot; % wilcoxon_exacta(monto - 29, &quot;less&quot;))
+print(&quot;normal:&quot;, stats.wilcoxon(monto - 29, alternative=&quot;less&quot;, method=&quot;asymptotic&quot;, correction=True).pvalue)
+print(&quot;IC 97 %:&quot;, ic_wilcoxon(monto, 29, 0.97))</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>exacta: V = 419.5  p = 0.04203
+normal: 0.042246806719919025
+IC 97 %: (26.0, 29.5)</code></pre>
+</details>
 
 <h4>¿Cuánta potencia se gana?</h4>
 <p>Simulando 200 muestras donde <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> es falsa (mediana 10.5 y no 10), el porcentaje de rechazos es la potencia:</p>
@@ -3386,7 +3631,21 @@ potencia(n = 500, mu0 = 10, mu = 10.5, des = 1, r = 200, alfa = 0.05)</code></pr
 <details class="res"><summary>Ver salida de R</summary><pre class="salida"><code>  signos wilcoxon 
     69.5     88.5 
   signos wilcoxon 
-     100      100 </code></pre></details>
+     100      100 </code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>def potencia(n, mu0, mu, des, r, alfa, rng):
+    d = rng.normal(mu, des, (r, n)) - mu0                       # r muestras, una por fila
+    k = (d &gt; 0).sum(axis=1)
+    s = np.minimum(1, 2*stats.binom.cdf(np.minimum(k, n - k), n, 0.5))
+    w = stats.wilcoxon(d, axis=1).pvalue                        # exacta con n &lt;= 50, normal después
+    return &quot;signos %.1f  wilcoxon %.1f&quot; % ((s &lt; alfa).mean()*100, (w &lt; alfa).mean()*100)
+
+rng = np.random.default_rng(1)
+print(potencia(45, 10, 10.5, 1, 200, 0.05, rng))                # % de rechazos
+print(potencia(500, 10, 10.5, 1, 200, 0.05, rng))</code></pre>
+<p>Salida: Los números al azar de Python no son los de R: lo simulado cambia un poco, la conclusión no.</p>
+<pre class="salida"><code>signos 68.5  wilcoxon 88.5
+signos 100.0  wilcoxon 100.0</code></pre>
+</details>
 
 <p>Con <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>45</mn></mrow><annotation encoding="application/x-tex">n=45</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">45</span></span></span></span>, Wilcoxon detecta la diferencia el 88.5 % de las veces y signos el 69.5 %. Con <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>500</mn></mrow><annotation encoding="application/x-tex">n=500</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">500</span></span></span></span> ambas llegan al 100 %.</p>
 </div>
@@ -3407,7 +3666,16 @@ c(media = mean(x), sd = sd(x))
 <details class="res"><summary>Ver salida de R</summary><pre class="salida"><code>    media        sd 
 12.833333  6.047038 
 [1] 2.012004
-[1] 0.8125</code></pre></details>
+[1] 0.8125</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>x = np.array([10, 11, 9, 10, 12, 25])
+print(&quot;media =&quot;, x.mean(), &quot; sd =&quot;, x.std(ddof=1))
+print((x.max() - x.mean()) / x.std(ddof=1))      # G: a cuántas desviaciones está el más lejano
+print((25 - 12) / (25 - 9))                      # Q de Dixon: brecha / rango</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>media = 12.833333333333334  sd = 6.047037842337906
+2.0120043869219097
+0.8125</code></pre>
+</details>
 </details>
 
 <div class="prob" id="p11">
@@ -3466,7 +3734,43 @@ Number of Outliers Detected:     0
 1 0 27.75000 4.715638  40.0      34 2.597740   3.128247   FALSE
 2 1 27.50000 4.417060  19.5       2 1.811160   3.120128   FALSE
 3 2 27.66667 4.305283  19.5      20 1.896894   3.111796   FALSE
-4 3 27.84043 4.178239  20.0      40 1.876491   3.103243   FALSE</code></pre></details>
+4 3 27.84043 4.178239  20.0      40 1.876491   3.103243   FALSE</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>def grubbs(x):
+    n = len(x); G = abs(x - x.mean()).max()/x.std(ddof=1)
+    t = np.sqrt(n*(n - 2)*G**2/((n - 1)**2 - n*G**2))
+    return G, min(1, 2*n*stats.t.sf(t, n - 2))                  # bilateral
+
+def dixon_r22(x, r=200_000, semilla=1):
+    &quot;&quot;&quot;Q = brecha/rango con los dos extremos (n de 14 a 30). R usa una tabla; aquí el p-valor se simula.&quot;&quot;&quot;
+    def Q(z):
+        z = np.sort(z, axis=-1); bajo = (z[..., 2] - z[..., 0])/(z[..., -3] - z[..., 0])
+        alto = (z[..., -1] - z[..., -3])/(z[..., -1] - z[..., 2]); m = z.mean(axis=-1)
+        return bajo, alto, z[..., -1] - m &lt; m - z[..., 0]       # ¿el sospechoso es el menor?
+    bajo, alto, menor = Q(x); q = bajo if menor else alto
+    sim = Q(np.random.default_rng(semilla).normal(size=(r, len(x))))[0]
+    p = 2*(sim &gt;= q).mean()
+    return q, p if p &lt;= 1 else 2 - p
+
+def rosner(x, k, alfa):
+    x, n, filas = x.copy(), len(x), []
+    for i in range(1, k + 1):
+        j = abs(x - x.mean()).argmax(); R = abs(x[j] - x.mean())/x.std(ddof=1)
+        t = stats.t.ppf(1 - alfa/(2*(n - i + 1)), n - i - 1)
+        filas.append([x[j], R, (n - i)*t/np.sqrt((n - i - 1 + t**2)*(n - i + 1))]); x = np.delete(x, j)
+    return pd.DataFrame(filas, columns=[&quot;valor&quot;, &quot;R&quot;, &quot;lambda&quot;]).assign(atipico=lambda f: f[&quot;R&quot;] &gt; f[&quot;lambda&quot;])
+
+print(&quot;Grubbs: G = %.5f  p = %.4f&quot; % grubbs(monto))
+print(&quot;Dixon:  Q = %.6f  p = %.3f&quot; % dixon_r22(monto[:25]))     # Dixon solo admite n &lt;= 30
+print(rosner(monto, k=4, alfa=0.05))</code></pre>
+<p>Salida: Los números al azar de Python no son los de R: lo simulado cambia un poco, la conclusión no.</p>
+<pre class="salida"><code>Grubbs: G = 2.59774  p = 0.3656
+Dixon:  Q = 0.074074  p = 0.202
+   valor         R    lambda  atipico
+0   40.0  2.597740  3.128247    False
+1   19.5  1.811160  3.120128    False
+2   19.5  1.896894  3.111796    False
+3   20.0  1.876491  3.103243    False</code></pre>
+</details>
 
 
 <figure><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="518" height="144" viewBox="0 0 518 144">
@@ -3552,7 +3856,12 @@ Number of Outliers Detected:     0
 <p>Intenta cada pregunta antes de abrir la solución.</p>
 <pre class="codigo"><code>PC2 &lt;- read_xlsx(&quot;../../practicas-calificadas/PC2/PC2.xlsx&quot;)
 dim(PC2)</code></pre>
-<details class="res"><summary>Ver salida de R</summary><pre class="salida"><code>[1] 50  8</code></pre></details>
+<details class="res"><summary>Ver salida de R</summary><pre class="salida"><code>[1] 50  8</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>PC2 = pd.read_excel(&quot;../../practicas-calificadas/PC2/PC2.xlsx&quot;)
+print(PC2.shape)</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>(50, 8)</code></pre>
+</details>
 <div class="prob" id="pc2-1">
 <h3>PC2-1 · ¿Sesgo de género en el orden? <span class="chip">pregunta 1</span></h3>
 <div class="enun">¿Hay sesgo en el orden de la entrevista según género?</div>
@@ -3570,7 +3879,14 @@ dim(PC2)</code></pre>
 
 data:  factor(PC2$Genero)
 Standard Normal = -1.3922, p-value = 0.1638
-alternative hypothesis: two.sided</code></pre></details>
+alternative hypothesis: two.sided</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>genero = (PC2[&quot;Genero&quot;] == PC2[&quot;Genero&quot;].iloc[0]).astype(int)
+print(&quot;rachas:&quot;, 1 + (genero.diff().iloc[1:] != 0).sum())
+print(&quot;z, p =&quot;, runstest_1samp(genero, cutoff=0.5, correction=False))</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>rachas: 21
+z, p = (-1.3922411963646792, 0.16384937161775182)</code></pre>
+</details>
 
 
 </details>
@@ -3603,7 +3919,21 @@ alternative hypothesis: true mu is less than 3231
 
 [1] 3200 3800
 attr(,&quot;conf.level&quot;)
-[1] 0.94</code></pre></details>
+[1] 0.94</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>oferta = 3100 * (1 + 0.12/12) + 100; print(oferta)      # 12 % anual = 1 % mensual, más 100
+sueldo = PC2[&quot;Sueldo&quot;].to_numpy(float)
+print(&quot;simetría: p =&quot;, simetria(sueldo)[1])             # supuesto para Wilcoxon
+V, p = wilcoxon_exacta(sueldo - oferta, &quot;less&quot;)
+print(&quot;exacta: V =&quot;, V, &quot; p =&quot;, p)
+print(&quot;normal: p =&quot;, stats.wilcoxon(sueldo - oferta, alternative=&quot;less&quot;, method=&quot;asymptotic&quot;).pvalue)   # la que usa R con 50 datos
+print(&quot;IC 94 %:&quot;, ic_wilcoxon(sueldo, oferta, 0.94, normal=True))</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>3231.0
+simetría: p = 0.23835674450098854
+exacta: V = 817.0  p = 0.9587023750894028
+normal: p = 0.9584840817689629
+IC 94 %: (3200.0, 3850.0)</code></pre>
+</details>
 
 
 
@@ -3636,7 +3966,22 @@ esperado  8.13  8.15 9.38  8.63 6.61  9.1
 X-squared 
  10.74145 
  X-squared 
-0.02962875 </code></pre></details>
+0.02962875 </code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>cap = PC2[&quot;Capacitaciones&quot;].to_numpy(); lam = cap.mean(); print(lam)
+obs = np.bincount(cap, minlength=10)                            # valores 0 a 9
+pr = np.append(stats.poisson.pmf(range(9), lam), stats.poisson.sf(8, lam))   # la última es &quot;9 o más&quot;
+grupos = [1, 1, 1, 2, 3, 4, 5, 6, 6, 6]                         # junta clases con pocos esperados
+o = pd.Series(obs).groupby(grupos).sum(); e = pd.Series(50*pr).groupby(grupos).sum()
+print(pd.DataFrame({&quot;observado&quot;: o, &quot;esperado&quot;: e.round(2)}).T)   # clases: 0-2, 3, 4, 5, 6, 7+
+r = stats.chisquare(o, e, ddof=1)                               # un grado menos por estimar lambda
+print(&quot;X2 =&quot;, r.statistic, &quot; p =&quot;, r.pvalue)</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>4.6
+              1      2     3      4     5     6
+observado  7.00  10.00  7.00  15.00  1.00  10.0
+esperado   8.13   8.15  9.38   8.63  6.61   9.1
+X2 = 10.74144620548306  p = 0.02962874948366286</code></pre>
+</details>
 
 
 
@@ -3670,7 +4015,23 @@ mean(sim &gt;= W(PC2$Puntaje))</code></pre>
 data:  PC2$Puntaje
 omega2 = 0.074738, p-value = 0.725
 
-[1] 0.4897</code></pre></details>
+[1] 0.4897</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>puntaje = PC2[&quot;Puntaje&quot;].to_numpy(float); print(&quot;tasa =&quot;, 1/puntaje.mean())
+r = stats.cramervonmises(puntaje, stats.expon(0, puntaje.mean()).cdf)   # escala = 1/tasa
+print(&quot;W =&quot;, r.statistic, &quot; p =&quot;, r.pvalue)                     # p-valor que asume tasa conocida
+
+def W(z):                                                       # una muestra por fila
+    z = np.sort(z, axis=-1); n = z.shape[-1]; u = 1 - np.exp(-z/z.mean(axis=-1, keepdims=True))
+    return 1/(12*n) + ((u - (2*np.arange(1, n + 1) - 1)/(2*n))**2).sum(axis=-1)
+
+rng = np.random.default_rng(1)
+sim = W(rng.exponential(puntaje.mean(), (10_000, 50)))          # p-valor correcto: simulación
+print(&quot;simulado: p =&quot;, (sim &gt;= W(puntaje)).mean())</code></pre>
+<p>Salida: Los números al azar de Python no son los de R: lo simulado cambia un poco, la conclusión no.</p>
+<pre class="salida"><code>tasa = 0.04037141703673799
+W = 0.07473843900743013  p = 0.7250339218074074
+simulado: p = 0.4958</code></pre>
+</details>
 
 
 <div class="caja ojo"><b class="t">Detalle de método</b><p>La solución del profesor reporta <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.725</mn></mrow><annotation encoding="application/x-tex">p=0.725</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.725</span></span></span></span>, que supone la tasa conocida de antemano; como se estimó con los datos, el p-valor está inflado. La decisión no cambia. Anderson-Darling no sirve aquí: hay un puntaje igual a 0 y el estadístico sale infinito.</p></div>
@@ -3693,7 +4054,11 @@ omega2 = 0.074738, p-value = 0.725
 
 data:  PC2$Edad
 JB = 4.5074, p-value = 0.105
-alternative hypothesis: greater</code></pre></details>
+alternative hypothesis: greater</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>print(stats.jarque_bera(PC2[&quot;Edad&quot;]))</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>SignificanceResult(statistic=4.507373183699906, pvalue=0.10501137599854884)</code></pre>
+</details>
 
 
 </details>

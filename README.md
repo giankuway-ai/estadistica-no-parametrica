@@ -47,6 +47,7 @@
 - **Abrir** la muestra en el navegador y **Descargar** guarda un HTML que funciona sin internet.
 - **Material extra**: qué agregan los libros a esa clase, con página y problemas resueltos.
 - **Script**: el código en R del profesor.
+- **🐍 Python**: el curso usa R; en las páginas, debajo de cada código está el mismo en Python.
 
 <table>
 <tr>

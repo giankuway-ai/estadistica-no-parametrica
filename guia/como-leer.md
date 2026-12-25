@@ -56,5 +56,6 @@ En el mapa, las barras, los papers y «Cómo se construyó», los colores solo s
 | conclusión en rojo claro | se rechaza H₀ |
 | recuadro naranja | cuidado: un error frecuente, o algo que no coincide con la fuente |
 | fondo oscuro, «salida de R» | lo que responde R, sin editar |
+| 🐍 «Ver en Python» | el mismo código en Python con su salida, sin editar. Es un añadido: el curso usa R. Lo simulado cambia un poco porque los números al azar no son los mismos |
 
 [Inicio](../README.md) · [Todos los temas](temas.md) · [Cómo se construyó](como-se-construyo.md)

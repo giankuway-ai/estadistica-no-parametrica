@@ -84,6 +84,8 @@ figcaption{font-size:.88rem;color:var(--su)}
 details.res,details.ejemplo{border:1px solid #e2e8f0;border-radius:10px;background:#fff;margin:10px 0;padding:0 14px}
 details.ejemplo{border-style:solid;border-left:4px solid #0f766e;background:#fcfdfd}
 details.res{border-left:4px solid #94a3b8}
+details.py{border:1px solid #e2e8f0;border-left:4px solid #3776ab;border-radius:10px;background:#fff;margin:10px 0;padding:0 14px}
+details.py p{margin:8px 0;font-size:.86rem;color:#64748b}
 details>summary{list-style:none;display:flex;align-items:center;gap:10px;margin:0 -14px;padding:10px 14px!important;cursor:pointer;user-select:none}
 details>summary::-webkit-details-marker{display:none}
 details>summary::before{content:"▸";font-size:1rem;color:#0f766e;transition:transform .15s}
@@ -159,6 +161,83 @@ Caso1 &lt;- as.data.frame(read_xlsx(&quot;01_datos-categoricos/Caso 1.xlsx&quot;
 tum &lt;- subset(Caso1, Ciudad == &quot;Tumbes&quot;)
 tru &lt;- subset(Caso1, Ciudad == &quot;Trujillo&quot;)</code></pre>
 </details>
+<details class="py"><summary><span>🐍 Lo mismo, para Python</span></summary>
+<pre class="codigo"><code>import numpy as np
+import pandas as pd
+np.set_printoptions(legacy=&quot;1.25&quot;, suppress=True)   # que muestre 0.5 y no np.float64(0.5)
+pd.set_option(&quot;display.width&quot;, 88, &quot;display.max_columns&quot;, None)
+from itertools import combinations, permutations, product
+from math import comb, factorial
+from scipy import stats
+
+# Pruebas exactas que admiten empates (scipy no las trae). Trabajan con el doble de cada rango para tener enteros
+def dist_signos(r):
+    &quot;&quot;&quot;P(V = j/2): cada rango es + o - con probabilidad 1/2.&quot;&quot;&quot;
+    dist = np.array([1.0])
+    for a in np.rint(2*np.asarray(r)).astype(int): dist = (np.pad(dist, (0, a)) + np.pad(dist, (a, 0)))/2
+    return dist
+
+def dist_suma(a, m):
+    &quot;&quot;&quot;P(suma = j/2) al elegir al azar m de los puntajes a.&quot;&quot;&quot;
+    a = np.rint(2*np.asarray(a)).astype(int); f = np.zeros((m + 1, a.sum() + 1)); f[0, 0] = 1
+    for v in a: f[1:, v:] += f[:-1, :f.shape[1] - v].copy()
+    return f[m]/f[m].sum()
+
+def p_exacto(dist, obs, alternativa):
+    v = np.arange(len(dist))/2; centro = (v*dist).sum()
+    cola = {&quot;less&quot;: v &lt;= obs, &quot;greater&quot;: v &gt;= obs, &quot;two-sided&quot;: abs(v - centro) &gt;= abs(obs - centro) - 1e-9}[alternativa]
+    return min(1, dist[cola].sum())
+
+def wilcoxon_exacta(d, alternativa=&quot;two-sided&quot;):
+    d = np.asarray(d, float); d = d[d != 0]; r = stats.rankdata(abs(d)); V = r[d &gt; 0].sum()
+    return V, p_exacto(dist_signos(r), V, alternativa)
+
+def mann_whitney_exacta(x, y, alternativa=&quot;two-sided&quot;):
+    m = len(x); r = stats.rankdata(np.r_[x, y]); W = r[:m].sum()
+    return W - m*(m + 1)/2, p_exacto(dist_suma(r, m), W, alternativa)
+
+def intervalo(valores, w, dist, conf):
+    &quot;&quot;&quot;Los valores que la prueba no rechaza; w: el estadístico si la mediana (o la diferencia) fuera cada valor.&quot;&quot;&quot;
+    qi, qs = [np.argmax(dist.cumsum() &gt;= q - 1e-12)/2 for q in ((1 - conf)/2, (1 + conf)/2)]
+    centro = (np.arange(len(dist))/2*dist).sum(); est = (valores[w &gt; centro].max() + valores[w &lt;= np.ceil(centro)].min())/2
+    return {&quot;estimado&quot;: est, &quot;desde&quot;: valores[w &gt; qs].max() if (w &gt; qs).any() else valores[0], &quot;hasta&quot;: valores[w &lt;= qi].min() if (w &lt;= qi).any() else valores[-1]}
+
+def walsh(x):
+    &quot;&quot;&quot;Promedios de todos los pares, incluido cada dato consigo mismo.&quot;&quot;&quot;
+    i, j = np.triu_indices(len(x)); x = np.asarray(x, float); return np.sort((x[i] + x[j])/2)
+
+def ic_mediana(x, mu, conf):
+    x = np.asarray(x, float); x = x[x != mu]; v = walsh(x); w = np.array([stats.rankdata(abs(x - m))[x &gt; m].sum() for m in v])
+    return intervalo(v, w, dist_signos(stats.rankdata(abs(x - mu))), conf)
+
+def ic_dos(x, y, conf):
+    x, y = np.asarray(x, float), np.asarray(y, float); m = len(x); difs = np.sort(np.subtract.outer(x, y).ravel())
+    w = np.array([stats.rankdata(np.r_[x - v, y])[:m].sum() for v in difs])
+    return intervalo(difs, w, dist_suma(stats.rankdata(np.r_[x, y]), m), conf)
+
+def fisher_rxc(t):
+    &quot;&quot;&quot;Fisher exacta para una tabla de cualquier tamaño: recorre todas las tablas con los mismos márgenes.&quot;&quot;&quot;
+    t = np.asarray(t); t = t if t.shape[0] &lt;= t.shape[1] else t.T
+    t = t[:, np.argsort(-t.sum(axis=0))]                             # la columna más grande queda determinada por las demás
+    filas = t.sum(axis=1); lf = np.append(0, np.log(np.arange(1, t.sum() + 1)).cumsum())     # lf[k] = log(k!)
+    libre = filas[None, :]; lp = np.zeros(1); fila = lambda c: -lf[c].sum(axis=1)
+    def reparte(n):
+        c = np.array(list(combinations(range(n + len(filas) - 1), len(filas) - 1))).reshape(-1, len(filas) - 1)
+        c = np.diff(c, axis=1, prepend=-1, append=n + len(filas) - 1) - 1; return c[(c &lt;= filas).all(axis=1)]
+    *medias, ultima = [reparte(n) for n in t.sum(axis=0)[:0:-1]]
+    for c in medias:
+        libre = (libre[:, None, :] - c[None]).reshape(-1, len(filas)); lp = np.add.outer(lp, fila(c)).ravel()
+        ok = (libre &gt;= 0).all(axis=1); libre, lp = libre[ok], lp[ok]
+    obs = -lf[t].sum(); total = extremas = 0.0
+    for c, l in zip(ultima, fila(ultima)):
+        resto = libre - c; ok = (resto &gt;= 0).all(axis=1); q = lp[ok] + l - lf[resto[ok]].sum(axis=1); p = np.exp(q - obs)
+        total += p.sum(); extremas += p[p &lt;= 1 + 1e-7].sum()
+    return extremas/total
+
+Caso1 = pd.read_excel(&quot;01_datos-categoricos/Caso 1.xlsx&quot;); Caso1.columns = Caso1.columns.str.strip()
+tum = Caso1[Caso1[&quot;Ciudad&quot;] == &quot;Tumbes&quot;]
+tru = Caso1[Caso1[&quot;Ciudad&quot;] == &quot;Trujillo&quot;]</code></pre>
+</details>
 
 <h2 id="c1">Clase 1 · Lo que los libros suman a lo visto<small>Datos categóricos · dónde leer, qué falta y 5 problemas resueltos</small></h2>
 <div class="scroll"><table>
@@ -186,7 +265,16 @@ c(exacto = sum(pr[apply(R, 1, x2) &gt;= x2(o) - 1e-9]), aproximado = 1 - pchisq(
 <details class="res"><summary>Ver salida de R</summary><pre class="salida"><code>resultados       suma         X2 
         28          1          7 
     exacto aproximado 
-0.05349794 0.03019738 </code></pre></details>
+0.05349794 0.03019738 </code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>o = np.array([5, 1, 0]); n = o.sum(); p = np.repeat(1/3, 3)
+R = np.array([v for v in product(range(n + 1), repeat=3) if sum(v) == n])      # todos los resultados posibles
+pr = stats.multinomial.pmf(R, n, p); x2 = lambda v: ((v - n*p)**2/(n*p)).sum(axis=-1)
+print(&quot;resultados =&quot;, len(R), &quot; suma =&quot;, pr.sum(), &quot; X2 =&quot;, x2(o))
+print(&quot;exacto =&quot;, pr[x2(R) &gt;= x2(o) - 1e-9].sum(), &quot; aproximado =&quot;, stats.chi2.sf(x2(o), 2))</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>resultados = 28  suma = 1.0  X2 = 7.0
+exacto = 0.05349794238683125  aproximado = 0.0301973834223185</code></pre>
+</details>
 
 </div>
 <p>La aproximación daría <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.030</mn></mrow><annotation encoding="application/x-tex">p=0.030</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.030</span></span></span></span> y rechazaría; el conteo exacto da <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.053</mn></mrow><annotation encoding="application/x-tex">0.053</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.053</span></span></span></span> y no rechaza. <b>Con esperados de 2, la aproximación cambia la decisión.</b></p>
@@ -227,7 +315,18 @@ c(impresa = (M - 6*d2 - 6*(b2(x) - b2(y)))/sqrt((M - 12*b2(x))*(M - 12*b2(y))))<
 <details class="res"><summary>Ver salida de R</summary><pre class="salida"><code>pearson_en_rangos             corta         corregida 
         0.3438414         0.3444805         0.3438414 
   impresa 
-0.3447007 </code></pre></details>
+0.3447007 </code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>rx, ry = stats.rankdata(tum[&quot;Facebook&quot;]), stats.rankdata(tum[&quot;Tlectura&quot;]); n = len(rx); d2 = ((rx - ry)**2).sum(); M = n*(n**2 - 1)
+def b(v): t = np.unique(v, return_counts=True)[1]; return (t**3 - t).sum()/12          # corrección por empates
+print(&quot;pearson en rangos =&quot;, np.corrcoef(rx, ry)[0, 1], &quot; corta =&quot;, 1 - 6*d2/M)
+print(&quot;corregida =&quot;, (M - 6*d2 - 6*(b(rx) + b(ry)))/np.sqrt((M - 12*b(rx))*(M - 12*b(ry))))
+def b2(v): t = np.unique(v, return_counts=True)[1]; return ((t - 1)**2*t).sum()/12     # como está impresa en Corzo
+print(&quot;impresa =&quot;, (M - 6*d2 - 6*(b2(rx) - b2(ry)))/np.sqrt((M - 12*b2(rx))*(M - 12*b2(ry))))</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>pearson en rangos = 0.3438414221231186  corta = 0.3444805194805195
+corregida = 0.3438414221231185
+impresa = 0.34470066240756647</code></pre>
+</details>
 
 </div>
 <div class="caja ojo"><b class="t">Errata en el libro</b><p>Corzo (p. 81–82) imprime <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>6</mn><mo stretchy="false">(</mo><msub><mi>b</mi><mi>x</mi></msub><mo>−</mo><msub><mi>b</mi><mi>y</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">-6(b_x-b_y)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">−</span><span class="mord">6</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> y <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mfrac><mn>1</mn><mn>12</mn></mfrac><mo>∑</mo><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mi>t</mi></mrow><annotation encoding="application/x-tex">b=\frac1{12}\sum(t-1)^2t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">12</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord mathnormal">t</span></span></span></span>. Con eso no se obtiene el valor de R. Lo correcto es <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>6</mn><mo stretchy="false">(</mo><msub><mi>b</mi><mi>x</mi></msub><mo>+</mo><msub><mi>b</mi><mi>y</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">-6(b_x+b_y)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">−</span><span class="mord">6</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> y <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">(t^2-1)t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mord mathnormal">t</span></span></span></span>, como arriba.</p></div>
@@ -253,7 +352,21 @@ antes 0 1
     1 6 5
 baja_el_dolor     bilateral 
     0.2539063     0.5078125 
-[1] 0.5049851</code></pre></details>
+[1] 0.5049851</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>antes   = np.array([1,1,1,1,0,0,1,0,1,0,1,0,0,1,1,0,1,0,0,1])     # 1 = dolor alto
+despues = np.array([1,0,1,0,0,0,1,0,0,1,1,0,0,0,0,1,1,1,0,0])
+t = pd.crosstab(antes, despues, rownames=[&quot;antes&quot;], colnames=[&quot;despues&quot;]); print(t)
+print(&quot;baja el dolor:&quot;, stats.binom.cdf(3, 9, 0.5), &quot; bilateral:&quot;, stats.binomtest(3, 9).pvalue)
+b_, c_ = t.loc[0, 1], t.loc[1, 0]
+print(stats.chi2.sf((abs(b_ - c_) - 1)**2/(b_ + c_), 1))           # chi-cuadrado con corrección</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>despues  0  1
+antes
+0        6  3
+1        6  5
+baja el dolor: 0.25390625  bilateral: 0.5078125
+0.5049850750938457</code></pre>
+</details>
 
 </div>
 
@@ -292,7 +405,26 @@ superior                5      15
 data:  junta
 X-squared = 1.161, df = 2, p-value = 0.5596
 
-[1] 5.390071</code></pre></details>
+[1] 5.390071</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>alcohol = pd.DataFrame([[7, 1, 33, 1], [10, 12, 55, 2], [2, 1, 9, 0], [1, 1, 6, 0]],
+                       [&quot;primaria&quot;, &quot;secundaria&quot;, &quot;tecnica&quot;, &quot;universitaria&quot;], [&quot;riesgo&quot;, &quot;exceso&quot;, &quot;ninguno&quot;, &quot;dependencia&quot;])
+r = stats.chi2_contingency(alcohol)
+print(&quot;X2 =&quot;, r.statistic, &quot; gl =&quot;, r.dof, &quot; p =&quot;, r.pvalue, &quot; esperados bajo 5 =&quot;, (r.expected_freq &lt; 5).sum())
+print(&quot;Fisher: p =&quot;, fisher_rxc(alcohol))
+print(&quot;V =&quot;, np.sqrt(r.statistic/(alcohol.to_numpy().sum()*3)))
+junta = pd.DataFrame({&quot;algun_problema&quot;: alcohol.drop(columns=&quot;ninguno&quot;).sum(axis=1), &quot;ninguno&quot;: alcohol[&quot;ninguno&quot;]})
+junta = junta.groupby([&quot;primaria&quot;, &quot;secundaria&quot;, &quot;superior&quot;, &quot;superior&quot;]).sum(); print(junta)
+r = stats.chi2_contingency(junta); print(&quot;X2 =&quot;, r.statistic, &quot; gl =&quot;, r.dof, &quot; p =&quot;, r.pvalue, &quot; esperado mínimo =&quot;, r.expected_freq.min())</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>X2 = 5.508320056239283  gl = 9  p = 0.7879390501712232  esperados bajo 5 = 9
+Fisher: p = 0.6334376828720586
+V = 0.1141141237090313
+            algun_problema  ninguno
+primaria                 9       33
+secundaria              24       55
+superior                 5       15
+X2 = 1.1610418528193407  gl = 2  p = 0.5596067766745583  esperado mínimo = 5.390070921985815</code></pre>
+</details>
 
 
 
@@ -319,7 +451,18 @@ fisher.test(audit)$p.value</code></pre>
        1.5650694        0.9550557        3.0000000       12.0000000 
        X2         p 
 1.5007837 0.8265026 
-[1] 0.9532724</code></pre></details>
+[1] 0.9532724</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>audit = np.array([[13, 13, 9], [9, 10, 10], [76, 75, 80], [2, 2, 1]])   # filas: riesgo, exceso, ninguno, dependencia; columnas: afro, blancos, indígenas
+r = stats.chi2_contingency(audit)
+print(&quot;X2 =&quot;, r.statistic, &quot; p =&quot;, r.pvalue, &quot; esperados bajo 5 =&quot;, (r.expected_freq &lt; 5).sum(), &quot; de&quot;, audit.size)
+junta = np.vstack([audit[0] + audit[3], audit[1:3]])                    # riesgo y dependencia, juntos
+r = stats.chi2_contingency(junta); print(&quot;X2 =&quot;, r.statistic, &quot; p =&quot;, r.pvalue)
+print(&quot;Fisher: p =&quot;, fisher_rxc(audit))</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>X2 = 1.5650694133452756  p = 0.9550556509161741  esperados bajo 5 = 3  de 12
+X2 = 1.5007836990595609  p = 0.8265026357777615
+Fisher: p = 0.9532723684427037</code></pre>
+</details>
 
 
 
@@ -357,7 +500,24 @@ cor.test(e1, e2, method = &quot;kendall&quot;, exact = FALSE, continuity = TRUE)
           78           33           37            8 
       tau_b           R 
 -0.05443311 -0.05443311 
-[1] 0.8521876</code></pre></details>
+[1] 0.8521876</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>e1 = np.array([83,78,79,81,68,79,89,90,83,91,86,89,77])
+e2 = np.array([85,76,89,78,90,77,69,77,85,89,82,78,77])
+i, j = np.triu_indices(13, 1); s = np.sign(e1[i] - e1[j])*np.sign(e2[i] - e2[j])
+print(&quot;pares =&quot;, len(s), &quot; concordantes =&quot;, (s &gt; 0).sum(), &quot; discordantes =&quot;, (s &lt; 0).sum(), &quot; empatados =&quot;, (s == 0).sum())
+cuenta = lambda v: np.unique(v, return_counts=True)[1]; emp = lambda v: (cuenta(v)*(cuenta(v) - 1)/2).sum()
+print(&quot;tau_b =&quot;, s.sum()/np.sqrt((78 - emp(e1))*(78 - emp(e2))), &quot; scipy =&quot;, stats.kendalltau(e1, e2).statistic)
+
+n = 13; f = lambda v, g: g(cuenta(v)).sum()                             # varianza de C - D con empates
+v0 = n*(n-1)*(2*n+5) - f(e1, lambda t: t*(t-1)*(2*t+5)) - f(e2, lambda t: t*(t-1)*(2*t+5))
+v1 = f(e1, lambda t: t*(t-1))*f(e2, lambda t: t*(t-1))/(2*n*(n-1))
+v2 = f(e1, lambda t: t*(t-1)*(t-2))*f(e2, lambda t: t*(t-1)*(t-2))/(9*n*(n-1)*(n-2))
+print(&quot;p con corrección por continuidad =&quot;, 2*stats.norm.sf((abs(s.sum()) - 1)/np.sqrt(v0/18 + v1 + v2)))</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>pares = 78  concordantes = 33  discordantes = 37  empatados = 8
+tau_b = -0.05443310539518173  scipy = -0.05443310539518173
+p con corrección por continuidad = 0.8521875988597463</code></pre>
+</details>
 
 
 </div>
@@ -391,7 +551,21 @@ sample estimates:
             Spearman Pearson
 todas          0.536   0.557
 sin_extrema    0.470   0.382
-[1] 0.02744098</code></pre></details>
+[1] 0.02744098</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>IME = np.array([0.893,0.904,0.884,0.912,0.897,0.904,0.937,0.918,0.906,0.945,0.916,0.916,0.870,0.911,0.914,0.887,0.907,0.890,0.877,0.854,0.859,0.866,0.882])
+NBI = np.array([18.2,17.5,7.7,32.7,26.7,16.0,26.9,24.9,34.0,71.3,43.0,20.1,22.2,32.9,36.9,22.8,27.4,17.0,17.8,12.7,37.6,22.5,12.7])
+r = stats.spearmanr(IME, NBI); n = len(IME)
+print(&quot;rho =&quot;, r.statistic, &quot; S =&quot;, (n**3 - n)*(1 - r.statistic)/6, &quot; p =&quot;, r.pvalue)
+sin = np.arange(n) != NBI.argmax()                                      # sin la ciudad con NBI = 71.3
+for nombre, x, y in [(&quot;todas&quot;, IME, NBI), (&quot;sin_extrema&quot;, IME[sin], NBI[sin])]:
+    print(nombre, &quot; Spearman =&quot;, stats.spearmanr(x, y).statistic.round(3), &quot; Pearson =&quot;, stats.pearsonr(x, y).statistic.round(3))
+print(stats.spearmanr(IME[sin], NBI[sin]).pvalue)</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>rho = 0.5359703501238495  S = 939.1960113493286  p = 0.008386428889376511
+todas  Spearman = 0.536  Pearson = 0.557
+sin_extrema  Spearman = 0.47  Pearson = 0.382
+0.027440984901897433</code></pre>
+</details>
 
 
 
@@ -417,7 +591,25 @@ table(rs) / nrow(P)</code></pre>
 [6,] 3 2 1      8 -1.0
 rs
        -1      -0.5       0.5         1 
-0.1666667 0.3333333 0.3333333 0.1666667 </code></pre></details>
+0.1666667 0.3333333 0.3333333 0.1666667 </code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>P = np.array(list(permutations([1, 2, 3])))
+rs = np.array([np.corrcoef([1, 2, 3], s)[0, 1] for s in P]).round(10)
+print(pd.DataFrame(P).assign(sum_d2=((P - [1, 2, 3])**2).sum(axis=1), rs=rs))
+print(pd.Series(rs).value_counts(normalize=True).sort_index())</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>   0  1  2  sum_d2   rs
+0  1  2  3       0  1.0
+1  1  3  2       2  0.5
+2  2  1  3       2  0.5
+3  2  3  1       6 -0.5
+4  3  1  2       6 -0.5
+5  3  2  1       8 -1.0
+-1.0    0.166667
+-0.5    0.333333
+ 0.5    0.333333
+ 1.0    0.166667
+Name: proportion, dtype: float64</code></pre>
+</details>
 
 </div>
 <p>Aunque el acuerdo sea perfecto (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>s</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r_s=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>), la probabilidad de <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>r</mi><mi>s</mi></msub><mi mathvariant="normal">∣</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|r_s|=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> es <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mn>6</mn><mo>=</mo><mn>0.33</mn></mrow><annotation encoding="application/x-tex">2/6=0.33</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2/6</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.33</span></span></span></span>. <b>Con tres datos es imposible rechazar</b>, por fuerte que sea la relación.</p>
@@ -430,7 +622,18 @@ cor.test(1:5, y, method = &quot;spearman&quot;)$p.value</code></pre>
 <details class="res"><summary>Ver salida de R</summary><pre class="salida"><code>ordenaciones    observado tan_extremas 
        120.0          0.8         16.0 
 [1] 0.1333333
-[1] 0.1333333</code></pre></details>
+[1] 0.1333333</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>y = [2, 1, 4, 3, 5]                          # los cinco jóvenes de la clase 1
+rs = np.array([np.corrcoef(range(5), s)[0, 1] for s in permutations(range(5))])
+extremas = abs(rs) &gt;= 0.8 - 1e-9
+print(&quot;ordenaciones =&quot;, len(rs), &quot; observado =&quot;, np.corrcoef(range(1, 6), y)[0, 1], &quot; tan extremas =&quot;, extremas.sum())
+print(extremas.mean())                       # p-valor exacto, bilateral
+print(stats.spearmanr(range(5), y).pvalue)   # scipy usa la t aproximada: con 5 datos no coincide con la exacta</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>ordenaciones = 120  observado = 0.7999999999999999  tan extremas = 16
+0.13333333333333333
+0.10408803866182788</code></pre>
+</details>
 
 
 </div>
@@ -450,7 +653,16 @@ set.seed(1)
 sim &lt;- replicate(20000, cor(tum$Facebook, sample(tum$Tlectura), method = &quot;spearman&quot;))
 mean(abs(sim) &gt;= abs(obs) - 1e-9)            # p-valor por permutación, con los empates incluidos</code></pre>
 <details class="res"><summary>Ver salida de R</summary><pre class="salida"><code>[1] 0.3438414
-[1] 0.12925</code></pre></details>
+[1] 0.12925</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>rx, ry = stats.rankdata(tum[&quot;Facebook&quot;]), stats.rankdata(tum[&quot;Tlectura&quot;])
+rx, ry = (rx - rx.mean())/rx.std(), (ry - ry.mean())/ry.std(); obs = (rx*ry).mean(); print(obs)
+rng = np.random.default_rng(1)
+sim = rng.permuted(np.tile(ry, (20_000, 1)), axis=1) @ rx / len(rx)
+print((abs(sim) &gt;= abs(obs) - 1e-9).mean())  # p-valor por permutación, con los empates incluidos</code></pre>
+<p>Salida: Los números al azar de Python no son los de R: lo simulado cambia un poco, la conclusión no.</p>
+<pre class="salida"><code>0.3438414221231185
+0.12995</code></pre>
+</details>
 
 
 </div>
@@ -485,7 +697,14 @@ s &lt;- outer(x, x, &quot;-&quot;) * outer(y, y, &quot;-&quot;)
 s &lt;- s[upper.tri(s)]                        # un valor por par de personas
 c(concordantes = sum(s &gt; 0), discordantes = sum(s &lt; 0), empatados = sum(s == 0))</code></pre>
 <details class="res"><summary>Ver salida de R</summary><pre class="salida"><code>concordantes discordantes    empatados 
-           6            0            4 </code></pre></details>
+           6            0            4 </code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>x = np.array([1, 1, 2, 2, 3])                # deporte: 1 poco, 2 medio, 3 mucho
+y = np.array([1, 2, 2, 3, 3])                # adicción: 1 baja, 2 media, 3 alta
+i, j = np.triu_indices(5, 1); s = (x[i] - x[j])*(y[i] - y[j])      # un valor por par de personas
+C, D = (s &gt; 0).sum(), (s &lt; 0).sum(); print(&quot;concordantes =&quot;, C, &quot; discordantes =&quot;, D, &quot; empatados =&quot;, (s == 0).sum())</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>concordantes = 6  discordantes = 0  empatados = 4</code></pre>
+</details>
 
 <p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>6</mn><mi mathvariant="normal">/</mi><mn>6</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\gamma=6/6=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0556em;">γ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">6/6</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>; <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>b</mi></msub><mo>=</mo><mn>6</mn><mi mathvariant="normal">/</mi><msqrt><mrow><mn>8</mn><mo>⋅</mo><mn>8</mn></mrow></msqrt><mo>=</mo><mn>0.75</mn></mrow><annotation encoding="application/x-tex">\tau_b=6/\sqrt{8\cdot8}=0.75</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1132em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">b</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1572em;vertical-align:-0.25em;"></span><span class="mord">6/</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">8</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
 c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
@@ -507,7 +726,14 @@ library(DescTools)
 c(GoodmanKruskalGamma(tabla), KendallTauB(tabla), StuartTauC(tabla))</code></pre>
 <details class="res"><summary>Ver salida de R</summary><pre class="salida"><code>gamma tau_b tau_c 
  1.00  0.75  0.72 
-[1] 1.00 0.75 0.72</code></pre></details>
+[1] 1.00 0.75 0.72</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>n, m = len(x), 3                             # m: el menor entre filas y columnas de la tabla
+print(&quot;gamma =&quot;, (C - D)/(C + D), &quot; tau_b =&quot;, stats.kendalltau(x, y).statistic, &quot; tau_c =&quot;, 2*m*(C - D)/(n**2*(m - 1)))
+print(&quot;scipy: tau_c =&quot;, stats.kendalltau(x, y, variant=&quot;c&quot;).statistic)</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>gamma = 1.0  tau_b = 0.7499999999999999  tau_c = 0.72
+scipy: tau_c = 0.72</code></pre>
+</details>
 
 
 </div>
@@ -549,7 +775,18 @@ TschuprowT(tab2)
         V         T 
 0.7339638 0.5576919 
 [1] 0.5576919
-[1] 0.7598357</code></pre></details>
+[1] 0.7598357</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>tab2 = pd.crosstab(tru[&quot;Género&quot;], tru[&quot;Película&quot;]); f, k = tab2.shape; print(f, k)
+X2 = stats.chi2_contingency(tab2, correction=False).statistic; n = tab2.to_numpy().sum()
+print(&quot;V =&quot;, np.sqrt(X2/(n*min(f - 1, k - 1))), &quot; T =&quot;, np.sqrt(X2/(n*np.sqrt((f - 1)*(k - 1)))))
+print(stats.contingency.association(tab2, method=&quot;tschuprow&quot;))
+print((min(f - 1, k - 1)/max(f - 1, k - 1))**(1/4))                    # lo máximo que puede valer T aquí</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>2 4
+V = 0.7339637860699643  T = 0.5576918766319101
+0.5576918766319101
+0.7598356856515925</code></pre>
+</details>
 
 
 <div class="prob" id="e9">
@@ -578,7 +815,36 @@ dep     baja media alta
 gamma -0.081 -0.233  0.071
 tau_b -0.051 -0.147  0.045
 tau_c -0.048 -0.139  0.042
-[1] 0.3126834</code></pre></details>
+[1] 0.3126834</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>dep = tru[&quot;deporte&quot;].map({&quot;poco&quot;: 0, &quot;medio&quot;: 1, &quot;mucho&quot;: 2}).to_numpy()       # el orden hay que decirlo
+adi = tru[&quot;Adición1&quot;].map({&quot;baja&quot;: 0, &quot;media&quot;: 1, &quot;alta&quot;: 2}).to_numpy()
+tab = pd.crosstab(dep, adi).to_numpy(); print(tab)     # filas: poco, medio, mucho; columnas: baja, media, alta
+
+def ordinales(t, conf=0.95):
+    &quot;&quot;&quot;gamma, tau-b y tau-c con su intervalo (error estándar asintótico).&quot;&quot;&quot;
+    n = t.sum(); F, K = t.shape; m = min(F, K); C = np.zeros(t.shape); D = np.zeros(t.shape)
+    for i, j in np.ndindex(t.shape):
+        C[i, j] = t[:i, :j].sum() + t[i+1:, j+1:].sum(); D[i, j] = t[:i, j+1:].sum() + t[i+1:, :j].sum()
+    P, Q = (t*C).sum(), (t*D).sum(); wr, wc = n**2 - (t.sum(axis=1)**2).sum(), n**2 - (t.sum(axis=0)**2).sum(); w = np.sqrt(wr*wc)
+    tb = (P - Q)/w; v = t.sum(axis=1)[:, None]*wc + t.sum(axis=0)[None, :]*wr
+    ee = {&quot;gamma&quot;: 4/(P + Q)**2*np.sqrt((t*(Q*C - P*D)**2).sum()),
+          &quot;tau_b&quot;: np.sqrt((t*(2*w*(C - D) + tb*v)**2).sum() - n**3*tb**2*(wr + wc)**2)/w**2,
+          &quot;tau_c&quot;: 2*m/((m - 1)*n**2)*np.sqrt((t*(C - D)**2).sum() - (P - Q)**2/n)}
+    est = {&quot;gamma&quot;: (P - Q)/(P + Q), &quot;tau_b&quot;: tb, &quot;tau_c&quot;: m*(P - Q)/(n**2*(m - 1))}; z = stats.norm.isf((1 - conf)/2)
+    return pd.DataFrame({k: [est[k], est[k] - z*ee[k], est[k] + z*ee[k]] for k in est}, index=[&quot;estimado&quot;, &quot;desde&quot;, &quot;hasta&quot;]).T.round(3)
+
+print(ordinales(tab))
+print(stats.kendalltau(dep, adi).pvalue)</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>[[44 51 28]
+ [27 10 11]
+ [62 60 27]]
+       estimado  desde  hasta
+gamma    -0.081 -0.233  0.071
+tau_b    -0.051 -0.147  0.045
+tau_c    -0.048 -0.139  0.042
+0.31268336191982593</code></pre>
+</details>
 
 
 
@@ -647,7 +913,22 @@ c(t = unname(t), p_spearman = unname(2*pt(-abs(t), N - 2 - g)), z = unname(z), p
 spearman 0.3438 -0.2073 0.2113  0.4054
 kendall  0.2350 -0.1487 0.1346  0.2603
          t p_spearman          z  p_kendall 
- 1.8816423  0.0761582  1.6043681  0.1086329 </code></pre></details>
+ 1.8816423  0.0761582  1.6043681  0.1086329 </code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>def parcial(metodo):
+    r = tum[[&quot;Facebook&quot;, &quot;Tlectura&quot;, &quot;Tcaminata&quot;]].corr(method=metodo).to_numpy(); xy, xz, yz = r[0, 1], r[0, 2], r[1, 2]
+    return np.array([xy, xz, yz, (xy - xz*yz)/np.sqrt((1 - xz**2)*(1 - yz**2))])
+
+rs, tau = parcial(&quot;spearman&quot;), parcial(&quot;kendall&quot;)
+print(pd.DataFrame([rs, tau], [&quot;spearman&quot;, &quot;kendall&quot;], [&quot;xy&quot;, &quot;xz&quot;, &quot;yz&quot;, &quot;parcial&quot;]).round(4))
+N, g = len(tum), 1                                                     # g: variables que se controlan
+t = rs[3]*np.sqrt((N - 2 - g)/(1 - rs[3]**2)); z = tau[3]/np.sqrt(2*(2*(N - g) + 5)/(9*(N - g)*(N - g - 1)))
+print(&quot;t =&quot;, t, &quot; p spearman =&quot;, 2*stats.t.sf(abs(t), N - 2 - g), &quot; z =&quot;, z, &quot; p kendall =&quot;, 2*stats.norm.sf(abs(z)))</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>              xy      xz      yz  parcial
+spearman  0.3438 -0.2073  0.2113   0.4054
+kendall   0.2350 -0.1487  0.1346   0.2603
+t = 1.8816422622016244  p spearman = 0.07615820423851058  z = 1.6043680721021378  p kendall = 0.10863294438342072</code></pre>
+</details>
 
 
 
@@ -656,7 +937,14 @@ kendall  0.2350 -0.1487 0.1346  0.2603
 <pre class="codigo"><code># lo mismo con residuos: a los rangos de X e Y se les quita lo que explica Z
 R &lt;- as.data.frame(lapply(tum[c(&quot;Facebook&quot;, &quot;Tlectura&quot;, &quot;Tcaminata&quot;)], rank))
 cor(resid(lm(Facebook ~ Tcaminata, R)), resid(lm(Tlectura ~ Tcaminata, R)))</code></pre>
-<details class="res"><summary>Ver salida de R</summary><pre class="salida"><code>[1] 0.405423</code></pre></details>
+<details class="res"><summary>Ver salida de R</summary><pre class="salida"><code>[1] 0.405423</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code># lo mismo con residuos: a los rangos de X e Y se les quita lo que explica Z
+R = tum[[&quot;Facebook&quot;, &quot;Tlectura&quot;, &quot;Tcaminata&quot;]].rank()
+residuo = lambda v: v - np.polyval(np.polyfit(R[&quot;Tcaminata&quot;], v, 1), R[&quot;Tcaminata&quot;])
+print(np.corrcoef(residuo(R[&quot;Facebook&quot;]), residuo(R[&quot;Tlectura&quot;]))[0, 1])</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>0.4054230033922271</code></pre>
+</details>
 
 </div>
 <details class="ejemplo"><summary><span>Si <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>x</mi><mi>z</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r_{xz}=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mord mathnormal mtight" style="margin-right:0.044em;">z</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> y <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>y</mi><mi>z</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r_{yz}=0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span><span class="mord mathnormal mtight" style="margin-right:0.044em;">z</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>, ¿cuánto vale la parcial?</span></summary><p>Igual que <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">r_{xy}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7167em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span>: si Z no se relaciona con ninguna, no hay nada que descontar.</p></details>

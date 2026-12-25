@@ -271,7 +271,7 @@ figcaption{font-size:.88rem;color:var(--su)}
 <tr><td>Mood</td><td>(rango − rango central)²</td><td>medianas iguales</td></tr>
 <tr><td>Conover</td><td>rangos² de $|x-\bar x_{grupo}|$</td><td>centra cada grupo</td></tr>
 <tr><td>Miller</td><td>jackknife sobre las varianzas</td><td>no pide medianas iguales; pide colas finitas</td></tr></table></div>
-<div class="caja ojo"><b class="t">Cuidado con la dirección</b><p>En las funciones de R de arriba, <code class="i">alternative="greater"</code> significa «el primer grupo es <b>más disperso</b>», aunque en Ansari-Bradley eso corresponda a un estadístico pequeño.</p></div><div class="prob" id="p9">
+<div class="caja ojo"><b class="t">Cuidado con la dirección</b><p>Con <code class="i">alternative="greater"</code>, solo <code class="i">mood.test</code> (y <code class="i">ansari.test</code>, la que viene con R) prueba que «el primer grupo es <b>más disperso</b>». <code class="i">ansari.exact</code> y <code class="i">SiegelTukeyTest</code> miran si el <b>puntaje</b> es mayor, y un puntaje mayor es <b>menos</b> dispersión: para esa hipótesis hay que pedir <code class="i">"less"</code>. <code class="i">miller.jack</code> calcula $1-P(Z\lt -|J|)$, que nunca baja de 0.5. Compruébalo con <code class="i">x &lt;- rnorm(30, 0, 5); y &lt;- rnorm(30, 0, 1)</code>: con "greater", <code class="i">ansari.exact</code> da $p\approx1$ aunque $x$ es cinco veces más disperso.</p></div><div class="prob" id="p9">
 <h3>Problema 9 · Horas de uso según género <span class="chip">Conover</span></h3>
 <div class="enun"><b>Enunciado (propuesto).</b> ¿La dispersión de las horas difiere entre mujeres y hombres?</div>
 <p><b>¿Por qué esta prueba?</b> No exige medianas iguales porque centra cada grupo.</p>
@@ -294,7 +294,7 @@ figcaption{font-size:.88rem;color:var(--su)}
 <ol class="pasos">
 <li><div><b>Hipótesis.</b> $H_0:\sigma_H=\sigma_M$ &nbsp; $H_1:\sigma_H\gt\sigma_M$.</div></li>
 <li><div><b>Nivel de significación.</b> $\alpha=0.04$.</div></li>
-<li><div><b>p-valor.</b> Mood 0.291 · Ansari-Bradley 0.840 · Siegel-Tukey 0.835 · Miller 0.673.</div></li>
+<li><div><b>p-valor.</b> Mood 0.291 · Ansari-Bradley 0.164 · Siegel-Tukey 0.170 · Miller 0.327. Son los de esta $H_1$ (los de «Ver en Python»); el código de R imprime 0.840, 0.835 y 0.673 en las tres últimas porque toma la cola contraria.</div></li>
 <li><div><b>Conclusión.</b><div class="concl">Ninguna rechaza: no hay evidencia de mayor dispersión en los hombres (desviaciones 699 y 649).</div></div></li>
 <li class="cod"><div><b>Código.</b></div></li>
 </ol>
@@ -304,6 +304,9 @@ figcaption{font-size:.88rem;color:var(--su)}
 {{check:p11|p-value = 0.8404}}
 {{check:p11|p-value = 0.8352}}
 {{check:p11|0.6727}}
+{{checkpy:p11|AB = 326  p = 0.1643}}
+{{checkpy:p11|ST = 636  p = 0.1697}}
+{{checkpy:p11|p = 0.3272}}
 
 </div>
 <h2 id="moses">8. Moses (reacciones extremas)<small>¿Un grupo se va a ambos extremos?</small></h2><div class="ficha">
@@ -387,13 +390,14 @@ figcaption{font-size:.88rem;color:var(--su)}
 <ol class="pasos">
 <li><div><b>Hipótesis.</b> $H_0:\sigma_I=\sigma_C$ &nbsp; $H_1:\sigma_I\gt\sigma_C$.</div></li>
 <li><div><b>Nivel de significación.</b> $\alpha=0.04$.</div></li>
-<li><div><b>p-valor.</b> $AB=794$, $p=0.696$.</div></li>
+<li><div><b>p-valor.</b> $AB=794$, $p=0.308$. El código de R imprime 0.696: es la <a href="#disp">cola contraria</a>. La decisión es la misma.</div></li>
 <li><div><b>Conclusión.</b><div class="concl"><b>No se rechaza $H_0$</b>: lo afirmado por la revista no es correcto.</div></div></li>
 <li class="cod"><div><b>Código.</b></div></li>
 </ol>
 {{code:pc3_4}}
 {{out:pc3_4}}
 {{check:pc3_4|p-value = 0.6956}}
+{{checkpy:pc3_4|p = 0.3078}}
 {{check:pc3_4|0.5226147}}
 
 </details>
@@ -417,6 +421,7 @@ figcaption{font-size:.88rem;color:var(--su)}
 </details>
 </div>
 <h2 id="correcciones">Notas sobre el script del profesor</h2><ul>
+<li><b>Ansari-Bradley, Siegel-Tukey y Miller</b> con <code class="i">alternative="greater"</code> no prueban «el primer grupo es más disperso»: R toma la <a href="#disp">cola contraria</a>. El código se deja como está; los p-valores del texto son los de la hipótesis. Ninguna decisión cambia.</li>
 <li><b>No corre en orden:</b> usa <code class="i">fem</code> antes de crearlo, y los comentarios con <code class="i">&#39;&#39;&#39;</code> de sus PC no son válidos en R.</li>
 <li><b>Simulaciones sin semilla</b> (KS con datos aleatorios, potencia): aquí se fijó una o se omitieron.</li>
 <li><b>Aproximación normal de signos</b> sin corrección da 0.090; con corrección, 0.132, igual a la exacta.</li>

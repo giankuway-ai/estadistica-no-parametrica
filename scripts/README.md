@@ -11,4 +11,4 @@ Dibujan los gráficos de `assets/`. Para estudiar no hacen falta. Se ejecutan de
 | `python3 scripts/proceso.py` | cómo se construyó; cuenta los archivos: va al final |
 | `python3 scripts/papers.py` | la línea de tiempo y las tablas de `guia/papers.md` |
 
-Al sumar material, actualiza `temas.json` y corre los cuatro de `python3`. Las páginas salen de [`html/`](../html), con `python3 html/construir.py`.
+Al sumar material, actualiza `temas.json` y corre los cuatro de `python3`. Las páginas salen de [`html/`](../html), con `python3 html/construir.py`, que corre R y Python (necesita [uv](https://docs.astral.sh/uv/)).

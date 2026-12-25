@@ -84,6 +84,8 @@ figcaption{font-size:.88rem;color:var(--su)}
 details.res,details.ejemplo{border:1px solid #e2e8f0;border-radius:10px;background:#fff;margin:10px 0;padding:0 14px}
 details.ejemplo{border-style:solid;border-left:4px solid #0f766e;background:#fcfdfd}
 details.res{border-left:4px solid #94a3b8}
+details.py{border:1px solid #e2e8f0;border-left:4px solid #3776ab;border-radius:10px;background:#fff;margin:10px 0;padding:0 14px}
+details.py p{margin:8px 0;font-size:.86rem;color:#64748b}
 details>summary{list-style:none;display:flex;align-items:center;gap:10px;margin:0 -14px;padding:10px 14px!important;cursor:pointer;user-select:none}
 details>summary::-webkit-details-marker{display:none}
 details>summary::before{content:"▸";font-size:1rem;color:#0f766e;transition:transform .15s}
@@ -176,6 +178,111 @@ dunn &lt;- function(y, g, alfa){
              p = signif(as.vector(p), 3), Bonferroni = signif(p.adjust(as.vector(p), &quot;bonferroni&quot;), 3), Holm = signif(p.adjust(as.vector(p), &quot;holm&quot;), 3))
 }</code></pre>
 </details>
+<details class="py"><summary><span>🐍 Lo mismo, para Python</span></summary>
+<pre class="codigo"><code>import numpy as np
+import pandas as pd
+np.set_printoptions(legacy=&quot;1.25&quot;, suppress=True)   # que muestre 0.5 y no np.float64(0.5)
+pd.set_option(&quot;display.width&quot;, 88, &quot;display.max_columns&quot;, None)
+from itertools import combinations, permutations, product
+from math import comb, factorial
+from scipy import stats
+
+# Pruebas exactas que admiten empates (scipy no las trae). Trabajan con el doble de cada rango para tener enteros
+def dist_signos(r):
+    &quot;&quot;&quot;P(V = j/2): cada rango es + o - con probabilidad 1/2.&quot;&quot;&quot;
+    dist = np.array([1.0])
+    for a in np.rint(2*np.asarray(r)).astype(int): dist = (np.pad(dist, (0, a)) + np.pad(dist, (a, 0)))/2
+    return dist
+
+def dist_suma(a, m):
+    &quot;&quot;&quot;P(suma = j/2) al elegir al azar m de los puntajes a.&quot;&quot;&quot;
+    a = np.rint(2*np.asarray(a)).astype(int); f = np.zeros((m + 1, a.sum() + 1)); f[0, 0] = 1
+    for v in a: f[1:, v:] += f[:-1, :f.shape[1] - v].copy()
+    return f[m]/f[m].sum()
+
+def p_exacto(dist, obs, alternativa):
+    v = np.arange(len(dist))/2; centro = (v*dist).sum()
+    cola = {&quot;less&quot;: v &lt;= obs, &quot;greater&quot;: v &gt;= obs, &quot;two-sided&quot;: abs(v - centro) &gt;= abs(obs - centro) - 1e-9}[alternativa]
+    return min(1, dist[cola].sum())
+
+def wilcoxon_exacta(d, alternativa=&quot;two-sided&quot;):
+    d = np.asarray(d, float); d = d[d != 0]; r = stats.rankdata(abs(d)); V = r[d &gt; 0].sum()
+    return V, p_exacto(dist_signos(r), V, alternativa)
+
+def mann_whitney_exacta(x, y, alternativa=&quot;two-sided&quot;):
+    m = len(x); r = stats.rankdata(np.r_[x, y]); W = r[:m].sum()
+    return W - m*(m + 1)/2, p_exacto(dist_suma(r, m), W, alternativa)
+
+def intervalo(valores, w, dist, conf):
+    &quot;&quot;&quot;Los valores que la prueba no rechaza; w: el estadístico si la mediana (o la diferencia) fuera cada valor.&quot;&quot;&quot;
+    qi, qs = [np.argmax(dist.cumsum() &gt;= q - 1e-12)/2 for q in ((1 - conf)/2, (1 + conf)/2)]
+    centro = (np.arange(len(dist))/2*dist).sum(); est = (valores[w &gt; centro].max() + valores[w &lt;= np.ceil(centro)].min())/2
+    return {&quot;estimado&quot;: est, &quot;desde&quot;: valores[w &gt; qs].max() if (w &gt; qs).any() else valores[0], &quot;hasta&quot;: valores[w &lt;= qi].min() if (w &lt;= qi).any() else valores[-1]}
+
+def walsh(x):
+    &quot;&quot;&quot;Promedios de todos los pares, incluido cada dato consigo mismo.&quot;&quot;&quot;
+    i, j = np.triu_indices(len(x)); x = np.asarray(x, float); return np.sort((x[i] + x[j])/2)
+
+def ic_mediana(x, mu, conf):
+    x = np.asarray(x, float); x = x[x != mu]; v = walsh(x); w = np.array([stats.rankdata(abs(x - m))[x &gt; m].sum() for m in v])
+    return intervalo(v, w, dist_signos(stats.rankdata(abs(x - mu))), conf)
+
+def ic_dos(x, y, conf):
+    x, y = np.asarray(x, float), np.asarray(y, float); m = len(x); difs = np.sort(np.subtract.outer(x, y).ravel())
+    w = np.array([stats.rankdata(np.r_[x - v, y])[:m].sum() for v in difs])
+    return intervalo(difs, w, dist_suma(stats.rankdata(np.r_[x, y]), m), conf)
+
+def fisher_rxc(t):
+    &quot;&quot;&quot;Fisher exacta para una tabla de cualquier tamaño: recorre todas las tablas con los mismos márgenes.&quot;&quot;&quot;
+    t = np.asarray(t); t = t if t.shape[0] &lt;= t.shape[1] else t.T
+    t = t[:, np.argsort(-t.sum(axis=0))]                             # la columna más grande queda determinada por las demás
+    filas = t.sum(axis=1); lf = np.append(0, np.log(np.arange(1, t.sum() + 1)).cumsum())     # lf[k] = log(k!)
+    libre = filas[None, :]; lp = np.zeros(1); fila = lambda c: -lf[c].sum(axis=1)
+    def reparte(n):
+        c = np.array(list(combinations(range(n + len(filas) - 1), len(filas) - 1))).reshape(-1, len(filas) - 1)
+        c = np.diff(c, axis=1, prepend=-1, append=n + len(filas) - 1) - 1; return c[(c &lt;= filas).all(axis=1)]
+    *medias, ultima = [reparte(n) for n in t.sum(axis=0)[:0:-1]]
+    for c in medias:
+        libre = (libre[:, None, :] - c[None]).reshape(-1, len(filas)); lp = np.add.outer(lp, fila(c)).ravel()
+        ok = (libre &gt;= 0).all(axis=1); libre, lp = libre[ok], lp[ok]
+    obs = -lf[t].sum(); total = extremas = 0.0
+    for c, l in zip(ultima, fila(ultima)):
+        resto = libre - c; ok = (resto &gt;= 0).all(axis=1); q = lp[ok] + l - lf[resto[ok]].sum(axis=1); p = np.exp(q - obs)
+        total += p.sum(); extremas += p[p &lt;= 1 + 1e-7].sum()
+    return extremas/total
+
+Caso4 = pd.read_excel(&quot;04_varias-muestras-independientes/Caso 4.xlsx&quot;); Caso4.columns = Caso4.columns.str.strip()
+
+# datos de los problemas E6 y E8
+horas = np.array([0.5, 0.7, 1.0, 1.2, 1.7, 2.3, 2.4, 3.1,   1.1, 1.6, 3.7, 4.3, 4.7, 5.6, 6.6, 8.8,
+                  0.4, 1.9, 2.4, 2.8, 3.9, 5.4, 11.4, 20.4,  0.9, 2.1, 3.0, 4.7, 6.4, 6.6, 8.5, 10])
+grupo = np.repeat([&quot;materno&quot;, &quot;antes&quot;, &quot;despues&quot;, &quot;salina&quot;], 8)
+olvido = pd.DataFrame([[3,3,4], [5,1,3], [3,0,3], [2,4,5], [1,0,1], [1,4,3], [2,2,3], [3,1,5], [1,4,1], [1,5,4], [3,3,4], [2,1,3], [0,3,2], [1,1,2], [1,3,0]],
+                      columns=[&quot;positivo&quot;, &quot;neutro&quot;, &quot;negativo&quot;])
+
+def por_grupo(y, g):
+    return [v.to_numpy() for _, v in pd.Series(np.asarray(y)).groupby(np.asarray(g), sort=False)]
+
+def empates(y):                              # suma de t^3 - t
+    t = np.unique(y, return_counts=True)[1]; return (t**3 - t).sum()
+
+def holm(p):
+    p = np.asarray(p); o = np.argsort(p); q = np.empty(len(p)); q[o] = np.minimum(1, np.maximum.accumulate((len(p) - np.arange(len(p)))*p[o])); return q
+
+def dunn(y, g, alfa, orden=None):
+    &quot;&quot;&quot;Comparaciones por pares de Dunn, con corrección por empates.&quot;&quot;&quot;
+    orden = sorted(set(g)) if orden is None else orden; y, g = np.asarray(y), np.asarray(g); r = stats.rankdata(y); N = len(y)
+    V = N*(N + 1)/12 - empates(y)/(12*(N - 1)); pares = list(combinations(orden, 2)); m = len(pares)
+    dif = np.array([abs(r[g == a].mean() - r[g == b].mean()) for a, b in pares])
+    ee = np.array([np.sqrt(V*(1/(g == a).sum() + 1/(g == b).sum())) for a, b in pares]); p = 2*stats.norm.sf(dif/ee)
+    return pd.DataFrame({&quot;par&quot;: [f&quot;{a}-{b}&quot; for a, b in pares], &quot;dif&quot;: dif.round(2), &quot;critico&quot;: (stats.norm.isf(alfa/(2*m))*ee).round(2),
+                         &quot;p&quot;: [f&quot;{v:.3g}&quot; for v in p], &quot;Bonferroni&quot;: [f&quot;{v:.3g}&quot; for v in np.minimum(1, m*p)], &quot;Holm&quot;: [f&quot;{v:.3g}&quot; for v in holm(p)]})
+
+def nemenyi(m):
+    &quot;&quot;&quot;p-valores de Nemenyi después de Friedman. Filas = bloques.&quot;&quot;&quot;
+    n, k = m.shape; R = m.rank(axis=1).mean(); ee = np.sqrt(k*(k + 1)/(12*n))
+    return {f&quot;{a}-{b}&quot;: float(stats.studentized_range.sf(abs(R[a] - R[b])/ee, k, np.inf)) for a, b in combinations(m.columns, 2)}</code></pre>
+</details>
 
 <h2 id="c4">Clase 4 · Lo que los libros suman a lo visto<small>Tres o más grupos · dónde leer, qué falta y 5 problemas resueltos</small></h2>
 <div class="scroll"><table>
@@ -203,7 +310,17 @@ c(Q = Q, factor = fF, corregida = Q/fF, R = unname(friedman.test(olvido)$statist
 <details class="res"><summary>Ver salida de R</summary><pre class="salida"><code>        H    factor corregida         R 
 7.8544034 0.9994501 7.8587246 7.8587246 
         Q    factor corregida         R 
-4.4333333 0.8833333 5.0188679 5.0188679 </code></pre></details>
+4.4333333 0.8833333 5.0188679 5.0188679 </code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>r = stats.rankdata(horas); N = len(horas); grupos = por_grupo(r, grupo)
+H = 12/(N*(N + 1))*sum(v.sum()**2/len(v) for v in grupos) - 3*(N + 1); fac = 1 - empates(horas)/(N**3 - N)
+print(&quot;H =&quot;, H, &quot; factor =&quot;, fac, &quot; corregida =&quot;, H/fac, &quot; scipy =&quot;, stats.kruskal(*por_grupo(horas, grupo)).statistic)
+m = olvido.to_numpy(); n, k = m.shape; R = stats.rankdata(m, axis=1).sum(axis=0)
+Q = 12/(n*k*(k + 1))*(R**2).sum() - 3*n*(k + 1); fF = 1 - sum(empates(f) for f in m)/(n*k*(k**2 - 1))
+print(&quot;Q =&quot;, Q, &quot; factor =&quot;, fF, &quot; corregida =&quot;, Q/fF, &quot; scipy =&quot;, stats.friedmanchisquare(*m.T).statistic)</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>H = 7.8544034090909065  factor = 0.9994501466275659  corregida = 7.858724555290664  scipy = 7.858724555290664
+Q = 4.433333333333337  factor = 0.8833333333333333  corregida = 5.0188679245283065  scipy = 5.0188679245283065</code></pre>
+</details>
 
 </div>
 <p>En las ratas hay solo 3 empates entre 32 datos y el factor es 0.9995: da igual. En la memoria hay empates en 7 de 15 personas, el factor es 0.88 y el estadístico pasa de 4.43 a 5.02. <b>R siempre corrige</b>; si tu cálculo a mano no coincide, busca los empates.</p>
@@ -226,7 +343,21 @@ c(casos = length(todos), E_contada = mean(todos), V_contada = mean((todos - mean
     E     V 
 10.50 14.25 
        casos    E_contada    V_contada       exacta       normal 
-560.00000000  10.50000000  14.25000000   0.03035714   0.02347236 </code></pre></details>
+560.00000000  10.50000000  14.25000000   0.03035714   0.02347236 </code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>def U(x, y): return (np.subtract.outer(np.array(y), np.array(x)) &gt; 0).sum()      # veces que gana el grupo de la derecha
+def JT(a, b, c): return U(a, b) + U(a, c) + U(b, c)
+A, B, C = [1, 3, 4], [2, 6], [5, 7, 8]; J = JT(A, B, C); print(&quot;AB =&quot;, U(A, B), &quot; AC =&quot;, U(A, C), &quot; BC =&quot;, U(B, C), &quot; J =&quot;, J)
+n = np.array([3, 2, 3]); N = n.sum(); E, V = (N**2 - (n**2).sum())/4, (N**2*(2*N + 3) - (n**2*(2*n + 3)).sum())/72; print(&quot;E =&quot;, E, &quot; V =&quot;, V)
+todos = []
+for a in combinations(range(1, 9), 3):                                           # los 560 repartos
+    r = sorted(set(range(1, 9)) - set(a)); todos += [JT(a, b, sorted(set(r) - set(b))) for b in combinations(r, 2)]
+todos = np.array(todos)
+print(&quot;casos =&quot;, len(todos), &quot; E contada =&quot;, todos.mean(), &quot; V contada =&quot;, todos.var(), &quot; exacta =&quot;, (todos &gt;= J).mean(), &quot; normal =&quot;, stats.norm.sf((J - E)/np.sqrt(V)))</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>AB = 4  AC = 9  BC = 5  J = 18
+E = 10.5  V = 14.25
+casos = 560  E contada = 10.5  V contada = 14.25  exacta = 0.030357142857142857  normal = 0.023472363489240897</code></pre>
+</details>
 
 </div>
 <p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">J=18</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0962em;">J</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">18</span></span></span></span> de un máximo de 21; se esperaban 10.5. La media y la varianza coinciden con contar los 560 repartos posibles. El p-valor exacto es 0.030 y el normal, 0.023: hay tendencia creciente al 5 %.</p>
@@ -268,7 +399,35 @@ sobre   medicos economistas ingenieros arquitectos abogados
 7     economistas-abogados 23.84 7.20e-04
 8   ingenieros-arquitectos 10.80 3.33e-01
 9      ingenieros-abogados 17.26 2.39e-02
-10    arquitectos-abogados  6.46 5.77e-01</code></pre></details>
+10    arquitectos-abogados  6.46 5.77e-01</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>estres = {&quot;medicos&quot;: [82,72,88,75,95,80,75,86,84], &quot;economistas&quot;: [60,50,66,75,80,66,70,75], &quot;ingenieros&quot;: [45,56,68,64,70,65,48,49,50],
+          &quot;arquitectos&quot;: [45,35,45,26,30,45,46,39], &quot;abogados&quot;: [22,10,25,35,26,29,16,48,22,19]}
+y = np.concatenate(list(estres.values())); g = np.repeat(list(estres), [len(v) for v in estres.values()])
+M = np.median(y); print(&quot;mediana =&quot;, M, &quot; iguales a M =&quot;, (y == M).sum())
+tab = pd.crosstab(y &gt; M, g)[list(estres)]; print(tab)
+r = stats.chi2_contingency(tab); print(&quot;esperado mínimo =&quot;, r.expected_freq.min())
+print(&quot;p: chi2 =&quot;, r.pvalue, &quot; Fisher =&quot;, fisher_rxc(tab), &quot; Kruskal-Wallis =&quot;, stats.kruskal(*estres.values()).pvalue)
+print(dunn(y, g, 0.05, orden=list(estres))[[&quot;par&quot;, &quot;dif&quot;, &quot;Holm&quot;]])</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>mediana = 50.0  iguales a M = 2
+col_0  medicos  economistas  ingenieros  arquitectos  abogados
+row_0
+False        0            1           4            8        10
+True         9            7           5            0         0
+esperado mínimo = 3.8181818181818183
+p: chi2 = 2.3250139305431888e-06  Fisher = 3.0483702705374444e-08  Kruskal-Wallis = 1.3850202599712035e-07
+                       par    dif      Holm
+0      medicos-economistas   8.48     0.522
+1       medicos-ingenieros  15.06    0.0641
+2      medicos-arquitectos  25.85  0.000304
+3         medicos-abogados  32.32  4.23e-07
+4   economistas-ingenieros   6.58     0.577
+5  economistas-arquitectos  17.38    0.0406
+6     economistas-abogados  23.84   0.00072
+7   ingenieros-arquitectos  10.80     0.333
+8      ingenieros-abogados  17.26    0.0239
+9     arquitectos-abogados   6.46     0.577</code></pre>
+</details>
 
 </div>
 
@@ -302,7 +461,25 @@ Kruskal-Wallis chi-squared = 15.88, df = 3, p-value = 0.0012
 3   indigenas-otros  8.37   10.39 0.033700    0.20200 0.13500
 4      gitanos-afro 13.70   12.16 0.002950    0.01770 0.01480
 5     gitanos-otros  1.24   11.45 0.775000    1.00000 0.77500
-6        afro-otros 14.94   10.84 0.000279    0.00167 0.00167</code></pre></details>
+6        afro-otros 14.94   10.84 0.000279    0.00167 0.00167</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>salud = {&quot;indigenas&quot;: [78,79,89,79,81,83,95], &quot;gitanos&quot;: [67,78,78,79,80], &quot;afro&quot;: [95,99,89,87,90,92], &quot;otros&quot;: [78,80,81,78,67,70,71,73]}
+y = np.concatenate(list(salud.values())); g = np.repeat(list(salud), [len(v) for v in salud.values()]); r = stats.rankdata(y)
+print(pd.DataFrame({k: [np.median(y[g == k]), r[g == k].mean()] for k in salud}, index=[&quot;mediana&quot;, &quot;rango_medio&quot;]).round(1))
+print(stats.kruskal(*salud.values()))
+print(dunn(y, g, 0.05, orden=list(salud)))</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>             indigenas  gitanos  afro  otros
+mediana           81.0     78.0  91.0   75.5
+rango_medio       15.9      8.8  22.5    7.6
+KruskalResult(statistic=15.879954493883204, pvalue=0.0012000893182961122)
+                 par    dif  critico         p Bonferroni     Holm
+0  indigenas-gitanos   7.13    11.76      0.11      0.658    0.329
+1     indigenas-afro   6.57    11.17     0.121      0.724    0.329
+2    indigenas-otros   8.37    10.39    0.0337      0.202    0.135
+3       gitanos-afro  13.70    12.16   0.00295     0.0177   0.0148
+4      gitanos-otros   1.24    11.45     0.775          1    0.775
+5         afro-otros  14.94    10.84  0.000279    0.00167  0.00167</code></pre>
+</details>
 
 
 
@@ -333,7 +510,19 @@ Friedman chi-squared = 8.6667, df = 2, p-value = 0.01312
 
                basica fisiologia
 fisiologia 0.01298766         NA
-anatomia   0.75928736 0.08554257</code></pre></details>
+anatomia   0.75928736 0.08554257</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>notas = pd.DataFrame({&quot;basica&quot;: [98,95,76,95,83,99,82,75,88], &quot;fisiologia&quot;: [95,71,80,81,77,70,80,72,81], &quot;anatomia&quot;: [77,79,91,84,80,93,87,81,83]})
+print(notas.rank(axis=1).sum())
+print(stats.friedmanchisquare(*notas.to_numpy().T))
+print(&quot;Nemenyi:&quot;, nemenyi(notas))</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>basica        23.0
+fisiologia    11.0
+anatomia      20.0
+dtype: float64
+FriedmanchisquareResult(statistic=8.666666666666657, pvalue=0.013123728736941023)
+Nemenyi: {&#x27;basica-fisiologia&#x27;: 0.012987661373194292, &#x27;basica-anatomia&#x27;: 0.7592873587706617, &#x27;fisiologia-anatomia&#x27;: 0.08554257165495793}</code></pre>
+</details>
 
 
 
@@ -363,7 +552,21 @@ c(casos = nrow(C), p_exacto = mean(rowSums(C^2) &gt;= sum(colSums(util)^2)))</co
 4.75000000 0.09301449 
 [1] 8
        casos     p_exacto 
-6561.0000000    0.1143118 </code></pre></details>
+6561.0000000    0.1143118 </code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>resp = np.array([[0,0,0,1,0,1,1,1,0,0,0,1], [1,1,1,1,0,1,1,1,0,1,1,1], [1,1,0,0,0,1,1,0,1,0,1,1]]).T       # columnas T1, T2, T3
+Cj, Ri, N, k = resp.sum(axis=0), resp.sum(axis=1), resp.sum(), 3; print(Cj)
+Q = (k - 1)*(k*(Cj**2).sum() - N**2)/(k*N - (Ri**2).sum()); print(&quot;Q =&quot;, Q, &quot; p =&quot;, stats.chi2.sf(Q, k - 1))
+util = resp[(Ri &gt; 0) &amp; (Ri &lt; k)]; print(len(util))                     # solo informan quienes no responden igual en todo
+raro = (util.sum(axis=1) == 1).astype(int)                             # el valor que aparece una sola vez en la fila
+pos = np.array(list(product(range(3), repeat=len(util))))              # 3^8 formas de reordenar las filas
+C = np.stack([np.where(pos == j, raro, 1 - raro).sum(axis=1) for j in range(3)], axis=1)
+print(&quot;casos =&quot;, len(C), &quot; p exacto =&quot;, ((C**2).sum(axis=1) &gt;= (util.sum(axis=0)**2).sum()).mean())</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>[ 5 10  7]
+Q = 4.75  p = 0.09301448921066348
+8
+casos = 6561  p exacto = 0.11431184270690443</code></pre>
+</details>
 
 
 </div>
@@ -381,7 +584,14 @@ c(forma_1 = 12/(N*(N + 1))*sum((R - n*(N + 1)/2)^2/n), forma_2 = 12/(N*(N + 1))*
 factorial(32)/factorial(8)^4                                           # repartos posibles de 32 ratas en 4 grupos de 8</code></pre>
 <details class="res"><summary>Ver salida de R</summary><pre class="salida"><code> forma_1  forma_2 
 7.854403 7.854403 
-[1] 9.956109e+16</code></pre></details>
+[1] 9.956109e+16</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>R = np.array([v.sum() for v in por_grupo(stats.rankdata(horas), grupo)]); n, N = 8, 32
+print(&quot;forma 1 =&quot;, 12/(N*(N + 1))*((R - n*(N + 1)/2)**2/n).sum(), &quot; forma 2 =&quot;, 12/(N*(N + 1))*(R**2/n).sum() - 3*(N + 1))
+print(&quot;%.6e&quot; % (factorial(32)//factorial(8)**4))                       # repartos posibles de 32 ratas en 4 grupos de 8</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>forma 1 = 7.854403409090909  forma 2 = 7.8544034090909065
+9.956109e+16</code></pre>
+</details>
 </div>
 <p>Otros dos casos de Corzo están resueltos más abajo: <a href="#e6">ratas y conducta maternal</a> (p. 69–73) y <a href="#e8">emociones y memoria</a> (p. 75–76).</p>
 <!-- /complemento 4 -->
@@ -394,7 +604,14 @@ factorial(32)/factorial(8)^4                                           # reparto
 <pre class="codigo"><code>m &lt;- c(3, 6, 10); names(m) &lt;- paste(c(3, 4, 5), &quot;grupos&quot;)
 round(1 - 0.95^m, 3)                              # si las comparaciones fueran independientes</code></pre>
 <details class="res"><summary>Ver salida de R</summary><pre class="salida"><code>3 grupos 4 grupos 5 grupos 
-   0.143    0.265    0.401 </code></pre></details>
+   0.143    0.265    0.401 </code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>for g, m in [(3, 3), (4, 6), (5, 10)]:       # grupos y pares; si las comparaciones fueran independientes
+    print(g, &quot;grupos:&quot;, round(1 - 0.95**m, 3))</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>3 grupos: 0.143
+4 grupos: 0.265
+5 grupos: 0.401</code></pre>
+</details>
 
 </div>
 <p>Con cuatro grupos hay 6 pares y el riesgo sube a 26 % (si las comparaciones fueran independientes). <b>Dunn</b> compara los rangos promedio que ya calculó Kruskal-Wallis:</p>
@@ -436,7 +653,19 @@ kwAllPairsDunnTest(Caso4$Peso1, Caso4$Centro, p.adjust.method = &quot;bonferroni
             A            B           C
 B 1.00000e+00           NA          NA
 C 1.00000e+00 1.000000e+00          NA
-D 1.05078e-05 1.838814e-05 0.001809156</code></pre></details>
+D 1.05078e-05 1.838814e-05 0.001809156</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>print(stats.kruskal(*por_grupo(Caso4[&quot;Peso1&quot;], Caso4[&quot;Centro&quot;])).pvalue)
+print(dunn(Caso4[&quot;Peso1&quot;], Caso4[&quot;Centro&quot;], alfa=0.03))</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>9.011398689544819e-07
+   par    dif  critico         p Bonferroni      Holm
+0  A-B   0.74    28.85     0.943          1     0.943
+1  A-C  13.20    27.34     0.175          1     0.526
+2  A-D  47.12    27.67  1.75e-06   1.05e-05  1.05e-05
+3  B-C  12.47    27.58     0.204          1     0.526
+4  B-D  46.38    27.90  3.06e-06   1.84e-05  1.53e-05
+5  C-D  33.91    26.34  0.000302    0.00181   0.00121</code></pre>
+</details>
 
 
 
@@ -465,7 +694,19 @@ Kruskal-Wallis chi-squared = 7.8587, df = 3, p-value = 0.04902
 3    antes-salina  1.12   12.37 0.8100     1.0000 1.0000
 4 despues-materno  9.50   12.37 0.0428     0.2570 0.1710
 5  despues-salina  2.19   12.37 0.6410     1.0000 1.0000
-6  materno-salina 11.69   12.37 0.0127     0.0761 0.0761</code></pre></details>
+6  materno-salina 11.69   12.37 0.0127     0.0761 0.0761</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>print(stats.kruskal(*por_grupo(horas, grupo)))
+print(dunn(horas, grupo, alfa=0.05))</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>KruskalResult(statistic=7.858724555290664, pvalue=0.049023482717452174)
+               par    dif  critico       p Bonferroni    Holm
+0    antes-despues   1.06    12.37   0.821          1       1
+1    antes-materno  10.56    12.37  0.0243      0.146   0.121
+2     antes-salina   1.12    12.37    0.81          1       1
+3  despues-materno   9.50    12.37  0.0428      0.257   0.171
+4   despues-salina   2.19    12.37   0.641          1       1
+5   materno-salina  11.69    12.37  0.0127     0.0761  0.0761</code></pre>
+</details>
 
 
 
@@ -515,7 +756,24 @@ d12 d13 d23
   8  38  46 
              Peso1        Peso2
 Peso2 5.865252e-01           NA
-Peso3 8.668285e-06 4.479527e-08</code></pre></details>
+Peso3 8.668285e-06 4.479527e-08</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>A = Caso4.loc[Caso4[&quot;Centro&quot;] == &quot;A&quot;, [&quot;Peso1&quot;, &quot;Peso2&quot;, &quot;Peso3&quot;]]; n, k = A.shape
+R = A.rank(axis=1).sum(); print(R)
+print(stats.friedmanchisquare(*A.to_numpy().T).pvalue)
+alfa = 0.03; m = k*(k - 1)/2
+print(&quot;crítico =&quot;, stats.norm.isf(alfa/(2*m))*np.sqrt(n*k*(k + 1)/6))
+print(&quot;d12 =&quot;, abs(R.iloc[0] - R.iloc[1]), &quot; d13 =&quot;, abs(R.iloc[0] - R.iloc[2]), &quot; d23 =&quot;, abs(R.iloc[1] - R.iloc[2]))
+print(&quot;Nemenyi:&quot;, nemenyi(A))</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>Peso1    56.0
+Peso2    48.0
+Peso3    94.0
+dtype: float64
+1.1248508408129601e-08
+crítico = 20.92613618581797
+d12 = 8.0  d13 = 38.0  d23 = 46.0
+Nemenyi: {&#x27;Peso1-Peso2&#x27;: 0.5865252188044339, &#x27;Peso1-Peso3&#x27;: 8.668284866897302e-06, &#x27;Peso2-Peso3&#x27;: 4.479526027889591e-08}</code></pre>
+</details>
 
 
 
@@ -543,7 +801,18 @@ qchisq(0.95, 2)</code></pre>
 data:  olvido
 Friedman chi-squared = 5.0189, df = 2, p-value = 0.08131
 
-[1] 5.991465</code></pre></details>
+[1] 5.991465</code></pre></details><details class="py"><summary><span>🐍 Ver en Python</span></summary>
+<pre class="codigo"><code>print(olvido.rank(axis=1).sum())
+print(stats.friedmanchisquare(*olvido.to_numpy().T))
+print(stats.chi2.ppf(0.95, 2))</code></pre>
+<p>Salida:</p>
+<pre class="salida"><code>positivo    25.5
+neutro      28.0
+negativo    36.5
+dtype: float64
+FriedmanchisquareResult(statistic=5.0188679245283065, pvalue=0.0813142531526045)
+5.991464547107979</code></pre>
+</details>
 
 
 
